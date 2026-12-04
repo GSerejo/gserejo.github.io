@@ -1,16 +1,508 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-<meta charset="utf-8">
-<!-- O site do WinGlass mudou para https://winglass.com.br/. Esta página só redireciona e mantém a verificação do Search Console. -->
-<meta name="google-site-verification" content="QSICTYDaZ-FK0YP43R3VjcUf0Q7S3Plj_HB8jOetEnw" />
-<title>WinGlass · winglass.com.br</title>
-<link rel="canonical" href="https://winglass.com.br/">
-<meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=https://winglass.com.br/">
-<script>location.replace("https://winglass.com.br/");</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gabriel Serejo · Do papel pro ar</title>
+  <meta name="description" content="Desenvolvedor full stack em Brasília. Crio sites, landing pages, sistemas web (SaaS), apps e automações sob medida para o seu negócio. Peça um orçamento pelo WhatsApp.">
+  <meta name="google-site-verification" content="QSICTYDaZ-FK0YP43R3VjcUf0Q7S3Plj_HB8jOetEnw" />
+  <meta name="theme-color" content="#15140f">
+  <link rel="canonical" href="https://gserejo.com.br/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gserejo.com.br/">
+  <meta property="og:title" content="Gabriel Serejo · Do papel pro ar">
+  <meta property="og:description" content="Sites, sistemas web, apps e automações sob medida. Fale direto com quem programa.">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:image" content="https://gserejo.com.br/assets/marca/compartilhar.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/marca/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/marca/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Estatísticas (Umami, sem cookies): entra aqui quando a conta existir -->
+  <!-- <script defer src="https://cloud.umami.is/script.js" data-website-id="ID-DO-SITE" data-domains="gserejo.com.br"></script> -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "Gabriel Serejo · Desenvolvimento de sites e sistemas",
+      "description": "Sites, landing pages, sistemas web, apps e automações sob medida.",
+      "areaServed": "BR",
+      "url": "https://gserejo.com.br/",
+      "address": { "@type": "PostalAddress", "addressLocality": "Brasília", "addressRegion": "DF", "addressCountry": "BR" },
+      "founder": { "@type": "Person", "name": "Gabriel Serejo", "jobTitle": "Desenvolvedor Full Stack" },
+      "sameAs": ["https://github.com/GSerejo", "https://www.linkedin.com/in/gabrielserejodev/"]
+    }
+  </script>
+  <script>document.documentElement.classList.add('js');</script>
 </head>
+
 <body>
-<p>O WinGlass agora está em <a href="https://winglass.com.br/">winglass.com.br</a>.</p>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+    <symbol id="marca" viewBox="0 0 64 64"><g transform="translate(-1 3)"><path d="M36 9C28 14 22 22 21 32M36 9c4 8 7 16 8 25M14.23 34.33A11 11 0 1 1 10.66 39.24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M36 9c5-6 15-7 21-3-5 5-15 6-21 3Z" fill="currentColor"/><circle cx="44" cy="45" r="11.5" fill="#e4472b"/><circle cx="40" cy="41" r="2.2" fill="#f3efe6"/></g></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="#topo" aria-label="gserejo.com.br, início">
+        <svg class="brand__mark" aria-hidden="true"><use href="#marca"/></svg>
+        gserejo<span class="brand__tld">.com.br</span>
+      </a>
+      <nav class="nav" aria-label="Seções">
+        <a href="#servicos">Serviços</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#rota">Processo</a>
+        <a href="#duvidas">Dúvidas</a>
+      </nav>
+      <a class="btn btn--ink btn--small" data-umami-event="WhatsApp" data-umami-event-origem="topo" data-wa="Olá, Gabriel! Vim pelo seu site e quero um orçamento." href="https://wa.me/5561993279914">
+        <svg class="ico" aria-hidden="true"><use href="#wa"/></svg>Orçamento
+      </a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- Primeira dobra: a folha com o rascunho vira avião de papel conforme a página rola -->
+    <section class="hero" id="topo" data-etapa="1">
+      <div class="hero__stage">
+        <div class="hero__paper" id="papel"></div>
+        <div class="hero__sky" id="ceu" aria-hidden="true"></div>
+
+        <div class="wrap hero__inner">
+          <p class="status mono hero__fade"><span class="status__dot"></span>Aceitando novos projetos</p>
+          <h1 class="hero__title">
+            <span class="line line--1"><span>Do <em class="draft">papel</em></span></span>
+            <span class="line line--2"><span>pro ar<i class="dot">.</i></span></span>
+          </h1>
+          <p class="hero__lead hero__fade">
+            Sites, sistemas, apps e automações <strong>sob medida</strong> para o seu negócio.
+            Você fala direto com quem programa, da primeira ideia até o projeto voando.
+          </p>
+          <div class="cta-row hero__fade">
+            <a class="btn btn--accent" data-umami-event="WhatsApp" data-umami-event-origem="hero" data-wa="Olá, Gabriel! Vim pelo seu site e quero um orçamento." href="https://wa.me/5561993279914">
+              <svg class="ico" aria-hidden="true"><use href="#wa"/></svg>Pedir orçamento no WhatsApp
+            </a>
+            <a class="btn btn--ghost-paper" href="#projetos">Ver projetos <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+
+        <div class="hero__meta mono" aria-hidden="true">
+          <span class="hero__coords">15°47′S · 47°52′O · Brasília</span>
+          <ol class="steps">
+            <li data-n="1"><b>01</b>Rascunho</li>
+            <li data-n="2"><b>02</b>Dobra</li>
+            <li data-n="3"><b>03</b>Decolagem</li>
+          </ol>
+          <span class="hero__hint">role para dobrar <i>↓</i></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Faixa: os serviços deslizam conforme a rolagem -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track"><div class="ticker__group"><span>Sites</span><svg class="ticker__mark"><use href="#marca"/></svg><span class="draft">Sistemas</span><svg class="ticker__mark"><use href="#marca"/></svg><span>Apps</span><svg class="ticker__mark"><use href="#marca"/></svg><span class="draft">Automações</span><svg class="ticker__mark"><use href="#marca"/></svg></div><div class="ticker__group"><span>Sites</span><svg class="ticker__mark"><use href="#marca"/></svg><span class="draft">Sistemas</span><svg class="ticker__mark"><use href="#marca"/></svg><span>Apps</span><svg class="ticker__mark"><use href="#marca"/></svg><span class="draft">Automações</span><svg class="ticker__mark"><use href="#marca"/></svg></div><div class="ticker__group"><span>Sites</span><svg class="ticker__mark"><use href="#marca"/></svg><span class="draft">Sistemas</span><svg class="ticker__mark"><use href="#marca"/></svg><span>Apps</span><svg class="ticker__mark"><use href="#marca"/></svg><span class="draft">Automações</span><svg class="ticker__mark"><use href="#marca"/></svg></div></div>
+    </div>
+
+    <!-- Serviços como legenda de mapa -->
+    <section class="section" id="servicos">
+      <div class="wrap">
+        <header class="head reveal">
+          <p class="kicker mono">Legenda <span>01—04</span></p>
+          <h2>O que dá pra construir</h2>
+          <p>Do site que coloca o seu negócio no Google ao sistema que tira a operação da planilha.</p>
+        </header>
+
+        <ol class="legend">
+          <li class="legend__row reveal">
+            <span class="legend__n mono">01</span>
+            <h3>Sites e landing pages</h3>
+            <p>Para aparecer no Google e transformar visitas em clientes. Site institucional, página de vendas, portfólio, cardápio ou catálogo.</p>
+            <a class="legend__cta" data-umami-event="WhatsApp" data-umami-event-origem="servico: site / landing page" data-wa="Olá, Gabriel! Vim pelo seu site e quero um orçamento de site / landing page." href="https://wa.me/5561993279914" aria-label="Pedir orçamento de site">Quero um site <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="legend__row reveal">
+            <span class="legend__n mono">02</span>
+            <h3>SaaS e sistemas web</h3>
+            <p>Para organizar a operação e parar de depender de planilhas. Painel administrativo, área do cliente com login, agendamentos e pagamentos.</p>
+            <a class="legend__cta" data-umami-event="WhatsApp" data-umami-event-origem="servico: sistema web / SaaS" data-wa="Olá, Gabriel! Vim pelo seu site e quero um orçamento de sistema web / SaaS." href="https://wa.me/5561993279914" aria-label="Pedir orçamento de sistema">Quero um sistema <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="legend__row reveal">
+            <span class="legend__n mono">03</span>
+            <h3>Apps mobile</h3>
+            <p>Android e iPhone a partir de uma base só. App para os seus clientes ou para a equipe, com notificações e lembretes.</p>
+            <a class="legend__cta" data-umami-event="WhatsApp" data-umami-event-origem="servico: app mobile" data-wa="Olá, Gabriel! Vim pelo seu site e quero um orçamento de app mobile." href="https://wa.me/5561993279914" aria-label="Pedir orçamento de app">Quero um app <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="legend__row reveal">
+            <span class="legend__n mono">04</span>
+            <h3>Automações e integrações</h3>
+            <p>Para o trabalho repetitivo se fazer sozinho. Mensagens no WhatsApp, integração com planilhas e APIs, relatórios automáticos.</p>
+            <a class="legend__cta" data-umami-event="WhatsApp" data-umami-event-origem="servico: automação / integração" data-wa="Olá, Gabriel! Vim pelo seu site e quero um orçamento de automação / integração." href="https://wa.me/5561993279914" aria-label="Pedir orçamento de automação">Quero automatizar <span aria-hidden="true">↗</span></a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Projetos: do rascunho ao ar -->
+    <section class="section section--paper2" id="projetos">
+      <div class="wrap">
+        <header class="head reveal">
+          <p class="kicker mono">Pontos no mapa <span>03 no ar</span></p>
+          <h2>Projetos que saíram do papel</h2>
+          <p>Arraste a linha para ver cada um do rascunho até o que está no ar hoje.</p>
+        </header>
+
+        <article class="case reveal">
+          <figure class="compare" style="--pos:50%" data-speed="0.06">
+            <img class="compare__real" src="assets/projetos/winglass.webp" alt="Página do WinGlass: o Windows 11 feito de vidro líquido" width="1200" height="642" loading="lazy">
+            <img class="compare__draft" src="assets/projetos/winglass-rascunho.webp" alt="" width="1200" height="642" loading="lazy">
+            <span class="compare__line" aria-hidden="true"><span class="compare__knob">⇆</span></span>
+            <span class="compare__tag compare__tag--l mono" aria-hidden="true">rascunho</span>
+            <span class="compare__tag compare__tag--r mono" aria-hidden="true">no ar</span>
+            <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="WinGlass: comparar rascunho e versão no ar">
+          </figure>
+          <div class="case__body">
+            <p class="case__meta mono"><span>P—01</span>App para Windows · Microsoft Store</p>
+            <h3>WinGlass</h3>
+            <p>
+              Deixa o Windows 11 com vidro líquido de verdade: barra de tarefas, menu Iniciar e menus do sistema
+              redesenhados, com widgets de música, agenda e monitor do sistema.
+            </p>
+            <ul class="tags mono"><li>C#</li><li>.NET 10</li><li>WinUI 3</li><li>C++</li></ul>
+            <div class="case__links">
+              <a class="btn btn--ink btn--small" data-umami-event="Link" data-umami-event-destino="WinGlass" href="https://winglass.com.br/" target="_blank" rel="noopener">Ver o site <span aria-hidden="true">↗</span></a>
+              <a class="btn btn--line btn--small" data-umami-event="Link" data-umami-event-destino="WinGlass Store" href="https://apps.microsoft.com/detail/9NJP11JXN4S9" target="_blank" rel="noopener">Microsoft Store <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="case case--flip reveal">
+          <figure class="compare" style="--pos:50%" data-speed="0.06">
+            <img class="compare__real" src="assets/projetos/365prints.webp" alt="Página do 365prints com busca nos vídeos de impressão 3D" width="1200" height="733" loading="lazy">
+            <img class="compare__draft" src="assets/projetos/365prints-rascunho.webp" alt="" width="1200" height="733" loading="lazy">
+            <span class="compare__line" aria-hidden="true"><span class="compare__knob">⇆</span></span>
+            <span class="compare__tag compare__tag--l mono" aria-hidden="true">rascunho</span>
+            <span class="compare__tag compare__tag--r mono" aria-hidden="true">no ar</span>
+            <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="365prints: comparar rascunho e versão no ar">
+          </figure>
+          <div class="case__body">
+            <p class="case__meta mono"><span>P—02</span>Site com busca inteligente</p>
+            <h3>365prints</h3>
+            <p>
+              Busca nos vídeos do quadro "365 dias de impressão 3D" do @unipedia3d pelo que é falado em cada um.
+              As falas são transcritas automaticamente com IA.
+            </p>
+            <ul class="tags mono"><li>Next.js</li><li>Python</li><li>IA (Whisper)</li></ul>
+            <div class="case__links">
+              <a class="btn btn--ink btn--small" data-umami-event="Link" data-umami-event-destino="365prints" href="https://365prints.vercel.app" target="_blank" rel="noopener">Abrir o site <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="case reveal">
+          <div class="phone-stage" aria-hidden="true">
+            <div class="phone" data-speed="0.12">
+              <p class="phone__time">08:00</p>
+              <div class="phone__alarm">
+                <p class="phone__label mono">Hora do remédio</p>
+                <p class="phone__med">Losartana 50 mg</p>
+                <span class="phone__btn">Fotografar a cartela</span>
+              </div>
+              <div class="phone__notify">
+                <svg class="ico" aria-hidden="true"><use href="#wa"/></svg>
+                <p><strong>Cuidador</strong>Remédio tomado às 08:02</p>
+              </div>
+            </div>
+          </div>
+          <div class="case__body">
+            <p class="case__meta mono"><span>P—03</span>App mobile + WhatsApp</p>
+            <h3>App Remédios</h3>
+            <p>
+              Lembrete de remédios para idosos e crianças: o alarme toca, o paciente fotografa a cartela e
+              o cuidador recebe no WhatsApp qual remédio foi tomado, com data e hora.
+            </p>
+            <ul class="tags mono"><li>React Native</li><li>Expo</li><li>WhatsApp</li></ul>
+            <div class="case__links">
+              <a class="btn btn--line btn--small" data-umami-event="Link" data-umami-event-destino="App Remédios" href="https://www.youtube.com/watch?v=M813-sd0z9c" target="_blank" rel="noopener">Ver o vídeo <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <p class="aside reveal">
+          <span class="mono">No dia a dia</span>
+          Desenvolvo sistemas na CDS Solutions para o setor público, como a Marinha do Brasil, e para empresas privadas.
+          <a data-umami-event="Link" data-umami-event-destino="GitHub" href="https://github.com/GSerejo" target="_blank" rel="noopener">Mais no GitHub ↗</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- Processo como rota -->
+    <section class="section" id="rota">
+      <div class="wrap">
+        <header class="head reveal">
+          <p class="kicker mono">Rota <span>4 paradas</span></p>
+          <h2>Da conversa ao projeto no ar</h2>
+          <p>Sem enrolação e sem tecniquês. Você sabe o que vai receber antes de começar.</p>
+        </header>
+
+        <div class="route">
+          <svg class="route__path" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
+            <path class="route__ghost" d="M0 20 C 110 -12, 222 52, 333 20 S 556 -12, 666 20 S 890 52, 1000 20"/>
+            <path class="route__ink" pathLength="1" d="M0 20 C 110 -12, 222 52, 333 20 S 556 -12, 666 20 S 890 52, 1000 20"/>
+          </svg>
+          <ol class="stops">
+            <li class="stop reveal">
+              <span class="stop__pin mono">A</span>
+              <h3>Conversa</h3>
+              <p>Você me conta a ideia pelo WhatsApp. Sem formulário e sem compromisso.</p>
+            </li>
+            <li class="stop reveal">
+              <span class="stop__pin mono">B</span>
+              <h3>Proposta</h3>
+              <p>Eu devolvo escopo, prazo e orçamento por escrito, antes de qualquer linha de código.</p>
+            </li>
+            <li class="stop reveal">
+              <span class="stop__pin mono">C</span>
+              <h3>Desenvolvimento</h3>
+              <p>Você acompanha cada etapa e testa as versões antes da entrega final.</p>
+            </li>
+            <li class="stop reveal">
+              <span class="stop__pin stop__pin--end mono">D</span>
+              <h3>No ar</h3>
+              <p>Publico, configuro o domínio e te mostro como usar. Depois é só me chamar para ajustes.</p>
+            </li>
+          </ol>
+        </div>
+
+        <ul class="perks reveal">
+          <li><span class="mono" aria-hidden="true"></span><strong>Você fala com quem programa.</strong> Sem intermediário, sem telefone sem fio.</li>
+          <li><span class="mono" aria-hidden="true"></span><strong>Feito para o celular primeiro.</strong> É lá que os seus clientes estão.</li>
+          <li><span class="mono" aria-hidden="true"></span><strong>Leve e pronto para o Google.</strong> Carrega rápido e aparece melhor nas buscas.</li>
+          <li><span class="mono" aria-hidden="true"></span><strong>O projeto é seu.</strong> Código, domínio e acessos ficam no seu nome.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Sobre -->
+    <section class="section section--paper2" id="sobre">
+      <div class="wrap about reveal">
+        <figure class="about__photo" data-speed="0.07">
+          <img src="assets/gabriel.webp" alt="Foto de Gabriel Serejo" width="480" height="480" loading="lazy">
+          <figcaption class="mono">G. Serejo · Brasília, DF</figcaption>
+        </figure>
+        <div class="about__text">
+          <p class="kicker mono">Quem faz <span>1 pessoa, sem intermediário</span></p>
+          <h2>Prazer, Gabriel Serejo.</h2>
+          <p>
+            Sou desenvolvedor full stack na CDS Solutions e estudo Ciência da Computação no IESB, em Brasília.
+            Comecei como estagiário e fui contratado como júnior em um mês. Fora do trabalho, publico projetos
+            próprios, como o WinGlass, na Microsoft Store.
+          </p>
+          <ul class="tags mono">
+            <li>TypeScript</li><li>React</li><li>Next.js</li><li>Node.js</li><li>Python</li><li>React Native</li><li>C# / .NET</li><li>PostgreSQL</li>
+          </ul>
+          <a class="arrow-link" data-umami-event="Link" data-umami-event-destino="Currículo" href="/Curriculo/">Ver meu currículo completo <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dúvidas -->
+    <section class="section" id="duvidas">
+      <div class="wrap faq-grid">
+        <header class="head head--side reveal">
+          <p class="kicker mono">Dúvidas <span>05</span></p>
+          <h2>Perguntas frequentes</h2>
+          <p>Não achou a sua? Me pergunte no WhatsApp.</p>
+        </header>
+        <div class="faq reveal">
+          <details>
+            <summary>Quanto custa?</summary>
+            <p>Depende do que o projeto precisa. Me conta a ideia no WhatsApp e eu te mando um orçamento sem compromisso.</p>
+          </details>
+          <details>
+            <summary>Quanto tempo leva?</summary>
+            <p>Uma landing page fica pronta bem antes de um sistema com login e pagamentos. O prazo vai por escrito junto com o orçamento, antes de começar.</p>
+          </details>
+          <details>
+            <summary>Você atende fora de Brasília?</summary>
+            <p>Sim. Tudo funciona por WhatsApp e videochamada, para qualquer cidade do Brasil.</p>
+          </details>
+          <details>
+            <summary>Preciso entender de tecnologia?</summary>
+            <p>Não. Eu explico cada decisão em português claro e cuido com você da hospedagem e do domínio.</p>
+          </details>
+          <details>
+            <summary>E depois que estiver no ar?</summary>
+            <p>Você pode me chamar para ajustes e novas funções. A gente combina como vai ser a manutenção já na proposta.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chamada final -->
+    <section class="final">
+      <div class="final__terrain" id="terreno-final"></div>
+      <div class="wrap final__inner reveal">
+        <p class="kicker mono">Próxima parada <span>o seu projeto</span></p>
+        <h2>Tem uma ideia?<br>Vamos tirar do <em class="draft">papel</em>.</h2>
+        <a class="btn btn--paper" data-umami-event="WhatsApp" data-umami-event-origem="final" data-wa="Olá, Gabriel! Vim pelo seu site e quero um orçamento." href="https://wa.me/5561993279914">
+          <svg class="ico" aria-hidden="true"><use href="#wa"/></svg>Chamar no WhatsApp
+        </a>
+        <p class="final__note mono">Resposta direto comigo · (61) 99327-9914</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner mono">
+      <p class="footer__brand"><svg class="brand__mark" aria-hidden="true"><use href="#marca"/></svg>gserejo.com.br · Gabriel Serejo · Brasília, DF</p>
+      <nav aria-label="Links">
+        <a href="https://github.com/GSerejo" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/gabrielserejodev/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="/Curriculo/">Currículo</a>
+      </nav>
+    </div>
+  </footer>
+
+  <a class="wa-float" data-umami-event="WhatsApp" data-umami-event-origem="flutuante" data-wa="Olá, Gabriel! Vim pelo seu site e quero um orçamento." href="https://wa.me/5561993279914" aria-label="Pedir orçamento no WhatsApp">
+    <svg class="ico" aria-hidden="true"><use href="#wa"/></svg>
+  </a>
+
+  <script src="assets/dotgrid.js"></script>
+  <script src="assets/topography.js"></script>
+  <script type="module" src="assets/dobra.js"></script>
+  <script>
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Cada botão de WhatsApp leva uma mensagem pronta (atributo data-wa)
+    document.querySelectorAll('[data-wa]').forEach((a) => {
+      a.href = 'https://wa.me/5561993279914?text=' + encodeURIComponent(a.dataset.wa);
+      a.target = '_blank';
+      a.rel = 'noopener';
+    });
+
+    // Papel pontilhado de rascunho na primeira dobra (reage ao mouse e ao clique)
+    const papel = window.DotGrid && DotGrid(document.getElementById('papel'), { color: [243, 239, 230], alpha: 0.12, radius: 170 });
+
+    // Curvas de nível (Topography, React Bits, adaptado para JS puro) na chamada final
+    window.Topography && Topography(document.getElementById('terreno-final'), {
+      color: '#6f6757', hot: '#e4472b', lineCount: 26, lineWidth: 1, majorLines: true,
+      elevation: 0.9, tilt: 24, speed: 0.12, fog: 0.4, brightness: 1, intro: false
+    });
+
+    // Botão fixo só aparece depois da primeira dobra
+    const float = document.querySelector('.wa-float');
+    const topbar = document.querySelector('.topbar');
+    new IntersectionObserver(([e]) => float.classList.toggle('is-on', !e.isIntersecting))
+      .observe(document.querySelector('.hero'));
+
+    // Topo escuro enquanto está sobre o hero
+    new IntersectionObserver(([e]) => topbar.classList.toggle('on-dark', e.isIntersecting), { rootMargin: `0px 0px -${Math.max(0, innerHeight - 64)}px 0px` })
+      .observe(document.querySelector('.hero'));
+    topbar.classList.add('on-dark');
+
+    // Entradas suaves ao rolar
+    const reveal = document.querySelectorAll('.reveal');
+    if (reduce || !('IntersectionObserver' in window)) {
+      reveal.forEach((el) => el.classList.add('is-in'));
+    } else {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+        });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      reveal.forEach((el) => io.observe(el));
+    }
+
+    // Rascunho → no ar: arrastar, passar o mouse ou usar as setas
+    document.querySelectorAll('.compare').forEach((fig) => {
+      const range = fig.querySelector('.compare__range');
+      const set = (v) => { fig.style.setProperty('--pos', v + '%'); range.value = v; };
+      range.addEventListener('input', () => set(range.value));
+      fig.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        const r = fig.getBoundingClientRect();
+        set(Math.round(Math.min(100, Math.max(0, ((e.clientX - r.left) / r.width) * 100))));
+      });
+      if (reduce) return;
+      // Na primeira vez que aparece, o rascunho "vira" o site de verdade
+      set(100);
+      new IntersectionObserver(([e], obs) => {
+        if (!e.isIntersecting) return;
+        obs.disconnect();
+        const t0 = performance.now();
+        const step = (t) => {
+          const k = Math.min(1, (t - t0) / 1600);
+          const ease = 1 - Math.pow(1 - k, 3);
+          set(Math.round(100 - ease * 55));
+          if (k < 1) requestAnimationFrame(step);
+        };
+        setTimeout(() => requestAnimationFrame(step), 350);
+      }, { threshold: 0.5 }).observe(fig);
+    });
+
+    // Faixa de serviços: anda com a rolagem e um pouco sozinha
+    const track = document.querySelector('.ticker__track');
+    if (track && !reduce) {
+      let on = false, drift = 0, lastT = 0;
+      const group = track.firstElementChild;
+      const run = (t) => {
+        if (!on) return;
+        drift += lastT ? (t - lastT) / 1000 * 28 : 0; lastT = t;
+        const w = group.offsetWidth;
+        const x = ((scrollY * 0.45 + drift) % w + w) % w;
+        track.style.transform = `translate3d(${-x}px,0,0)`;
+        requestAnimationFrame(run);
+      };
+      new IntersectionObserver(([e]) => { on = e.isIntersecting; lastT = 0; if (on) requestAnimationFrame(run); }).observe(track);
+    }
+
+    // Parallax: imagens andam num ritmo um pouco diferente da página
+    const layers = [...document.querySelectorAll('[data-speed]')];
+    if (layers.length && !reduce) {
+      let queued = false;
+      const place = () => {
+        queued = false;
+        for (const el of layers) {
+          const r = el.parentElement.getBoundingClientRect();
+          const off = (r.top + r.height / 2 - innerHeight / 2) * -(+el.dataset.speed);
+          el.style.translate = `0 ${off.toFixed(1)}px`;
+        }
+      };
+      addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(place); } }, { passive: true });
+      place();
+    }
+
+    // Cartões de projeto inclinam em 3D seguindo o mouse
+    if (!reduce && matchMedia('(hover: hover)').matches) {
+      document.querySelectorAll('.compare, .phone-stage').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+          card.style.setProperty('--rx', (-y * 5).toFixed(2) + 'deg');
+          card.style.setProperty('--ry', (x * 7).toFixed(2) + 'deg');
+        });
+        card.addEventListener('pointerleave', () => { card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg'); });
+      });
+    }
+
+    // A rota se desenha conforme a página rola
+    const route = document.querySelector('.route');
+    const ink = document.querySelector('.route__ink');
+    const drawRoute = () => {
+      const r = route.getBoundingClientRect();
+      const k = Math.min(1, Math.max(0, (innerHeight * 0.85 - r.top) / (r.height + innerHeight * 0.35)));
+      ink.style.strokeDashoffset = 1 - k;
+      route.style.setProperty('--progress', k);
+    };
+    if (reduce) ink.style.strokeDashoffset = 0;
+    else { addEventListener('scroll', drawRoute, { passive: true }); drawRoute(); }
+  </script>
 </body>
+
 </html>

@@ -2,16 +2,46 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<!-- Qualquer endereço antigo (ex.: /winglass/privacidade.html) vai para a página equivalente em winglass.com.br. -->
-<title>WinGlass · winglass.com.br</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
+<!-- Endereços antigos do WinGlass (ex.: /winglass/privacidade.html) vão para a página equivalente em winglass.com.br. -->
 <script>
-  var p = location.pathname.replace(/^\/winglass(\/|$)/, "/").replace(/\.html$/, "").replace(/\/index$/, "/");
-  location.replace("https://winglass.com.br" + p + location.search + location.hash);
+  if (/^\/winglass(\/|$)/.test(location.pathname)) {
+    var p = location.pathname.replace(/^\/winglass(\/|$)/, "/").replace(/\.html$/, "").replace(/\/index$/, "/");
+    location.replace("https://winglass.com.br" + p + location.search + location.hash);
+  }
 </script>
-<meta http-equiv="refresh" content="0; url=https://winglass.com.br/">
+<title>Página não encontrada · gserejo.com.br</title>
+<link rel="icon" href="/assets/marca/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Martian+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root { --paper: #f3efe6; --ink: #15140f; --muted: #8a8270; --accent: #e4472b; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 32px 20px;
+    background: var(--ink) radial-gradient(rgba(243, 239, 230, .12) 1.2px, transparent 1.4px) 0 0 / 28px 28px;
+    color: var(--paper); font: 400 17px/1.6 'Archivo', system-ui, sans-serif; text-align: center;
+  }
+  main { display: grid; gap: 22px; justify-items: center; max-width: 640px; }
+  .mono { font: 400 12px/1 'Martian Mono', monospace; color: var(--muted); text-transform: uppercase; letter-spacing: .02em; }
+  h1 { margin: 0; font-size: clamp(64px, 16vw, 170px); font-weight: 900; font-stretch: 125%; line-height: .85; letter-spacing: -0.05em; }
+  h1 em { font-style: normal; color: transparent; -webkit-text-stroke: max(1.5px, .012em) var(--paper); }
+  h1 i { font-style: normal; color: var(--accent); }
+  p { margin: 0; color: #cfc7b6; }
+  a.btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; transition: transform .25s; }
+  a.btn:hover { transform: translateY(-2px); }
+  svg { width: 74px; height: 74px; }
+</style>
 </head>
 <body>
-<p>O WinGlass agora está em <a href="https://winglass.com.br/">winglass.com.br</a>.</p>
+<main>
+  <svg viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(-1 3)"><path d="M36 9C28 14 22 22 21 32M36 9c4 8 7 16 8 25M14.23 34.33A11 11 0 1 1 10.66 39.24" fill="none" stroke="#f3efe6" stroke-width="2.6" stroke-linecap="round"/><path d="M36 9c5-6 15-7 21-3-5 5-15 6-21 3Z" fill="#f3efe6"/><circle cx="44" cy="45" r="11.5" fill="#e4472b"/><circle cx="40" cy="41" r="2.2" fill="#f3efe6"/></g></svg>
+  <p class="mono">Erro 404 · rota não encontrada</p>
+  <h1>4<em>0</em>4<i>.</i></h1>
+  <p>Essa página voou para longe. Mas a sua ideia ainda pode sair do papel.</p>
+  <a class="btn" href="/">Voltar para o início</a>
+</main>
 </body>
 </html>
