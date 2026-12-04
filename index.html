@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Gabriel Serejo · Do papel pro ar</title>
   <meta name="description" content="Desenvolvedor full stack em Brasília. Crio sites, landing pages, sistemas web (SaaS), apps e automações sob medida para o seu negócio. Peça um orçamento pelo WhatsApp.">
   <meta name="google-site-verification" content="QSICTYDaZ-FK0YP43R3VjcUf0Q7S3Plj_HB8jOetEnw" />
@@ -22,8 +22,10 @@
   <link rel="apple-touch-icon" href="assets/marca/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" crossorigin>
   <!-- Estatísticas (Umami, sem cookies): entra aqui quando a conta existir -->
   <!-- <script defer src="https://cloud.umami.is/script.js" data-website-id="ID-DO-SITE" data-domains="gserejo.com.br"></script> -->
   <script type="application/ld+json">
@@ -154,7 +156,7 @@
         <header class="head reveal">
           <p class="kicker mono">Pontos no mapa <span>03 no ar</span></p>
           <h2>Projetos que saíram do papel</h2>
-          <p>Arraste a linha para ver cada um do rascunho até o que está no ar hoje.</p>
+          <p>Arraste a linha <span class="only-touch">com o dedo </span>para ver cada um do rascunho até o que está no ar hoje.</p>
         </header>
 
         <article class="case reveal">
@@ -317,7 +319,7 @@
         <header class="head head--side reveal">
           <p class="kicker mono">Dúvidas <span>05</span></p>
           <h2>Perguntas frequentes</h2>
-          <p>Não achou a sua? Me pergunte no WhatsApp.</p>
+          <p>Não achou a sua? <a data-umami-event="WhatsApp" data-umami-event-origem="duvidas" data-wa="Olá, Gabriel! Vim pelo seu site e tenho uma dúvida." href="https://wa.me/5561993279914">Me pergunte no WhatsApp</a>.</p>
         </header>
         <div class="faq reveal">
           <details>
@@ -353,7 +355,7 @@
         <a class="btn btn--paper" data-umami-event="WhatsApp" data-umami-event-origem="final" data-wa="Olá, Gabriel! Vim pelo seu site e quero um orçamento." href="https://wa.me/5561993279914">
           <svg class="ico" aria-hidden="true"><use href="#wa"/></svg>Chamar no WhatsApp
         </a>
-        <p class="final__note mono">Resposta direto comigo · (61) 99327-9914</p>
+        <p class="final__note mono">Resposta direto comigo · <a data-umami-event="WhatsApp" data-umami-event-origem="telefone" data-wa="Olá, Gabriel! Vim pelo seu site e quero um orçamento." href="https://wa.me/5561993279914">(61) 99327-9914</a></p>
       </div>
     </section>
   </main>
@@ -378,6 +380,8 @@
   <script type="module" src="assets/dobra.js"></script>
   <script>
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Celular: sem mouse e tela estreita. Efeitos de mouse e parallax ficam só no computador.
+    const desktop = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 761px)').matches;
 
     // Cada botão de WhatsApp leva uma mensagem pronta (atributo data-wa)
     document.querySelectorAll('[data-wa]').forEach((a) => {
@@ -398,8 +402,13 @@
     // Botão fixo só aparece depois da primeira dobra
     const float = document.querySelector('.wa-float');
     const topbar = document.querySelector('.topbar');
-    new IntersectionObserver(([e]) => float.classList.toggle('is-on', !e.isIntersecting))
-      .observe(document.querySelector('.hero'));
+    // ...e some na chamada final, que já tem o botão grande (não cobre nada no celular)
+    const seen = new Map();
+    const floatIO = new IntersectionObserver((entries) => {
+      entries.forEach((e) => seen.set(e.target, e.isIntersecting));
+      float.classList.toggle('is-on', ![...seen.values()].some(Boolean));
+    });
+    ['.hero', '.final', '.footer'].forEach((q) => floatIO.observe(document.querySelector(q)));
 
     // Topo escuro enquanto está sobre o hero
     new IntersectionObserver(([e]) => topbar.classList.toggle('on-dark', e.isIntersecting), { rootMargin: `0px 0px -${Math.max(0, innerHeight - 64)}px 0px` })
@@ -419,16 +428,35 @@
       reveal.forEach((el) => io.observe(el));
     }
 
-    // Rascunho → no ar: arrastar, passar o mouse ou usar as setas
+    // Rascunho → no ar: arrastar com o dedo, passar o mouse ou usar as setas
     document.querySelectorAll('.compare').forEach((fig) => {
       const range = fig.querySelector('.compare__range');
       const set = (v) => { fig.style.setProperty('--pos', v + '%'); range.value = v; };
+      const at = (e) => { const r = fig.getBoundingClientRect(); return Math.round(Math.min(100, Math.max(0, ((e.clientX - r.left) / r.width) * 100))); };
       range.addEventListener('input', () => set(range.value));
-      fig.addEventListener('pointermove', (e) => {
-        if (e.pointerType !== 'mouse') return;
-        const r = fig.getBoundingClientRect();
-        set(Math.round(Math.min(100, Math.max(0, ((e.clientX - r.left) / r.width) * 100))));
+      fig.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') set(at(e)); });
+      // Toque: arrastar na horizontal move a linha; na vertical, a página rola normalmente (touch-action: pan-y)
+      let touch = null;
+      fig.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse') return;
+        touch = { x: e.clientX, y: e.clientY, drag: false, id: e.pointerId };
       });
+      fig.addEventListener('pointermove', (e) => {
+        if (!touch || e.pointerId !== touch.id) return;
+        if (!touch.drag) {
+          const dx = Math.abs(e.clientX - touch.x), dy = Math.abs(e.clientY - touch.y);
+          if (dy > dx && dy > 6) { touch = null; return; }
+          if (dx > 6) { touch.drag = true; fig.classList.add('is-drag'); try { fig.setPointerCapture(e.pointerId); } catch (_) {} }
+        }
+        if (touch.drag) set(at(e));
+      });
+      const end = (e) => {
+        if (!touch || e.pointerId !== touch.id) return;
+        if (!touch.drag && e.type === 'pointerup') set(at(e));   // toque rápido leva a linha até o dedo
+        touch = null; fig.classList.remove('is-drag');
+      };
+      fig.addEventListener('pointerup', end);
+      fig.addEventListener('pointercancel', end);
       if (reduce) return;
       // Na primeira vez que aparece, o rascunho "vira" o site de verdade
       set(100);
@@ -464,7 +492,7 @@
 
     // Parallax: imagens andam num ritmo um pouco diferente da página
     const layers = [...document.querySelectorAll('[data-speed]')];
-    if (layers.length && !reduce) {
+    if (layers.length && !reduce && desktop) {
       let queued = false;
       const place = () => {
         queued = false;
@@ -479,7 +507,7 @@
     }
 
     // Cartões de projeto inclinam em 3D seguindo o mouse
-    if (!reduce && matchMedia('(hover: hover)').matches) {
+    if (!reduce && desktop) {
       document.querySelectorAll('.compare, .phone-stage').forEach((card) => {
         card.addEventListener('pointermove', (e) => {
           const r = card.getBoundingClientRect();

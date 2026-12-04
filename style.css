@@ -40,6 +40,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .skip { position: absolute; left: -999px; top: 8px; z-index: 100; background: var(--ink); color: var(--paper); padding: 8px 14px; border-radius: 6px; }
 .skip:focus { left: 8px; }
 .ico { width: 18px; height: 18px; fill: currentColor; flex: none; }
+/* Toque: sem o flash cinza do navegador e sem atraso de duplo toque */
+a, button, summary, input, label { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.only-touch { display: none; }
+@media (pointer: coarse) { .only-touch { display: inline; } }
 
 /* Rascunho: palavra só no contorno, como traço a lápis */
 .draft { font-style: normal; color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
@@ -249,6 +253,16 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .compare__tag--r { right: 14px; }
 .compare__range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
 .compare:has(.compare__range:focus-visible) { outline: 2px solid var(--accent); outline-offset: 4px; }
+/* No toque quem cuida do arraste é o script (o range continua para o teclado) */
+@media (pointer: coarse) {
+  .compare { cursor: auto; }
+  .compare__range { pointer-events: none; }
+  .compare__knob { width: 48px; height: 48px; margin: -24px 0 0 -24px; font-size: 19px; transition: transform .2s var(--ease); }
+  .compare.is-drag .compare__knob { transform: scale(1.12); }
+  .compare__knob::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid var(--accent); opacity: .5; animation: halo 2.2s var(--ease) infinite; }
+  .compare.is-drag .compare__knob::after { animation: none; opacity: 0; }
+}
+@keyframes halo { 0% { transform: scale(.9); opacity: .6; } 100% { transform: scale(1.5); opacity: 0; } }
 
 /* Celular do App Remédios */
 .phone-stage {
@@ -309,6 +323,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   transition: filter .5s var(--ease);
 }
 .about__photo:hover img { filter: none; }
+@media (hover: none) { .about__photo img { filter: none; } }
 .about__photo figcaption { position: absolute; left: 14px; bottom: 14px; padding: 5px 9px; border-radius: 6px; background: var(--paper); border: 1px solid var(--ink); text-transform: uppercase; }
 .about__text { display: grid; gap: 20px; }
 .about__text h2 { font-size: clamp(38px, 5vw, 64px); }
@@ -342,6 +357,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .final h2 { font-size: clamp(44px, 7.4vw, 104px); font-stretch: 122%; font-weight: 900; line-height: .95; letter-spacing: -0.035em; }
 .final .draft { -webkit-text-stroke-color: var(--paper); }
 .final__note { color: #a39a87; }
+.final__note a { color: var(--paper); text-underline-offset: 3px; }
+.head p a { font-weight: 600; text-underline-offset: 3px; }
+.head p a:hover { color: var(--accent); }
 
 /* ---------- Rodapé ---------- */
 .footer { background: var(--ink); color: #a39a87; border-top: 1px solid #2c2a23; }
@@ -354,7 +372,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* ---------- WhatsApp fixo ---------- */
 .wa-float {
-  position: fixed; right: 20px; bottom: 20px; z-index: 40;
+  position: fixed; z-index: 40;
+  right: max(20px, env(safe-area-inset-right)); bottom: max(20px, calc(env(safe-area-inset-bottom) + 12px));
   width: 58px; height: 58px; display: grid; place-items: center;
   border-radius: 50%; background: var(--wa); color: #fff;
   box-shadow: 0 10px 24px rgba(21, 20, 15, .25);
@@ -398,13 +417,26 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .steps li::after { width: 12px; margin-left: 4px; }
   .hero__stage::after { right: auto; left: 50%; top: 30%; translate: -50% -50%; }
 
-  .section { padding: 84px 0; }
-  .head { margin-bottom: 40px; }
+  .has-3d .hero { height: 190svh; }   /* animação inteira, com menos rolagem até o conteúdo */
+  .section { padding: 68px 0; }
+  .head { margin-bottom: 32px; gap: 12px; }
+  .head p:not(.kicker) { font-size: 16.5px; }
+  .btn--small { min-height: 44px; padding: 0 18px; }
+  .topbar .btn--small { padding: 0 16px; }
+  .legend__cta { min-height: 44px; padding: 0 18px; }
+  .case__links .btn { flex: 1 1 auto; }
+  .aside a, .arrow-link { display: inline-block; padding: 10px 0; }
+  .arrow-link { padding-bottom: 6px; }
+  .final__note a { display: inline-block; padding: 14px 4px; margin: -14px -4px; }
+  .head p a { display: inline-block; padding: 13px 0; margin: -13px 0; }
+  .brand { padding: 10px 0; }
+  .arrow-link { padding-top: 12px; }
   .legend__row { grid-template-columns: 40px minmax(0, 1fr); gap: 10px 14px; padding: 26px 0; }
   .legend__row p { grid-column: 2; grid-row: auto; }
   .legend__cta { grid-column: 2; grid-row: auto; justify-self: start; margin-top: 6px; }
   .legend__cta::after { display: none; }
-  .case { padding: 44px 0; }
+  .case { padding: 40px 0; gap: 28px; }
+  .case h3 { font-size: clamp(36px, 11vw, 48px); }
   .compare, .phone-stage, .about__photo img { box-shadow: 6px 6px 0 var(--ink); }
   .phone-stage { min-height: 400px; }
   .route__path { display: none; }
@@ -421,11 +453,14 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .about__photo { max-width: 320px; }
   .faq-grid { grid-template-columns: 1fr; gap: 32px; }
   .head--side { position: static; }
-  .faq summary { font-size: 18px; padding: 22px 0; }
+  .faq summary { font-size: 18px; padding: 20px 0; min-height: 64px; }
   .faq details p { padding-right: 0; }
-  .final { padding: 110px 0 100px; }
+  .final { padding: 96px 0 88px; }
   .final .btn { width: 100%; }
-  .footer__inner { flex-direction: column; align-items: flex-start; }
+  .footer__inner { flex-direction: column; align-items: flex-start; gap: 6px; padding: 22px 0 calc(22px + env(safe-area-inset-bottom)); }
+  .footer nav { gap: 4px; margin-left: -10px; }
+  .footer nav a { padding: 13px 10px; }
+  .wa-float { width: 56px; height: 56px; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, calc(env(safe-area-inset-bottom) + 10px)); }
 }
 
 @media (prefers-reduced-motion: reduce) {

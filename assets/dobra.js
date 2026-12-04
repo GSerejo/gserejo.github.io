@@ -53,8 +53,10 @@ requestAnimationFrame(tick);
 // ====================================================================================
 function init() {
   let renderer;
-  try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { return null; }
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  // Celular: a tela já tem alta densidade, então dispensa o antialias e limita a resolução (bateria e fluidez)
+  const touch = matchMedia('(pointer: coarse)').matches;
+  const dpr = Math.min(window.devicePixelRatio || 1, touch ? 1.75 : 2);
+  try { renderer = new THREE.WebGLRenderer({ antialias: dpr < 1.5, alpha: true, powerPreference: touch ? 'low-power' : 'default' }); } catch (e) { return null; }
   renderer.setPixelRatio(dpr);
   renderer.domElement.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block';
   host.appendChild(renderer.domElement);
