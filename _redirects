@@ -1,3 +1,7 @@
 # Cloudflare Pages: endereços antigos do WinGlass vão para o site novo
 /winglass/*  https://winglass.com.br/:splat  301
 /winglass    https://winglass.com.br/        301
+
+# Currículo saiu de /Curriculo/ (maiúscula) para /curriculo/
+/Curriculo    /curriculo/                     301
+/Curriculo/*  /curriculo/:splat               301
