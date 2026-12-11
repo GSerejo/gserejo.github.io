@@ -91,6 +91,9 @@ a, button, summary, input, label { -webkit-tap-highlight-color: transparent; tou
 .topbar.on-dark .brand__tld { color: #8a8270; }
 .topbar.on-dark .nav a { color: #cfc7b6; }
 .topbar.on-dark .btn--ink { --bg: var(--paper); --fg: var(--ink); }
+.topbar__cv { margin-right: -16px; }   /* fica colado ao botão de orçamento (gap do topo é 28px) */
+.topbar.on-dark .topbar__cv { --bg: transparent; --fg: var(--paper); border-color: rgba(243, 239, 230, .45); }
+.topbar.on-dark .topbar__cv:hover { --bg: var(--paper); --fg: var(--ink); border-color: var(--paper); }
 
 /* ---------- Primeira dobra: a folha que vira avião ---------- */
 /* --p: rolagem dentro do hero (0→1) · --mx/--my: mouse (-1→1), vindos de assets/dobra.js */
@@ -612,7 +615,21 @@ a.src:hover { border-color: var(--ink); }
   .head { margin-bottom: 32px; gap: 12px; }
   .head p:not(.kicker) { font-size: 16.5px; }
   .btn--small { min-height: 44px; padding: 0 18px; }
-  .topbar .btn--small { padding: 0 16px; }
+  .topbar__inner { gap: 8px; }
+  .topbar .btn--small { padding: 0 14px; font-size: 13.5px; }
+  .topbar__cv { margin-left: auto; margin-right: 0; }
+}
+/* celular: o nome encurta para caber marca + Currículo + Orçamento numa linha */
+@media (max-width: 430px) {
+  .topbar .brand__tld { display: none; }
+}
+@media (max-width: 374px) {
+  .topbar .btn--ink .ico { display: none; }
+  .topbar .btn--small { padding: 0 11px; }
+}
+@media (max-width: 350px) {
+  .topbar .brand { font-size: 15px; gap: 6px; }
+  .topbar .btn--small { padding: 0 9px; font-size: 12.5px; }
   .legend__cta { min-height: 44px; padding: 0 18px; }
   .case__links .btn { flex: 1 1 auto; }
   .aside a, .arrow-link { display: inline-block; padding: 10px 0; }
