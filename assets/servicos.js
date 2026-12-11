@@ -3,7 +3,7 @@
  * e desamassa na tela; ao fechar, amassa de novo. O endereço ganha #servico-<nome>, então o
  * botão voltar do celular fecha o modal e dá para mandar o link direto de um serviço.
  */
-import { Papel } from './amassado.js';
+import { Papel, preparar } from './amassado.js';
 
 const dlg = document.getElementById('servico');
 const sheet = dlg.querySelector('.sheet');
@@ -108,6 +108,13 @@ addEventListener('popstate', () => {
   if (dlg.open && !s) close(true);
   else if (!dlg.open && s) open(s, null, false);
 });
+
+// a simulação da dobra leva alguns décimos de segundo: calcula quando o navegador estiver à toa
+if (!reduce) {
+  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 1500));
+  const warm = () => idle(() => preparar(Math.min(innerWidth - 32, 880), Math.min(innerHeight - 32, 880)), { timeout: 4000 });
+  document.readyState === 'complete' ? warm() : addEventListener('load', warm, { once: true });
+}
 
 // link direto: gserejo.com.br/#servico-ia
 const first = location.hash.replace('#servico-', '');
