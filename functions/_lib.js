@@ -58,11 +58,14 @@ export async function googleReviews(env) {
   }
 }
 
-// compara o token do painel sem vazar o tamanho/tempo
+// mensagem de erro do login: avisa se a senha cadastrada no Cloudflare for curta demais
+export const authMsg = (env) => (String(env.ADMIN_TOKEN || '').trim().length < 6 ? 'A senha cadastrada no Cloudflare (ADMIN_TOKEN) precisa ter pelo menos 6 caracteres.' : 'Senha incorreta.');
+
+// compara o token do painel em tempo constante
 export function authorized(request, env) {
-  const want = env.ADMIN_TOKEN || '';
-  const got = (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
-  if (!want || want.length < 12 || got.length !== want.length) return false;
+  const want = String(env.ADMIN_TOKEN || '').trim();
+  const got = (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '').trim();
+  if (want.length < 6 || got.length !== want.length) return false;
   let diff = 0;
   for (let i = 0; i < want.length; i++) diff |= want.charCodeAt(i) ^ got.charCodeAt(i);
   return diff === 0;

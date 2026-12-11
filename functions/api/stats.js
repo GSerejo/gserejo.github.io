@@ -1,11 +1,11 @@
 // GET /api/stats?site=landing|curriculo&dias=30 → números do painel (precisa do ADMIN_TOKEN)
-import { json, authorized, ensureSchema } from '../_lib.js';
+import { json, authorized, authMsg, ensureSchema } from '../_lib.js';
 
 const NO_STORE = { 'cache-control': 'no-store' };
 
 export async function onRequestGet({ request, env }) {
   if (!env.ADMIN_TOKEN) return json({ erro: 'Configure o segredo ADMIN_TOKEN.' }, 503, NO_STORE);
-  if (!authorized(request, env)) return json({ erro: 'Senha incorreta.' }, 401, NO_STORE);
+  if (!authorized(request, env)) return json({ erro: authMsg(env) }, 401, NO_STORE);
   const db = env.DB;
   if (!db) return json({ erro: 'O banco de estatísticas (D1 "DB") ainda não está ligado ao site.' }, 503, NO_STORE);
   await ensureSchema(db);

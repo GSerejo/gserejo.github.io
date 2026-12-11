@@ -1,6 +1,6 @@
 // Links de campanha (UTM) salvos no painel, com link curto gserejo.com.br/l/<nome>
 // GET → lista com visitas de cada um · POST { acao: 'criar', ... } | { acao: 'remover', slug }
-import { json, authorized, readList, writeList, ensureSchema, clean } from '../_lib.js';
+import { json, authorized, authMsg, readList, writeList, ensureSchema, clean } from '../_lib.js';
 
 const NO_STORE = { 'cache-control': 'no-store' };
 const SLUG = /^[a-z0-9][a-z0-9-]{1,39}$/;
@@ -19,7 +19,7 @@ async function withStats(env, links) {
 export async function onRequest({ request, env }) {
   const kv = env.AVALIACOES;
   if (!kv || !env.ADMIN_TOKEN) return json({ erro: 'Configure o KV AVALIACOES e o segredo ADMIN_TOKEN.' }, 503, NO_STORE);
-  if (!authorized(request, env)) return json({ erro: 'Senha incorreta.' }, 401, NO_STORE);
+  if (!authorized(request, env)) return json({ erro: authMsg(env) }, 401, NO_STORE);
   let links = await readList(kv, 'links');
   if (request.method === 'GET') return json({ links: await withStats(env, links) }, 200, NO_STORE);
   if (request.method !== 'POST') return json({ erro: 'Método não suportado.' }, 405, NO_STORE);

@@ -1,13 +1,13 @@
 // Painel de moderação (/admin/). Precisa do segredo ADMIN_TOKEN no Cloudflare Pages.
 // GET  → pendentes e aprovadas · POST { acao: 'aprovar' | 'recusar' | 'remover', id }
-import { json, readList, writeList, authorized } from '../_lib.js';
+import { json, readList, writeList, authorized, authMsg } from '../_lib.js';
 
 const NO_STORE = { 'cache-control': 'no-store' };
 
 export async function onRequest({ request, env }) {
   const kv = env.AVALIACOES;
   if (!kv || !env.ADMIN_TOKEN) return json({ erro: 'Configure o KV AVALIACOES e o segredo ADMIN_TOKEN.' }, 503, NO_STORE);
-  if (!authorized(request, env)) return json({ erro: 'Senha incorreta.' }, 401, NO_STORE);
+  if (!authorized(request, env)) return json({ erro: authMsg(env) }, 401, NO_STORE);
 
   if (request.method === 'GET') {
     const [pendentes, aprovadas] = await Promise.all([readList(kv, 'pendentes'), readList(kv, 'aprovadas')]);
