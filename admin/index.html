@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Avaliações · painel</title>
+<link rel="icon" href="/assets/marca/favicon.svg" type="image/svg+xml">
+<style>
+  :root { --paper: #f3efe6; --ink: #15140f; --line: #d8cfbd; --muted: #776f5f; --accent: #e4472b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; padding: 24px 16px 60px; }
+  main { max-width: 760px; margin: 0 auto; display: grid; gap: 20px; }
+  h1 { margin: 0; font-size: 26px; } h2 { margin: 12px 0 0; font-size: 18px; }
+  form { display: flex; gap: 8px; flex-wrap: wrap; }
+  input { flex: 1 1 220px; min-height: 46px; padding: 10px 12px; font: inherit; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; }
+  button { min-height: 44px; padding: 0 16px; font: 600 15px system-ui; border-radius: 999px; border: 1.5px solid var(--ink); background: var(--ink); color: var(--paper); cursor: pointer; }
+  button.alt { background: transparent; color: var(--ink); }
+  button.danger { background: var(--accent); border-color: var(--accent); }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  li { padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: #fffdf8; display: grid; gap: 8px; }
+  .meta { color: var(--muted); font-size: 13px; } .stars { color: var(--accent); letter-spacing: 2px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; } .msg { min-height: 1.5em; color: var(--accent); font-weight: 600; }
+  p.txt { margin: 0; white-space: pre-line; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Avaliações do site</h1>
+  <form id="login">
+    <input id="token" type="password" autocomplete="current-password" placeholder="Senha do painel (ADMIN_TOKEN)" required>
+    <button>Entrar</button>
+  </form>
+  <p class="msg" id="msg" role="status"></p>
+  <section id="painel" hidden>
+    <h2>Esperando aprovação (<span id="np">0</span>)</h2>
+    <ul id="pendentes"></ul>
+    <h2>Publicadas (<span id="na">0</span>)</h2>
+    <ul id="aprovadas"></ul>
+  </section>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  let token = sessionStorage.getItem('adm') || '';
+  const call = async (method, body) => {
+    const r = await fetch('/api/admin', { method, headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json' }, body: body && JSON.stringify(body) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.erro || 'Erro ' + r.status);
+    return j;
+  };
+  const item = (r, actions) => {
+    const li = document.createElement('li');
+    const head = document.createElement('div'); head.className = 'meta';
+    head.textContent = `${r.nome} · ${new Date(r.data).toLocaleString('pt-BR')}${r.servico ? ' · ' + r.servico : ''}`;
+    const st = document.createElement('div'); st.className = 'stars'; st.textContent = '★'.repeat(r.nota) + '☆'.repeat(5 - r.nota);
+    const t = document.createElement('p'); t.className = 'txt'; t.textContent = r.texto;
+    const row = document.createElement('div'); row.className = 'row';
+    actions.forEach(([label, acao, cls]) => {
+      const b = document.createElement('button'); b.textContent = label; if (cls) b.className = cls;
+      b.onclick = async () => {
+        if (acao !== 'aprovar' && !confirm('Tem certeza? Isso não pode ser desfeito.')) return;
+        try { render(await call('POST', { acao, id: r.id })); } catch (e) { $('msg').textContent = e.message; }
+      };
+      row.appendChild(b);
+    });
+    li.append(head, st, t, row);
+    return li;
+  };
+  const render = (d) => {
+    $('painel').hidden = false; $('login').hidden = true; $('msg').textContent = '';
+    $('np').textContent = d.pendentes.length; $('na').textContent = d.aprovadas.length;
+    $('pendentes').replaceChildren(...d.pendentes.map((r) => item(r, [['Publicar', 'aprovar'], ['Recusar', 'recusar', 'alt']])));
+    $('aprovadas').replaceChildren(...d.aprovadas.map((r) => item(r, [['Remover do site', 'remover', 'danger']])));
+  };
+  const load = async () => {
+    try { render(await call('GET')); sessionStorage.setItem('adm', token); }
+    catch (e) { $('msg').textContent = e.message; sessionStorage.removeItem('adm'); $('login').hidden = false; }
+  };
+  $('login').onsubmit = (e) => { e.preventDefault(); token = $('token').value.trim(); load(); };
+  if (token) load();
+</script>
+</body>
+</html>
