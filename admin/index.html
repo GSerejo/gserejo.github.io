@@ -4,80 +4,577 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Avaliações · painel</title>
+<title>Painel gserejo</title>
 <link rel="icon" href="/assets/marca/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root { --paper: #f3efe6; --ink: #15140f; --line: #d8cfbd; --muted: #776f5f; --accent: #e4472b; }
+  :root {
+    --paper: #f3efe6; --paper-2: #ebe5d8; --card: #fffdf8; --ink: #15140f; --ink-2: #3a3833; --muted: #776f5f; --line: #d8cfbd;
+    --accent: #e4472b; --s1: #e4472b; --s2: #2b6f9e; --good: #1d7a45; --bad: #b3261e;
+    --sans: Archivo, system-ui, sans-serif; --mono: "Martian Mono", ui-monospace, monospace;
+  }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; padding: 24px 16px 60px; }
-  main { max-width: 760px; margin: 0 auto; display: grid; gap: 20px; }
-  h1 { margin: 0; font-size: 26px; } h2 { margin: 12px 0 0; font-size: 18px; }
-  form { display: flex; gap: 8px; flex-wrap: wrap; }
-  input { flex: 1 1 220px; min-height: 46px; padding: 10px 12px; font: inherit; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; }
-  button { min-height: 44px; padding: 0 16px; font: 600 15px system-ui; border-radius: 999px; border: 1.5px solid var(--ink); background: var(--ink); color: var(--paper); cursor: pointer; }
-  button.alt { background: transparent; color: var(--ink); }
-  button.danger { background: var(--accent); border-color: var(--accent); }
-  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-  li { padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: #fffdf8; display: grid; gap: 8px; }
-  .meta { color: var(--muted); font-size: 13px; } .stars { color: var(--accent); letter-spacing: 2px; }
-  .row { display: flex; gap: 8px; flex-wrap: wrap; } .msg { min-height: 1.5em; color: var(--accent); font-weight: 600; }
-  p.txt { margin: 0; white-space: pre-line; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 15px/1.5 var(--sans); }
+  button, input, select { font: inherit; color: inherit; }
+  .mono { font-family: var(--mono); font-size: 11px; letter-spacing: .02em; text-transform: uppercase; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+
+  .top { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; align-items: center; gap: 16px; min-height: 64px; }
+  .brand { font-weight: 800; font-stretch: 115%; font-size: 18px; white-space: nowrap; }
+  .brand span { color: var(--muted); font-weight: 500; }
+  .tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; flex: 1; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { border: 0; background: none; padding: 0 14px; min-height: 44px; border-radius: 999px; cursor: pointer; font-weight: 600; white-space: nowrap; color: var(--ink-2); }
+  .tab[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+  .tab .badge { display: inline-grid; place-items: center; min-width: 20px; height: 20px; margin-left: 6px; padding: 0 6px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 11px; }
+  .out { border: 1.5px solid var(--ink); background: none; border-radius: 999px; min-height: 44px; padding: 0 16px; cursor: pointer; font-weight: 600; }
+
+  main { padding: 28px 0 80px; }
+  h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.05; font-stretch: 115%; font-weight: 800; margin: 0; letter-spacing: -.01em; }
+  h2 { font-size: 15px; margin: 0; font-weight: 700; }
+  .sub { color: var(--muted); margin: 6px 0 0; }
+  .bar { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { border: 1.5px solid var(--line); background: var(--card); border-radius: 999px; min-height: 44px; padding: 0 14px; cursor: pointer; font-weight: 600; font-size: 14px; }
+  .chip[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+  .switch { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-size: 14px; color: var(--ink-2); min-height: 44px; }
+  .switch input { width: 20px; height: 20px; accent-color: var(--ink); flex: none; }
+
+  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; min-width: 0; }
+  .card > header { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+  .card > header .mono { color: var(--muted); }
+  .c4 { grid-column: span 4; } .c6 { grid-column: span 6; } .c12 { grid-column: span 12; }
+  .kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; min-width: 0; }
+  .kpi.hero { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .kpi .mono { color: var(--muted); }
+  .kpi.hero .mono { color: #bdb4a2; }
+  .kpi b { display: block; font-size: clamp(26px, 3vw, 36px); line-height: 1.1; font-weight: 800; font-stretch: 112%; margin: 8px 0 4px; font-variant-numeric: tabular-nums; }
+  .delta { font-size: 12.5px; color: var(--muted); }
+  .kpi.hero .delta { color: #bdb4a2; }
+  .delta .up { color: var(--good); font-weight: 700; } .delta .down { color: var(--bad); font-weight: 700; }
+  .kpi.hero .delta .up { color: #7fd49f; } .kpi.hero .delta .down { color: #ff8a7a; }
+
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); }
+  .legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+  .chart { position: relative; height: 250px; touch-action: pan-y; }
+  .chart svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .chart .axis { fill: var(--muted); font: 10px var(--mono); }
+  .chart .grid-l { stroke: #ebe5d8; stroke-width: 1; }
+  .tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--paper); border-radius: 10px; padding: 9px 12px; font-size: 13px; line-height: 1.45; white-space: nowrap; transform: translate(-50%, calc(-100% - 12px)); opacity: 0; transition: opacity .12s; z-index: 2; }
+  .tip.on { opacity: 1; }
+  .tip i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+
+  .rows { display: grid; gap: 4px; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 5px 0; align-items: center; }
+  .row .lbl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
+  .row .val { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 14px; text-align: right; white-space: nowrap; }
+  .row .val small { color: var(--muted); font-weight: 400; margin-left: 6px; font-size: 12px; }
+  .row .track { grid-column: 1 / -1; height: 6px; background: var(--paper-2); border-radius: 4px; overflow: hidden; }
+  .row .fill { display: block; height: 100%; background: var(--s1); border-radius: 0 4px 4px 0; min-width: 2px; }
+  .empty { color: var(--muted); font-size: 14px; padding: 8px 0; margin: 0; }
+  .hours { display: grid; grid-template-columns: repeat(24, 1fr); gap: 2px; align-items: end; height: 120px; }
+  .hours div { background: var(--s1); border-radius: 3px 3px 0 0; min-height: 2px; }
+  .hours div:hover { background: var(--ink); }
+  .hours-x { display: grid; grid-template-columns: repeat(8, 1fr); margin-top: 6px; color: var(--muted); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th { text-align: left; font: 500 10.5px var(--mono); text-transform: uppercase; color: var(--muted); padding: 0 10px 8px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td { padding: 9px 10px 9px 0; border-bottom: 1px solid #efe9dd; vertical-align: top; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .scroll-x { overflow-x: auto; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--paper-2); font-size: 12px; white-space: nowrap; }
+
+  .form { display: grid; gap: 18px; }
+  .field { display: grid; gap: 6px; min-width: 0; }
+  .field > span { font-weight: 700; font-size: 14px; }
+  .field > small { color: var(--muted); font-size: 13px; }
+  .field input, .field select { width: 100%; min-height: 46px; padding: 10px 12px; background: #fff; border: 1.5px solid var(--line); border-radius: 10px; font-size: 16px; }
+  .field input:focus, .field select:focus { outline: none; border-color: var(--ink); }
+  .field .chips .chip { min-height: 38px; font-size: 13.5px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .out-url { display: grid; gap: 8px; padding: 16px; border-radius: 12px; background: var(--ink); color: var(--paper); }
+  .out-url code { font: 13px/1.5 var(--mono); word-break: break-all; color: #f3efe6; margin-bottom: 6px; }
+  .out-url .mono { color: #bdb4a2; }
+  .qr { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .qr #u-qr svg { width: 132px; height: 132px; background: #fff; border-radius: 8px; display: block; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--ink); background: var(--ink); color: var(--paper); font-weight: 700; cursor: pointer; text-decoration: none; font-size: 14.5px; }
+  .btn.alt { background: transparent; color: var(--ink); }
+  .btn.light { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+  .btn.ghost { background: transparent; color: var(--paper); border-color: #5a564c; }
+  .btn.danger { background: transparent; color: var(--bad); border-color: var(--bad); }
+  .btn.small { min-height: 40px; padding: 0 14px; font-size: 13.5px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hint { background: var(--paper-2); border-radius: 12px; padding: 14px 16px; font-size: 14px; color: var(--ink-2); }
+  .hint p { margin: 0 0 10px; } .hint p:last-child { margin: 0; }
+  .hint b { color: var(--ink); }
+
+  .item { display: grid; gap: 8px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: #fff; min-width: 0; }
+  .item .meta { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+  .item .stars { color: var(--accent); letter-spacing: 2px; }
+  .item p { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+  .item code { font: 12.5px var(--mono); word-break: break-all; }
+  .list { display: grid; gap: 12px; }
+
+  .login { max-width: 420px; margin: 12vh auto 0; display: grid; gap: 14px; padding: 0 16px; }
+  .login form { display: grid; gap: 10px; }
+  .login input { min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; font-size: 16px; }
+  .msg { min-height: 1.4em; color: var(--bad); font-weight: 600; margin: 0; }
+  .msg:empty { display: none; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); background: var(--ink); color: var(--paper); padding: 12px 18px; border-radius: 999px; font-weight: 600; opacity: 0; transition: .25s; pointer-events: none; z-index: 10; max-width: calc(100% - 32px); text-align: center; }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  @media (max-width: 980px) {
+    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kpi.hero { grid-column: span 2; }
+    .c4 { grid-column: span 6; } .c6 { grid-column: span 12; }
+  }
+  @media (max-width: 640px) {
+    .top .wrap { flex-wrap: wrap; gap: 6px 12px; padding-top: 10px; padding-bottom: 8px; }
+    .tabs { order: 3; flex-basis: 100%; }
+    .brand { flex: 1; }
+    .c4 { grid-column: span 12; }
+    .two { grid-template-columns: 1fr; }
+    .chart { height: 210px; }
+    .hide-m { display: none; }
+    .kpi { padding: 14px; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <h1>Avaliações do site</h1>
-  <form id="login">
+
+<section class="login" id="login" hidden>
+  <p class="mono">gserejo.com.br · painel</p>
+  <h1>Entrar no painel</h1>
+  <form id="login-form">
+    <label class="sr" for="token">Senha do painel</label>
     <input id="token" type="password" autocomplete="current-password" placeholder="Senha do painel (ADMIN_TOKEN)" required>
-    <button>Entrar</button>
+    <button class="btn">Entrar</button>
   </form>
-  <p class="msg" id="msg" role="status"></p>
-  <section id="painel" hidden>
-    <h2>Esperando aprovação (<span id="np">0</span>)</h2>
-    <ul id="pendentes"></ul>
-    <h2>Publicadas (<span id="na">0</span>)</h2>
-    <ul id="aprovadas"></ul>
-  </section>
-</main>
+  <p class="msg" id="login-msg" role="status"></p>
+</section>
+
+<div id="app" hidden>
+  <div class="top">
+    <div class="wrap">
+      <div class="brand">gserejo <span>painel</span></div>
+      <nav class="tabs" role="tablist" aria-label="Seções do painel">
+        <button class="tab" role="tab" data-tab="landing">Site</button>
+        <button class="tab" role="tab" data-tab="curriculo">Currículo</button>
+        <button class="tab" role="tab" data-tab="links">Links e UTM</button>
+        <button class="tab" role="tab" data-tab="avaliacoes">Avaliações<span class="badge" id="rev-badge" hidden>0</span></button>
+      </nav>
+      <button class="out" id="sair" type="button">Sair</button>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section id="view-stats" hidden>
+      <div class="bar">
+        <div>
+          <h1 id="st-title">Acessos ao site</h1>
+          <p class="sub" id="st-sub">gserejo.com.br</p>
+        </div>
+        <div class="chips" role="group" aria-label="Período">
+          <button class="chip" data-dias="7">7 dias</button>
+          <button class="chip" data-dias="30">30 dias</button>
+          <button class="chip" data-dias="90">90 dias</button>
+          <button class="chip" data-dias="365">12 meses</button>
+        </div>
+      </div>
+      <p class="msg" id="st-msg" role="status"></p>
+      <div class="kpis" id="kpis"></div>
+      <div class="grid">
+        <article class="card c12">
+          <header><h2>Visitantes e páginas vistas por dia</h2><div class="legend"><span><i style="background:var(--s1)"></i>Visitantes</span><span><i style="background:var(--s2)"></i>Páginas vistas</span></div></header>
+          <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
+        </article>
+        <article class="card c6"><header><h2>Por onde vieram</h2><span class="mono">visitas · pessoas</span></header><div class="rows" id="origens"></div></article>
+        <article class="card c6"><header><h2>Cliques</h2><span class="mono">cliques · pessoas</span></header><div class="rows" id="eventos"></div></article>
+        <article class="card c12"><header><h2>Campanhas (links com UTM)</h2><span class="mono">origem / meio / campanha</span></header><div class="scroll-x" id="campanhas"></div></article>
+        <article class="card c4"><header><h2>Cidades</h2><span class="mono">pessoas</span></header><div class="rows" id="cidades"></div></article>
+        <article class="card c4"><header><h2>Páginas</h2><span class="mono">vistas</span></header><div class="rows" id="paginas"></div></article>
+        <article class="card c4"><header><h2>Aparelhos</h2><span class="mono">pessoas</span></header><div class="rows" id="aparelhos"></div></article>
+        <article class="card c6"><header><h2>Horário das visitas</h2><span class="mono">horário de Brasília</span></header><div class="hours" id="horas"></div><div class="hours-x mono"><span>0h</span><span>3h</span><span>6h</span><span>9h</span><span>12h</span><span>15h</span><span>18h</span><span>21h</span></div></article>
+        <article class="card c6"><header><h2>Navegadores e sistemas</h2><span class="mono">pessoas</span></header><div class="rows" id="navs"></div></article>
+        <article class="card c12"><header><h2>Últimas visitas</h2><span class="mono">mais recentes primeiro</span></header><div class="scroll-x" id="recentes"></div></article>
+      </div>
+      <p style="margin-top:22px"><label class="switch"><input type="checkbox" id="ignorar"> Não contar as minhas visitas neste aparelho (abra o painel no celular e marque lá também)</label></p>
+    </section>
+
+    <section id="view-links" hidden>
+      <div class="bar"><div><h1>Links e UTM</h1><p class="sub">Crie um link para cada lugar onde você divulga e veja quantas pessoas vieram por ele.</p></div></div>
+      <div class="grid">
+        <article class="card c6">
+          <form class="form" id="utm-form" autocomplete="off">
+            <label class="field"><span>Para onde o link leva</span>
+              <select id="u-dest">
+                <optgroup label="Site">
+                  <option value="/">Página inicial</option>
+                  <option value="/#servicos">Serviços</option>
+                  <option value="/#servico-sites">Serviço: sites e landing pages</option>
+                  <option value="/#servico-sistemas">Serviço: SaaS e sistemas</option>
+                  <option value="/#servico-ia">Serviço: IA</option>
+                  <option value="/#servico-apps">Serviço: apps</option>
+                  <option value="/#servico-automacoes">Serviço: automações</option>
+                  <option value="/#servico-criativos">Serviço: slides, convites e vídeo</option>
+                  <option value="/#projetos">Projetos</option>
+                  <option value="/#avaliacoes">Avaliações (pedir para o cliente avaliar)</option>
+                </optgroup>
+                <optgroup label="Currículo">
+                  <option value="/curriculo/">Currículo (português)</option>
+                  <option value="/curriculo/?lang=en">Currículo (inglês)</option>
+                  <option value="/curriculo/historia.html">História do currículo</option>
+                </optgroup>
+                <option value="outro">Outro endereço…</option>
+              </select>
+            </label>
+            <label class="field" id="u-path-wrap" hidden><span>Endereço</span><input id="u-path" placeholder="/curriculo/historia.html?lang=en"></label>
+            <div class="field"><span>Onde você vai postar</span>
+              <div class="chips" id="u-src-chips"></div>
+              <input id="u-src" list="l-src" placeholder="instagram" aria-label="Origem (utm_source)">
+              <small>A rede ou o lugar. Vira utm_source.</small>
+            </div>
+            <div class="field"><span>Em que formato</span>
+              <div class="chips" id="u-med-chips"></div>
+              <input id="u-med" list="l-med" placeholder="bio" aria-label="Meio (utm_medium)">
+              <small>Bio, story, post, mensagem, cartão… Vira utm_medium.</small>
+            </div>
+            <div class="two">
+              <label class="field"><span>Campanha</span><input id="u-camp" placeholder="lancamento-site"><small>Nome para agrupar. Vira utm_campaign.</small></label>
+              <label class="field"><span>Detalhe (opcional)</span><input id="u-cont" placeholder="versao-a"><small>Para comparar versões. Vira utm_content.</small></label>
+            </div>
+            <div class="two">
+              <label class="field"><span>Nome no painel</span><input id="u-nome" placeholder="Bio do Instagram"></label>
+              <label class="field"><span>Link curto</span><input id="u-slug" placeholder="insta"><small>gserejo.com.br/l/<b id="u-slug-prev">insta</b></small></label>
+            </div>
+            <div class="out-url" aria-live="polite">
+              <span class="mono">Link curto</span>
+              <code id="u-short">—</code>
+              <span class="mono">Link completo</span>
+              <code id="u-url">—</code>
+              <div class="btns">
+                <button class="btn light" type="submit">Salvar e copiar link curto</button>
+                <button class="btn ghost" type="button" id="u-copy">Copiar completo</button>
+              </div>
+            </div>
+            <div class="qr"><div id="u-qr" role="img" aria-label="QR code do link"></div><div class="btns"><button class="btn alt" type="button" id="u-qr-dl">Baixar QR code</button></div></div>
+            <p class="msg" id="u-msg" role="status"></p>
+          </form>
+        </article>
+        <article class="card c6">
+          <header><h2>Como usar</h2></header>
+          <div class="hint">
+            <p><b>Um link para cada lugar.</b> Bio do Instagram, status do WhatsApp, assinatura de e-mail, cartão de visita (QR code), LinkedIn, candidatura de vaga… cada um com a sua origem.</p>
+            <p><b>Use o link curto.</b> Fica bonito para colar e funciona em qualquer lugar.</p>
+            <p><b>Sem UTM, WhatsApp e Instagram aparecem como "Direto"</b>, porque esses apps escondem de onde a pessoa veio. O link com UTM resolve isso.</p>
+          </div>
+          <header style="margin-top:22px"><h2>Links salvos</h2><span class="mono">desde a criação</span></header>
+          <div class="list" id="links"></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="view-avaliacoes" hidden>
+      <div class="bar"><div><h1>Avaliações</h1><p class="sub">As enviadas pelo site só aparecem depois que você publica.</p></div></div>
+      <p class="msg" id="rev-msg" role="status"></p>
+      <div class="grid">
+        <article class="card c6"><header><h2>Esperando aprovação</h2><span class="mono" id="np">0</span></header><div class="list" id="pendentes"></div></article>
+        <article class="card c6"><header><h2>Publicadas</h2><span class="mono" id="na">0</span></header><div class="list" id="aprovadas"></div></article>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<datalist id="l-src"><option value="instagram"><option value="whatsapp"><option value="linkedin"><option value="facebook"><option value="google"><option value="email"><option value="qrcode"><option value="github"><option value="tiktok"><option value="youtube"><option value="indicacao"></datalist>
+<datalist id="l-med"><option value="bio"><option value="story"><option value="post"><option value="reels"><option value="direct"><option value="status"><option value="mensagem"><option value="grupo"><option value="perfil"><option value="assinatura"><option value="cartao"><option value="impresso"><option value="anuncio"><option value="candidatura"></datalist>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
-  const $ = (id) => document.getElementById(id);
+(function () {
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => [...document.querySelectorAll(s)];
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmt = (n) => (+n || 0).toLocaleString('pt-BR');
+  const dur = (s) => { s = Math.round(+s || 0); if (!s) return '–'; const m = Math.floor(s / 60); return m ? `${m}min ${String(s % 60).padStart(2, '0')}s` : `${s}s`; };
+  const diaBR = (ts) => new Date(ts - 3 * 3600e3).toISOString().slice(0, 10);
+  const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+  const dShort = (d) => { const [, m, dd] = d.split('-'); return `${+dd} ${MES[+m - 1]}`; };
+  const when = (ts) => new Date(ts).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+  const toast = (t) => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2200); };
+  const copy = async (t) => { try { await navigator.clipboard.writeText(t); toast('Link copiado!'); } catch { prompt('Copie o link:', t); } };
+  const ls = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+
   let token = sessionStorage.getItem('adm') || '';
-  const call = async (method, body) => {
-    const r = await fetch('/api/admin', { method, headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json' }, body: body && JSON.stringify(body) });
+  const state = { tab: 'landing', dias: [7, 30, 90, 365].includes(+ls.get('adm-dias')) ? +ls.get('adm-dias') : 30 };
+
+  async function api(path, body) {
+    const r = await fetch(path, { method: body ? 'POST' : 'GET', headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json' }, body: body && JSON.stringify(body) });
     const j = await r.json().catch(() => ({}));
+    if (r.status === 401) { logout(j.erro || 'Senha incorreta.'); throw new Error(j.erro || 'Senha incorreta.'); }
     if (!r.ok) throw new Error(j.erro || 'Erro ' + r.status);
     return j;
+  }
+  function logout(msg) {
+    token = ''; sessionStorage.removeItem('adm');
+    $('#app').hidden = true; $('#login').hidden = false; $('#login-msg').textContent = msg || '';
+  }
+  $('#login-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    token = $('#token').value.trim();
+    sessionStorage.setItem('adm', token);
+    if (ls.get('gs-ignorar') == null) ls.set('gs-ignorar', '1');   // o dono não conta as próprias visitas
+    start();
+  });
+  $('#sair').addEventListener('click', () => logout(''));
+
+  async function start() {
+    try { await loadReviews(false); } catch (e) { return; }
+    if (!token) return;
+    $('#login').hidden = true; $('#app').hidden = false;
+    $('#ignorar').checked = ls.get('gs-ignorar') === '1';
+    go((location.hash || '#landing').slice(1));
+  }
+
+  // ---------- abas ----------
+  function go(tab) {
+    if (!['landing', 'curriculo', 'links', 'avaliacoes'].includes(tab)) tab = 'landing';
+    state.tab = tab;
+    history.replaceState(null, '', '#' + tab);
+    $$('.tab').forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === tab));
+    $('#view-stats').hidden = !(tab === 'landing' || tab === 'curriculo');
+    $('#view-links').hidden = tab !== 'links';
+    $('#view-avaliacoes').hidden = tab !== 'avaliacoes';
+    if (tab === 'landing' || tab === 'curriculo') loadStats();
+    if (tab === 'links') loadLinks();
+    if (tab === 'avaliacoes') loadReviews(true).catch(() => {});
+  }
+  $$('.tab').forEach((b) => b.addEventListener('click', () => go(b.dataset.tab)));
+  $$('[data-dias]').forEach((b) => b.addEventListener('click', () => { state.dias = +b.dataset.dias; ls.set('adm-dias', state.dias); loadStats(); }));
+  $('#ignorar').addEventListener('change', (e) => { ls.set('gs-ignorar', e.target.checked ? '1' : '0'); toast(e.target.checked ? 'Suas visitas não contam mais neste aparelho' : 'Suas visitas voltaram a contar'); });
+
+  // ---------- estatísticas ----------
+  let last = null;
+  async function loadStats() {
+    const site = state.tab;
+    $$('[data-dias]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.dias === state.dias));
+    $('#st-title').textContent = site === 'curriculo' ? 'Acessos ao currículo' : 'Acessos ao site';
+    $('#st-sub').textContent = site === 'curriculo' ? 'gserejo.com.br/curriculo' : 'gserejo.com.br';
+    $('#st-msg').textContent = '';
+    try {
+      const d = await api(`/api/stats?site=${site}&dias=${state.dias}`);
+      if (state.tab !== site) return;
+      last = d; render(d);
+    } catch (e) { $('#st-msg').textContent = e.message; }
+  }
+
+  const delta = (a, b) => {
+    if (!b) return a ? 'primeiros dados' : 'sem dados ainda';
+    const p = Math.round((a - b) / b * 100);
+    return `<span class="${p >= 0 ? 'up' : 'down'}">${p >= 0 ? '▲' : '▼'} ${Math.abs(p)}%</span> vs. período anterior`;
   };
-  const item = (r, actions) => {
-    const li = document.createElement('li');
-    const head = document.createElement('div'); head.className = 'meta';
-    head.textContent = `${r.nome} · ${new Date(r.data).toLocaleString('pt-BR')}${r.servico ? ' · ' + r.servico : ''}`;
-    const st = document.createElement('div'); st.className = 'stars'; st.textContent = '★'.repeat(r.nota) + '☆'.repeat(5 - r.nota);
-    const t = document.createElement('p'); t.className = 'txt'; t.textContent = r.texto;
-    const row = document.createElement('div'); row.className = 'row';
-    actions.forEach(([label, acao, cls]) => {
-      const b = document.createElement('button'); b.textContent = label; if (cls) b.className = cls;
-      b.onclick = async () => {
-        if (acao !== 'aprovar' && !confirm('Tem certeza? Isso não pode ser desfeito.')) return;
-        try { render(await call('POST', { acao, id: r.id })); } catch (e) { $('msg').textContent = e.message; }
-      };
-      row.appendChild(b);
-    });
-    li.append(head, st, t, row);
-    return li;
+  function render(d) {
+    const a = d.atual, b = d.anterior, cur = d.site === 'curriculo';
+    const k = [
+      ['Pessoas', fmt(a.visitantes), delta(a.visitantes, b.visitantes), true],
+      ['Visitas', fmt(a.visitas), delta(a.visitas, b.visitas)],
+      ['Páginas vistas', fmt(a.paginas), delta(a.paginas, b.paginas)],
+      ['Tempo médio', dur(a.tempo), a.rolagem ? `rolaram ${a.rolagem}% da página, em média` : 'com a página aberta'],
+      [cur ? 'Contatos e PDF' : 'Cliques no WhatsApp', fmt(a.conv), `${fmt(a.convPessoas)} ${a.convPessoas === 1 ? 'pessoa' : 'pessoas'}`]
+    ];
+    $('#kpis').innerHTML = k.map(([l, v, s, hero]) => `<div class="kpi${hero ? ' hero' : ''}"><span class="mono">${l}</span><b>${v}</b><span class="delta">${s}</span></div>`).join('');
+    chart(d);
+    bars('#origens', d.origens.map((r) => [r.nome || 'Direto', r.n, `${fmt(r.pessoas)} pess.`]), 'Ainda ninguém chegou neste período.');
+    bars('#eventos', d.eventos.map((r) => [r.nome + (r.detalhe ? ' · ' + r.detalhe : ''), r.n, `${fmt(r.pessoas)} pess.`]), 'Nenhum clique registrado ainda.');
+    bars('#cidades', d.cidades.map((r) => [r.nome, r.n]), 'Sem dados ainda.');
+    bars('#paginas', d.paginas.map((r) => [r.nome, r.n]), 'Sem dados ainda.');
+    bars('#aparelhos', d.disp.map((r) => [r.nome, r.n]), 'Sem dados ainda.');
+    bars('#navs', [...d.nav, ...d.so].map((r) => [r.nome, r.n]).sort((x, y) => y[1] - x[1]).slice(0, 10), 'Sem dados ainda.');
+    const h = Array(24).fill(0); d.horas.forEach((r) => { h[((r.hora % 24) + 24) % 24] += r.n; });
+    const hm = Math.max(1, ...h);
+    $('#horas').innerHTML = h.map((n, i) => `<div style="height:${Math.max(2, n / hm * 100)}%" title="${i}h: ${fmt(n)} ${n === 1 ? 'página vista' : 'páginas vistas'}"></div>`).join('');
+    $('#campanhas').innerHTML = d.campanhas.length
+      ? `<table><thead><tr><th>Origem</th><th>Meio</th><th>Campanha</th><th class="hide-m">Detalhe</th><th class="n">Visitas</th><th class="n">Pessoas</th></tr></thead><tbody>${d.campanhas.map((r) => `<tr><td>${esc(r.fonte)}</td><td>${esc(r.meio) || '–'}</td><td>${esc(r.campanha) || '–'}</td><td class="hide-m">${esc(r.conteudo) || '–'}</td><td class="n">${fmt(r.n)}</td><td class="n">${fmt(r.pessoas)}</td></tr>`).join('')}</tbody></table>`
+      : '<p class="empty">Ninguém chegou por link com UTM ainda. Crie os seus na aba <b>Links e UTM</b>.</p>';
+    $('#recentes').innerHTML = d.recentes.length
+      ? `<table><thead><tr><th>Quando</th><th>Veio de</th><th>Cidade</th><th class="hide-m">Aparelho</th><th class="hide-m">Página</th><th class="n">Tempo</th></tr></thead><tbody>${d.recentes.map((r) => `<tr><td>${when(r.ts)}</td><td>${esc(r.origem || 'Direto')}${r.campanha ? ` <span class="tag">${esc(r.campanha)}</span>` : ''}</td><td>${esc(r.cidade || '?')}${r.uf ? ' · ' + esc(r.uf) : ''}${r.pais && r.pais !== 'BR' ? ' (' + esc(r.pais) + ')' : ''}</td><td class="hide-m">${esc(r.disp)} · ${esc(r.nav)}</td><td class="hide-m">${esc(r.path)}</td><td class="n">${dur(r.dur)}</td></tr>`).join('')}</tbody></table>`
+      : '<p class="empty">Ainda sem visitas neste período. Os números começam a aparecer a partir de agora.</p>';
+  }
+
+  function bars(sel, rows, emptyText) {
+    const el = $(sel);
+    if (!rows.length) { el.innerHTML = `<p class="empty">${emptyText}</p>`; return; }
+    const max = Math.max(...rows.map((r) => r[1]), 1);
+    el.innerHTML = rows.map(([l, n, sub]) => `<div class="row" title="${esc(l)}: ${fmt(n)}"><span class="lbl">${esc(l)}</span><span class="val">${fmt(n)}${sub ? `<small>${esc(sub)}</small>` : ''}</span><span class="track"><span class="fill" style="width:${n / max * 100}%"></span></span></div>`).join('');
+  }
+
+  // linhas: visitantes (laranja) e páginas vistas (azul), mesmo eixo, com cursor e dica
+  function chart(d) {
+    const box = $('#chart'), tip = $('#tip');
+    box.querySelector('svg')?.remove();
+    tip.classList.remove('on');
+    const days = [];
+    for (let i = d.dias - 1; i >= 0; i--) days.push(diaBR(Date.now() - i * 864e5));
+    const by = Object.fromEntries(d.serie.map((r) => [r.dia, r]));
+    const A = days.map((x) => (by[x] ? by[x].visitantes : 0)), B = days.map((x) => (by[x] ? by[x].paginas : 0));
+    const W = box.clientWidth, H = box.clientHeight, L = 34, R = 12, T = 10, Bt = 24;
+    const raw = Math.max(4, ...A, ...B);
+    const step = Math.pow(10, Math.floor(Math.log10(raw / 4)));
+    const nice = [1, 2, 2.5, 5, 10].map((m) => m * step).find((s) => s * 4 >= raw);
+    const ymax = nice * 4;
+    const x = (i) => L + (days.length === 1 ? 0 : i / (days.length - 1)) * (W - L - R);
+    const y = (v) => T + (1 - v / ymax) * (H - T - Bt);
+    const line = (arr) => arr.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('');
+    let g = '';
+    for (let i = 0; i <= 4; i++) { const v = nice * i; g += `<line class="grid-l" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="axis" x="${L - 6}" y="${y(v) + 3}" text-anchor="end">${fmt(v)}</text>`; }
+    const every = Math.max(1, Math.ceil(days.length / (W < 500 ? 4 : 7)));
+    days.forEach((dd, i) => { if ((days.length - 1 - i) % every === 0) g += `<text class="axis" x="${x(i)}" y="${H - 6}" text-anchor="middle">${dShort(dd)}</text>`; });
+    const area = `${line(A)}L${x(A.length - 1)},${y(0)}L${x(0)},${y(0)}Z`;
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', `No período: ${fmt(A.reduce((s, v) => s + v, 0))} visitantes somando os dias e ${fmt(B.reduce((s, v) => s + v, 0))} páginas vistas`);
+    svg.innerHTML = `${g}<path d="${area}" fill="var(--s1)" opacity=".08"/>
+      <path d="${line(B)}" fill="none" stroke="var(--s2)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="${line(A)}" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      <g style="display:none"><line y1="${T}" y2="${H - Bt}" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 3"/><circle r="5" fill="var(--s2)" stroke="#fffdf8" stroke-width="2"/><circle r="5" fill="var(--s1)" stroke="#fffdf8" stroke-width="2"/></g>
+      <rect x="0" y="0" width="${W}" height="${H}" fill="transparent"/>`;
+    box.prepend(svg);
+    const cur = svg.querySelector('g'), [ln, cB, cA] = cur.children;
+    const move = (e) => {
+      const r = svg.getBoundingClientRect();
+      const i = Math.max(0, Math.min(days.length - 1, Math.round(((e.clientX - r.left) * (W / r.width) - L) / (W - L - R) * (days.length - 1))));
+      cur.style.display = '';
+      ln.setAttribute('x1', x(i)); ln.setAttribute('x2', x(i));
+      cA.setAttribute('cx', x(i)); cA.setAttribute('cy', y(A[i]));
+      cB.setAttribute('cx', x(i)); cB.setAttribute('cy', y(B[i]));
+      tip.innerHTML = `<b>${dShort(days[i])}</b><br><i style="background:var(--s1)"></i>${fmt(A[i])} ${A[i] === 1 ? 'visitante' : 'visitantes'}<br><i style="background:var(--s2)"></i>${fmt(B[i])} ${B[i] === 1 ? 'página vista' : 'páginas vistas'}`;
+      tip.style.left = Math.min(W - 85, Math.max(85, x(i))) + 'px';
+      tip.style.top = Math.max(60, Math.min(y(A[i]), y(B[i]))) + 'px';
+      tip.classList.add('on');
+    };
+    svg.addEventListener('pointermove', move);
+    svg.addEventListener('pointerdown', move);
+    svg.addEventListener('pointerleave', () => { cur.style.display = 'none'; tip.classList.remove('on'); });
+  }
+  let rz;
+  addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => last && !$('#view-stats').hidden && chart(last), 150); });
+
+  // ---------- links com UTM ----------
+  const SRC = ['instagram', 'whatsapp', 'linkedin', 'facebook', 'google', 'email', 'qrcode', 'github'];
+  const MED = { instagram: ['bio', 'story', 'post', 'reels', 'direct'], whatsapp: ['status', 'mensagem', 'grupo'], linkedin: ['perfil', 'post', 'mensagem', 'candidatura'], facebook: ['post', 'perfil', 'grupo'], google: ['perfil-empresa', 'anuncio'], email: ['assinatura', 'mensagem'], qrcode: ['cartao', 'impresso', 'adesivo'], github: ['perfil', 'readme'] };
+  const slug = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+  const f = { dest: $('#u-dest'), path: $('#u-path'), src: $('#u-src'), med: $('#u-med'), camp: $('#u-camp'), cont: $('#u-cont'), nome: $('#u-nome'), slug: $('#u-slug') };
+  let slugEdited = false, built = { url: '', short: '', qr: null }, links = [];
+  const chipRow = (el, list, input) => {
+    el.innerHTML = list.map((v) => `<button type="button" class="chip" data-v="${v}">${v}</button>`).join('');
+    el.querySelectorAll('.chip').forEach((c) => c.addEventListener('click', () => { input.value = c.dataset.v; build(); }));
   };
-  const render = (d) => {
-    $('painel').hidden = false; $('login').hidden = true; $('msg').textContent = '';
-    $('np').textContent = d.pendentes.length; $('na').textContent = d.aprovadas.length;
-    $('pendentes').replaceChildren(...d.pendentes.map((r) => item(r, [['Publicar', 'aprovar'], ['Recusar', 'recusar', 'alt']])));
-    $('aprovadas').replaceChildren(...d.aprovadas.map((r) => item(r, [['Remover do site', 'remover', 'danger']])));
-  };
-  const load = async () => {
-    try { render(await call('GET')); sessionStorage.setItem('adm', token); }
-    catch (e) { $('msg').textContent = e.message; sessionStorage.removeItem('adm'); $('login').hidden = false; }
-  };
-  $('login').onsubmit = (e) => { e.preventDefault(); token = $('token').value.trim(); load(); };
-  if (token) load();
+  chipRow($('#u-src-chips'), SRC, f.src);
+  let medFor = null;
+  function build() {
+    $('#u-path-wrap').hidden = f.dest.value !== 'outro';
+    const src = slug(f.src.value), med = slug(f.med.value), camp = slug(f.camp.value), cont = slug(f.cont.value);
+    if (medFor !== src) { medFor = src; chipRow($('#u-med-chips'), MED[src] || ['bio', 'post', 'mensagem', 'perfil'], f.med); }
+    $$('#u-src-chips .chip').forEach((c) => c.setAttribute('aria-pressed', c.dataset.v === src));
+    $$('#u-med-chips .chip').forEach((c) => c.setAttribute('aria-pressed', c.dataset.v === med));
+    let path = f.dest.value === 'outro' ? (f.path.value.trim() || '/') : f.dest.value;
+    if (!path.startsWith('/')) path = '/' + path;
+    const u = new URL(path, 'https://gserejo.com.br');
+    if (src) u.searchParams.set('utm_source', src);
+    if (med) u.searchParams.set('utm_medium', med);
+    if (camp) u.searchParams.set('utm_campaign', camp);
+    if (cont) u.searchParams.set('utm_content', cont);
+    if (!slugEdited) f.slug.value = [src, med, camp].filter(Boolean).join('-').slice(0, 40);
+    const s = slug(f.slug.value).slice(0, 40);
+    $('#u-slug-prev').textContent = s || 'nome';
+    built.url = src ? u.toString() : '';
+    built.short = src && s.length >= 2 ? `https://gserejo.com.br/l/${s}` : '';
+    $('#u-url').textContent = built.url || 'Escolha onde você vai postar.';
+    $('#u-short').textContent = built.short || '—';
+    const target = built.short || built.url;
+    built.qr = null; $('#u-qr').innerHTML = '';
+    if (target && window.qrcode) {
+      const qr = qrcode(0, 'M'); qr.addData(target); qr.make();
+      $('#u-qr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+      built.qr = qr;
+    }
+  }
+  Object.values(f).forEach((el) => el.addEventListener('input', build));
+  f.dest.addEventListener('change', build);
+  f.slug.addEventListener('input', () => { slugEdited = !!f.slug.value; });
+  $('#u-copy').addEventListener('click', () => built.url && copy(built.url));
+  $('#u-qr-dl').addEventListener('click', () => {
+    if (!built.qr) return;
+    const a = document.createElement('a'); a.href = built.qr.createDataURL(10, 4); a.download = `qr-${slug(f.slug.value) || 'link'}.gif`; a.click();
+  });
+  $('#utm-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    $('#u-msg').textContent = '';
+    if (!built.url) { $('#u-msg').textContent = 'Escolha onde você vai postar.'; return; }
+    try {
+      links = (await api('/api/links', { acao: 'criar', url: built.url, nome: f.nome.value.trim(), slug: slug(f.slug.value).slice(0, 40) })).links;
+      renderLinks();
+      copy(built.short || built.url);
+      ['camp', 'cont', 'nome'].forEach((k) => { f[k].value = ''; });
+      slugEdited = false; f.slug.value = ''; build();
+    } catch (err) { $('#u-msg').textContent = err.message; }
+  });
+  async function loadLinks() {
+    build();
+    try { links = (await api('/api/links')).links; renderLinks(); } catch (e) { $('#links').innerHTML = `<p class="msg">${esc(e.message)}</p>`; }
+  }
+  function renderLinks() {
+    if (!links.length) { $('#links').innerHTML = '<p class="empty">Nenhum link salvo ainda.</p>'; return; }
+    $('#links').innerHTML = links.map((l, i) => {
+      const short = l.slug ? `gserejo.com.br/l/${l.slug}` : l.url.replace('https://', '');
+      const u = new URL(l.url);
+      return `<div class="item"><div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline"><b>${esc(l.nome)}</b><span class="mono">${l.site === 'curriculo' ? 'currículo' : 'site'}</span></div>
+        <code>${esc(short)}</code>
+        <div class="meta">leva para ${esc(u.pathname + u.hash)} · ${esc(l.fonte)}${l.meio ? ' / ' + esc(l.meio) : ''}${l.campanha ? ' / ' + esc(l.campanha) : ''}</div>
+        <div style="display:flex;gap:18px;flex-wrap:wrap"><span><b>${fmt(l.visitas)}</b> visitas</span><span><b>${fmt(l.pessoas)}</b> pessoas</span><span class="meta">${l.ultima ? 'última: ' + when(l.ultima) : 'ninguém ainda'}</span></div>
+        <div class="btns"><button class="btn small alt" data-copy="${i}">Copiar</button><button class="btn small danger" data-del="${i}">Remover</button></div></div>`;
+    }).join('');
+    $$('[data-copy]').forEach((b) => b.addEventListener('click', () => { const l = links[+b.dataset.copy]; copy(l.slug ? `https://gserejo.com.br/l/${l.slug}` : l.url); }));
+    $$('[data-del]').forEach((b) => b.addEventListener('click', async () => {
+      const l = links[+b.dataset.del];
+      if (!confirm(`Remover "${l.nome}"? O link curto para de funcionar (as visitas já contadas continuam no painel).`)) return;
+      try { links = (await api('/api/links', { acao: 'remover', id: l.id })).links; renderLinks(); } catch (e) { toast(e.message); }
+    }));
+  }
+
+  // ---------- avaliações ----------
+  async function loadReviews(show) {
+    let d;
+    try { d = await api('/api/admin'); }
+    catch (e) { if (show) $('#rev-msg').textContent = e.message; if (!token) throw e; return; }
+    $('#rev-badge').hidden = !d.pendentes.length; $('#rev-badge').textContent = d.pendentes.length;
+    if (show) renderReviews(d);
+  }
+  function renderReviews(d) {
+    $('#rev-msg').textContent = '';
+    $('#np').textContent = d.pendentes.length; $('#na').textContent = d.aprovadas.length;
+    const item = (r, actions) => `<div class="item"><div class="meta">${esc(r.nome)} · ${new Date(r.data).toLocaleString('pt-BR')}${r.servico ? ' · ' + esc(r.servico) : ''}</div>
+      <div class="stars" aria-label="${r.nota} de 5 estrelas">${'★'.repeat(r.nota)}${'☆'.repeat(5 - r.nota)}</div><p>${esc(r.texto)}</p>
+      <div class="btns">${actions.map(([l, a, c]) => `<button class="btn small ${c || ''}" data-acao="${a}" data-id="${esc(r.id)}">${l}</button>`).join('')}</div></div>`;
+    $('#pendentes').innerHTML = d.pendentes.map((r) => item(r, [['Publicar', 'aprovar'], ['Recusar', 'recusar', 'alt']])).join('') || '<p class="empty">Nada esperando.</p>';
+    $('#aprovadas').innerHTML = d.aprovadas.map((r) => item(r, [['Remover do site', 'remover', 'danger']])).join('') || '<p class="empty">Nenhuma publicada ainda.</p>';
+    $$('[data-acao]').forEach((b) => b.addEventListener('click', async () => {
+      if (b.dataset.acao !== 'aprovar' && !confirm('Tem certeza? Isso não pode ser desfeito.')) return;
+      try { const r = await api('/api/admin', { acao: b.dataset.acao, id: b.dataset.id }); renderReviews(r); $('#rev-badge').hidden = !r.pendentes.length; $('#rev-badge').textContent = r.pendentes.length; } catch (e) { $('#rev-msg').textContent = e.message; }
+    }));
+  }
+
+  if (token) start(); else logout('');
+})();
 </script>
 </body>
 </html>
