@@ -16,7 +16,8 @@ const MSG = {
   ia: 'projeto com inteligência artificial',
   apps: 'app mobile',
   automacoes: 'automação / integração',
-  criativos: 'slides, convites ou edição de vídeo'
+  criativos: 'slides, convites ou edição de vídeo',
+  impressao3d: 'impressão 3D'
 };
 const valid = (s) => Object.hasOwn(MSG, s);
 const html = document.documentElement;

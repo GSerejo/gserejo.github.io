@@ -1,7 +1,7 @@
 // Utilidades das Functions (arquivos com "_" na frente não viram rota no Cloudflare Pages).
 // Dados no KV "AVALIACOES": "aprovadas" e "pendentes" (listas JSON), "google" (cache) e "rl:<ip>".
 
-export const SERVICOS = ['Site ou landing page', 'Sistema web / SaaS', 'Projeto com IA', 'App mobile', 'Automação', 'Slides, convites ou vídeo', 'Outro'];
+export const SERVICOS = ['Site ou landing page', 'Sistema web / SaaS', 'Projeto com IA', 'App mobile', 'Automação', 'Slides, convites ou vídeo', 'Impressão 3D', 'Outro'];
 
 export const json = (data, status = 200, extra = {}) =>
   new Response(JSON.stringify(data), {
