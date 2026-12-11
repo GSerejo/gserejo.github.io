@@ -37,6 +37,9 @@ function fill(slug) {
   wa.target = '_blank'; wa.rel = 'noopener';
   wa.setAttribute('data-umami-event-origem', 'servico: ' + slug);
   sheet.scrollTop = 0;
+  // ordem em que o texto "é escrito" quando o papel termina de abrir
+  const art = arts.find((a) => a.dataset.srv === slug);
+  art.querySelectorAll('.srv__lead, .srv__grid h3, .srv__list li, .srv__note').forEach((el, i) => el.style.setProperty('--i', Math.min(i, 16)));
 }
 
 async function open(slug, from, push = true) {
@@ -45,6 +48,7 @@ async function open(slug, from, push = true) {
   fill(slug);
   if (push) history.pushState({ srv: slug }, '', '#servico-' + slug);
   html.classList.add('modal-open');
+  dlg.classList.remove('is-ink');
   dlg.classList.add('is-anim');
   dlg.showModal();
   sheet.focus({ preventScroll: true });
@@ -55,6 +59,7 @@ async function open(slug, from, push = true) {
   } else if (!reduce) {
     dlg.classList.add('is-pop');   // sem WebGL: a folha abre com uma animação simples em CSS
   }
+  if (!reduce) dlg.classList.add('is-ink');
   dlg.classList.remove('is-anim');
   if (hide) { await wait(160); hide(); }
   busy = false;
@@ -99,7 +104,7 @@ dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });       
 // se o navegador fechar o modal por conta própria (Esc repetido), limpa o estado
 dlg.addEventListener('close', () => {
   html.classList.remove('modal-open');
-  dlg.classList.remove('is-anim', 'is-pop', 'is-closing');
+  dlg.classList.remove('is-anim', 'is-pop', 'is-closing', 'is-ink');
   const c = dlg.querySelector('.paper-canvas');
   if (c) c.style.display = 'none';
 });

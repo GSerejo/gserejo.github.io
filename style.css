@@ -376,6 +376,20 @@ html.modal-open { overflow: hidden; }
 }
 .paper-modal.is-anim .sheet, .paper-modal.is-closing .sheet { opacity: 0; transition: none; }
 .paper-modal.is-pop .sheet { animation: unfold .55s var(--ease); }
+/* o texto entra como tinta: cada linha é "escrita" da esquerda para a direita, uma depois da outra */
+.paper-modal.is-ink .srv:not([hidden]) :is(.srv__lead, .srv__grid h3, .srv__list li, .srv__note) {
+  animation: ink .75s cubic-bezier(.2, .7, .2, 1) both;
+  animation-delay: calc(60ms + var(--i, 0) * 55ms);
+}
+.paper-modal.is-ink .srv:not([hidden]) .srv__list li::before { animation: ink-dash .5s var(--ease) both; animation-delay: calc(120ms + var(--i, 0) * 55ms); }
+.paper-modal.is-ink .srv:not([hidden]) .srv__grid { animation: ink-rule .7s var(--ease) both; }
+@keyframes ink {
+  from { opacity: 0; clip-path: inset(0 100% 0 0); filter: blur(3px); transform: translateY(6px); }
+  60% { filter: blur(0); }
+  to { opacity: 1; clip-path: inset(0 -4px 0 0); filter: none; transform: none; }
+}
+@keyframes ink-dash { from { transform: scaleX(0); transform-origin: left; } }
+@keyframes ink-rule { from { border-top-color: transparent; } }
 @keyframes unfold { from { opacity: 0; transform: scale(.35) rotate(-10deg); } }
 .paper-modal.is-closing:not(:has(.paper-canvas[style*="block"])) .sheet { opacity: 0; transform: scale(.6) rotate(8deg); transition: opacity .2s, transform .2s; }
 

@@ -350,7 +350,10 @@ export function Papel(host) {
   const paint = (sheet) => {
     const r = sheet.getBoundingClientRect();
     const S = Math.min(2, 1400 / Math.max(r.width, r.height)) * Math.min(dpr, 1.5);
-    texCanvas.width = Math.round(r.width * S); texCanvas.height = Math.round(r.height * S);
+    const tw = Math.round(r.width * S), th = Math.round(r.height * S);
+    // tamanho novo = a GPU precisa de uma textura nova (senão sobra um pedaço do modal anterior)
+    if (tw !== texCanvas.width || th !== texCanvas.height) tex.dispose();
+    texCanvas.width = tw; texCanvas.height = th;
     const x = texCanvas.getContext('2d');
     x.setTransform(S, 0, 0, S, 0, 0);
     x.fillStyle = '#f3efe6'; x.fillRect(0, 0, r.width, r.height);
