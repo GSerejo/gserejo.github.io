@@ -163,19 +163,13 @@
   .kpi.hero .meter { background: rgba(255,255,255,.15); }
   .meter i { display: block; height: 100%; border-radius: 99px; background: var(--good); }
   .meter i.warn { background: var(--warn); } .meter i.bad { background: var(--bad); }
-  .clock { display: grid; gap: 12px; }
-  .clock .now { font: 800 clamp(40px, 7vw, 56px)/1 var(--sans); font-stretch: 112%; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
-  .clock .state { color: var(--ink-2); font-size: 14.5px; }
-  .clock .state b { color: var(--ink); }
-  .btn.punch { min-height: 58px; font-size: 17px; width: 100%; }
-  .btn.punch.out-p { background: var(--accent); border-color: var(--accent); }
   .cal-head, .cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
   .cal-head span { font: 500 10px var(--mono); text-transform: uppercase; color: var(--muted); text-align: center; padding-bottom: 2px; }
   .day { position: relative; border: 1px solid var(--line); background: #fff; border-radius: 10px; min-height: 74px; padding: 6px 7px; display: grid; align-content: space-between; text-align: left; cursor: pointer; font-size: 12px; line-height: 1.25; }
   .day:hover { border-color: var(--ink); }
   .day .dn { font-weight: 700; font-size: 13px; display: flex; justify-content: space-between; gap: 4px; }
   .day .dn small { font: 500 9px var(--mono); text-transform: uppercase; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .day .hrs { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .day .hrs { color: var(--muted); display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; }
   .day .ex { font-weight: 800; font-variant-numeric: tabular-nums; }
   .day .ex.pos { color: var(--good); } .day .ex.neg { color: var(--bad); }
   .day.fim, .day.fer { background: var(--paper-2); border-color: transparent; }
@@ -185,7 +179,6 @@
   .day.futuro { opacity: .55; }
   .day.on-pos { background: #e3f1e8; border-color: #b9dcc6; }
   .day.on-neg { background: #f8e6e3; border-color: #ecc4bd; }
-  .day.live { background: #fff6dc; border-color: #ecd9a0; }
   .cal-leg { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--muted); margin-top: 10px; }
   .cal-leg i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; border: 1px solid var(--line); }
   .conta { display: grid; gap: 0; font-variant-numeric: tabular-nums; }
@@ -378,7 +371,7 @@
       <div class="bar">
         <div>
           <h1>CDS · MEI</h1>
-          <p class="sub" id="mei-sub">Ponto, horas extras e notas fiscais</p>
+          <p class="sub" id="mei-sub">Horas extras e notas fiscais</p>
         </div>
         <div class="mes-nav" role="group" aria-label="Mês">
           <button class="chip" type="button" id="mes-ant" aria-label="Mês anterior">‹</button>
@@ -390,38 +383,36 @@
       <div class="kpis" id="mei-kpis"></div>
 
       <div class="grid">
-        <article class="card c5">
-          <header><h2>Ponto de hoje</h2><span class="mono" id="pt-jornada"></span></header>
-          <div class="clock">
-            <div class="now" id="pt-agora">--:--</div>
-            <div class="state" id="pt-estado"></div>
-            <button class="btn punch" type="button" id="pt-bater">Bater ponto</button>
-          </div>
-          <details class="more-box" id="dia-box" style="margin-top:12px">
-            <summary id="dia-tit">Lançar ou corrigir um dia</summary>
-            <form class="form" id="dia-form" autocomplete="off">
-              <div class="two">
-                <label class="field"><span>Dia</span><input type="date" id="d-dia" required></label>
-                <label class="field"><span>Como foi</span><select id="d-tipo"><option value="normal">Dia de trabalho</option><option value="feriado">Feriado / folga paga</option><option value="folga">Fim de semana / folga</option><option value="falta">Faltei</option></select></label>
+        <article class="card c5" id="hx-card">
+          <header><h2 id="hx-tit">Lançar horas extras</h2><span class="mono" id="hx-hora"></span></header>
+          <form class="form" id="hx-form" autocomplete="off">
+            <label class="field"><span>Dia</span><input type="date" id="hx-dia" required></label>
+            <div class="field">
+              <span id="hx-lbl">Quantas horas extras</span>
+              <div class="chips sm" role="group" aria-labelledby="hx-lbl" id="hx-chips">
+                <button type="button" class="chip" data-m="30">30 min</button>
+                <button type="button" class="chip" data-m="60">1h</button>
+                <button type="button" class="chip" data-m="90">1h30</button>
+                <button type="button" class="chip" data-m="120">2h</button>
+                <button type="button" class="chip" data-m="180">3h</button>
+                <button type="button" class="chip" data-m="240">4h</button>
               </div>
-              <div class="three">
-                <label class="field"><span>Entrada</span><input type="time" id="d-ent"></label>
-                <label class="field"><span>Saída</span><input type="time" id="d-sai"></label>
-                <label class="field"><span>Almoço (min)</span><input type="number" id="d-alm" min="0" max="600" step="5" inputmode="numeric"></label>
-              </div>
-              <label class="field"><span>Observação <small style="font-weight:400;color:var(--muted)">(opcional)</small></span><input id="d-obs" maxlength="200" placeholder="Ex.: deploy à noite, reunião com cliente"></label>
-              <p class="preview" id="d-prev"></p>
-              <div class="btns"><button class="btn">Salvar dia</button><button class="btn danger" type="button" id="d-del" hidden>Apagar registro</button></div>
-            </form>
-          </details>
+              <input id="hx-qtd" inputmode="decimal" placeholder="Ou digite: 2, 1:30, 2h15" aria-label="Horas extras" required>
+              <small>Saiu mais cedo? Use negativo, por exemplo −1:00.</small>
+            </div>
+            <label class="field"><span>O que foi <small style="font-weight:400;color:var(--muted)">(opcional)</small></span><input id="hx-obs" maxlength="200" placeholder="Ex.: deploy à noite, reunião com cliente"></label>
+            <p class="preview" id="hx-prev" aria-live="polite"></p>
+            <div class="btns"><button class="btn big" id="hx-ok">Lançar horas</button><button class="btn danger" type="button" id="hx-del" hidden>Apagar deste dia</button></div>
+          </form>
+          <div class="movs" id="hx-lista"></div>
         </article>
 
         <article class="card c7">
           <header><h2>Calendário do mês</h2><span class="mono" id="cal-resumo"></span></header>
           <div class="cal-head"><span>dom</span><span>seg</span><span>ter</span><span>qua</span><span>qui</span><span>sex</span><span>sáb</span></div>
           <div class="cal" id="cal"></div>
-          <div class="cal-leg"><span><i style="background:#e3f1e8"></i>fez hora extra</span><span><i style="background:#f8e6e3"></i>saiu mais cedo / faltou</span><span><i style="background:#fff"></i>jornada normal</span><span><i style="background:var(--paper-2);border-color:transparent"></i>fim de semana / feriado</span></div>
-          <p class="muted" style="margin-top:8px">Dia útil sem registro conta como jornada normal. Toque num dia para lançar ou corrigir.</p>
+          <div class="cal-leg"><span><i style="background:#e3f1e8"></i>hora extra</span><span><i style="background:#f8e6e3"></i>saiu mais cedo</span><span><i style="background:var(--paper-2);border-color:transparent"></i>fim de semana / feriado</span></div>
+          <p class="muted" style="margin-top:8px">Toque num dia para lançar ou corrigir as horas dele.</p>
         </article>
 
         <article class="card c7" id="nota-card">
@@ -513,11 +504,6 @@
               <div class="two">
                 <label class="field"><span>Valor fixo por mês</span><span class="money"><input id="cf-sal" inputmode="decimal" required></span></label>
                 <label class="field"><span>Horas por mês</span><input type="number" id="cf-hm" min="1" max="744" inputmode="numeric" required><small id="cf-hora"></small></label>
-              </div>
-              <div class="three">
-                <label class="field"><span>Entrada</span><input type="time" id="cf-ent" required></label>
-                <label class="field"><span>Saída</span><input type="time" id="cf-sai" required></label>
-                <label class="field"><span>Almoço (min)</span><input type="number" id="cf-alm" min="0" max="600" step="5" required></label>
               </div>
               <label class="field"><span>Vale-transporte padrão por mês</span><span class="money"><input id="cf-vt" inputmode="decimal"></span></label>
               <div class="two">
@@ -891,7 +877,6 @@
   const ms = { mes: null, sel: null, editNota: null, imp: [] };
   const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
   const SEM = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
-  const toMin = (h) => { if (!h) return null; const [a, b] = h.split(':').map(Number); return a * 60 + b; };
   const hm = (m) => { const a = Math.abs(Math.round(m)); return `${Math.floor(a / 60)}h${String(a % 60).padStart(2, '0')}`; };
   const sgn = (m) => (m > 0 ? '+' : m < 0 ? '−' : '') + hm(m);
   const mesNome = (k) => { const [y, m] = k.split('-').map(Number); return `${MESES[m - 1]} de ${y}`; };
@@ -900,8 +885,8 @@
   const compBR = (k) => k.split('-').reverse().join('/');
   const fmtCents = (c) => ((c || 0) / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   function brNow() {
-    const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map((x) => [x.type, x.value]));
-    return { dia: `${p.year}-${p.month}-${p.day}`, hm: `${p.hour}:${p.minute}` };
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date()).map((x) => [x.type, x.value]));
+    return { dia: `${p.year}-${p.month}-${p.day}` };
   }
   const wd = (dia) => new Date(dia + 'T12:00:00Z').getUTCDay();
 
@@ -920,32 +905,34 @@
   const feriado = (dia) => feriados(+dia.slice(0, 4))[dia.slice(5)] || null;
 
   const cfg = () => M.config;
-  const jornada = () => toMin(cfg().saida) - toMin(cfg().entrada) - cfg().almoco;
   const valorHora = () => cfg().salario / cfg().horas_mes; // centavos
   const centsExtra = (min) => Math.round((min * cfg().salario) / (cfg().horas_mes * 60));
-  const pontoDe = (dia) => M.ponto.find((p) => p.dia === dia);
+  const horasDe = (dia) => M.horas.find((p) => p.dia === dia);
+  // "2" → 120 · "1:30" / "1h30" → 90 · "1,5" → 90 · "45min" → 45 · "-1" → -60
+  function lerHoras(t) {
+    t = String(t || '').trim().toLowerCase().replace(/−/g, '-').replace(/\s+/g, '');
+    if (!t) return null;
+    const neg = t.startsWith('-'); if (neg) t = t.slice(1);
+    let m = null, x;
+    if ((x = t.match(/^(\d{1,2})(?::|h)(\d{1,2})(?:m|min)?$/))) m = +x[1] * 60 + +x[2];
+    else if ((x = t.match(/^(\d{1,3})(?:m|min)$/))) m = +x[1];
+    else if ((x = t.match(/^(\d{1,2}(?:[.,]\d+)?)h?$/))) m = Math.round(parseFloat(x[1].replace(',', '.')) * 60);
+    if (m === null || m > 1440) return null;
+    return neg ? -m : m;
+  }
 
   function calcDia(dia, rec, hojeBR) {
     const fds = wd(dia) === 0 || wd(dia) === 6, fer = feriado(dia);
-    const util = !fds && !fer;
-    const tipo = rec ? rec.tipo : util ? 'normal' : 'folga';
-    const esperado = tipo === 'normal' && util ? jornada() : tipo === 'falta' ? jornada() : 0;
-    let trab = null, extra = 0, live = false;
-    if (rec && rec.entrada && rec.saida) { trab = toMin(rec.saida) - toMin(rec.entrada) - (rec.almoco || 0); extra = trab - esperado; }
-    else if (rec && rec.entrada && dia === hojeBR.dia) { live = true; }
-    else if (tipo === 'falta') extra = -esperado;
-    return { dia, rec, fds, fer, util, tipo, esperado, trab, extra, live, futuro: dia > hojeBR.dia };
+    return { dia, rec, fds, fer, util: !fds && !fer, extra: rec ? rec.minutos : 0, futuro: dia > hojeBR.dia };
   }
   function calcMes(k) {
     const h = brNow();
     const [y, m] = k.split('-').map(Number), n = new Date(Date.UTC(y, m, 0)).getUTCDate();
     const dias = [];
-    for (let d = 1; d <= n; d++) { const dia = `${k}-${String(d).padStart(2, '0')}`; dias.push(calcDia(dia, pontoDe(dia), h)); }
+    for (let d = 1; d <= n; d++) { const dia = `${k}-${String(d).padStart(2, '0')}`; dias.push(calcDia(dia, horasDe(dia), h)); }
     const saldo = dias.reduce((a, x) => a + x.extra, 0);
-    const uteisAteHoje = dias.filter((x) => x.util && !x.futuro).length;
-    const uteis = dias.filter((x) => x.util).length;
-    const reg = dias.filter((x) => x.rec).length;
-    return { dias, saldo, uteis, uteisAteHoje, reg };
+    const reg = dias.filter((x) => x.rec && x.rec.minutos > 0).length;
+    return { dias, saldo, reg };
   }
   function previa(k) {
     const c = calcMes(k), its = M.itens.filter((i) => i.competencia === k);
@@ -956,22 +943,19 @@
   const descr = (tpl, k) => String(tpl || '').replace(/\{mes\}/g, Mes(k));
 
   async function apiMei(body) { return api(body, '/api/mei'); }
-  let relogio = null;
   async function meiAbrir() {
     if (!ms.mes) ms.mes = brNow().dia.slice(0, 7);
     try {
-      if (!M) { $('#mei-kpis').innerHTML = '<p class="muted">Carregando…</p>'; M = await apiMei(); fillCfg(); }
+      if (!M) { $('#mei-kpis').innerHTML = '<p class="muted">Carregando…</p>'; M = await apiMei(); fillCfg(); abrirDia(brNow().dia, true); }
       renderMei();
     } catch (e) { $('#mei-msg').textContent = e.message; }
-    clearInterval(relogio);
-    relogio = setInterval(() => { if (!$('#view-mei').hidden && M) renderPonto(); }, 20000);
   }
   function setM(r) { M = r; renderMei(); }
 
   function renderMei() {
     $('#mes-lbl').textContent = Mes(ms.mes);
-    $('#pt-jornada').textContent = `${cfg().entrada}–${cfg().saida} · almoço ${cfg().almoco} min`;
-    renderMeiKpis(); renderPonto(); renderCal(); renderNota(); renderVT(); renderNotas(); renderMeiChart();
+    $('#hx-hora').textContent = `hora a ${R(valorHora())}`;
+    renderMeiKpis(); renderHx(); renderCal(); renderNota(); renderVT(); renderNotas(); renderMeiChart();
   }
 
   function renderMeiKpis() {
@@ -982,40 +966,64 @@
     const aReceber = M.notas.filter((n) => !n.pago);
     const k = (cls, lbl, val, det, extra = '') => `<div class="kpi ${cls}"><span class="mono">${lbl}</span><b>${val}</b><div class="det">${det}</div>${extra}</div>`;
     const outros = p.its.reduce((a, i) => a + i.valor, 0);
+    const mesH = M.horas.filter((h) => h.dia.slice(0, 7) === ms.mes && h.minutos > 0);
+    const maior = mesH.reduce((a, h) => (!a || h.minutos > a.minutos ? h : a), null);
     $('#mei-kpis').innerHTML =
       k('hero', `Nota de ${mesNome(ms.mes)}`, R(serv.length ? serv.reduce((a, n) => a + n.valor, 0) : p.total),
         serv.length ? `<strong>emitida</strong> · nº ${serv.map((n) => n.numero || '?').join(', ')}${serv.some((n) => n.pago) ? ' · recebida' : ''}` : `prévia · fixo ${R(cfg().salario)}${p.vExtra ? ` + extras <strong>${R(p.vExtra)}</strong>` : ''}${outros ? ` + outros ${R(outros)}` : ''}`) +
       k(p.saldo < 0 ? 'low' : '', 'Horas extras no mês', sgn(p.saldo), p.saldo > 0 ? `<strong>${R(p.vExtra)}</strong> · hora a ${R(valorHora())}` : p.saldo < 0 ? 'saldo negativo, não entra na nota' : `hora a ${R(valorHora())}`) +
-      k('', 'Ponto registrado', `${num(p.reg)}<small>${p.reg === 1 ? 'dia' : 'dias'}</small>`, `${p.uteisAteHoje} de ${p.uteis} dias úteis já passaram`) +
-      k(aReceber.length ? '' : '', 'A receber', R(aReceber.reduce((a, n) => a + n.valor, 0)), aReceber.length ? `${aReceber.length} ${aReceber.length === 1 ? 'nota sem pagamento marcado' : 'notas sem pagamento marcado'}` : 'tudo recebido') +
+      k('', 'Dias com hora extra', `${num(mesH.length)}<small>${mesH.length === 1 ? 'dia' : 'dias'}</small>`, maior ? `maior: ${hm(maior.minutos)} em ${fmtDia(maior.dia).slice(0, 5)}` : 'nenhum lançamento ainda') +
+      k('', 'A receber', R(aReceber.reduce((a, n) => a + n.valor, 0)), aReceber.length ? `${aReceber.length} ${aReceber.length === 1 ? 'nota sem pagamento marcado' : 'notas sem pagamento marcado'}` : 'tudo recebido') +
       k('', `Faturamento MEI ${ano}`, R(noAno), `${pct.toFixed(0)}% do limite de ${R(lim)} · sobra <strong>${R(Math.max(0, lim - noAno))}</strong>`, `<div class="meter" role="img" aria-label="${pct.toFixed(0)}% do limite"><i class="${pct > 90 ? 'bad' : pct > 75 ? 'warn' : ''}" style="width:${pct}%"></i></div>`);
   }
 
-  function renderPonto() {
-    const h = brNow(), rec = pontoDe(h.dia), d = calcDia(h.dia, rec, h);
-    $('#pt-agora').textContent = h.hm;
-    const btn = $('#pt-bater');
-    btn.classList.remove('out-p', 'alt');
-    let txt;
-    if (!rec || !rec.entrada) {
-      txt = d.util ? `Você ainda não bateu o ponto hoje (${SEM[wd(h.dia)]}).` : `Hoje é ${d.fer || SEM[wd(h.dia)]}: tudo o que trabalhar conta como <b>hora extra</b>.`;
-      btn.textContent = 'Bater entrada';
-    } else if (!rec.saida) {
-      const ja = toMin(h.hm) - toMin(rec.entrada) - (toMin(h.hm) - toMin(rec.entrada) > 300 ? rec.almoco || 0 : 0);
-      const fim = toMin(rec.entrada) + (d.esperado ? d.esperado + (rec.almoco || 0) : 0);
-      txt = `Entrou às <b>${rec.entrada}</b> · trabalhando há <b>${hm(Math.max(0, ja))}</b>${d.esperado ? ` · jornada fecha às <b>${String(Math.floor(fim / 60)).padStart(2, '0')}:${String(fim % 60).padStart(2, '0')}</b>` : ''}`;
-      btn.textContent = 'Bater saída'; btn.classList.add('out-p');
-    } else {
-      txt = `Entrou às <b>${rec.entrada}</b>, saiu às <b>${rec.saida}</b> · ${hm(d.trab)} trabalhadas${d.extra ? ` · <b>${sgn(d.extra)}</b> ${d.extra > 0 ? 'de extra' : 'a menos'}` : ''}`;
-      btn.textContent = 'Bater saída de novo (corrigir)'; btn.classList.add('alt');
-    }
-    $('#pt-estado').innerHTML = txt;
+  // ---------- lançar horas extras ----------
+  function abrirDia(dia, quieto) {
+    ms.sel = dia;
+    const rec = horasDe(dia);
+    $('#hx-dia').value = dia;
+    $('#hx-qtd').value = rec ? (rec.minutos < 0 ? '-' : '') + hm(rec.minutos) : '';
+    $('#hx-obs').value = rec && rec.obs ? rec.obs : '';
+    $('#hx-del').hidden = !rec;
+    hxPrev();
+    if (!quieto) { renderCal(); $('#hx-qtd').focus({ preventScroll: true }); if (innerWidth < 980) $('#hx-card').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   }
-  $('#pt-bater').addEventListener('click', async (e) => {
-    const b = e.currentTarget; b.disabled = true;
-    try { const r = await apiMei({ acao: 'ponto_bater' }); setM(r); toast(`${r.bateu === 'entrada' ? 'Entrada' : 'Saída'} às ${r.hora} registrada.`); }
-    catch (err) { toast(err.message, true); } finally { b.disabled = false; }
+  function hxPrev() {
+    const dia = $('#hx-dia').value, m = lerHoras($('#hx-qtd').value), rec = dia && horasDe(dia);
+    $$('#hx-chips .chip').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.m === m));
+    $('#hx-tit').textContent = dia ? `Horas extras · ${+dia.slice(8)} de ${MESES[+dia.slice(5, 7) - 1]}` : 'Lançar horas extras';
+    const info = dia ? (feriado(dia) || SEM[wd(dia)]) : '';
+    $('#hx-prev').textContent = m === null ? ($('#hx-qtd').value.trim() ? 'Não entendi. Use 2, 1:30 ou 2h15.' : info ? `${info[0].toUpperCase() + info.slice(1)}.` : '')
+      : m === 0 ? 'Zero apaga o lançamento deste dia.'
+      : `${info[0].toUpperCase() + info.slice(1)} · ${sgn(m)} = ${m < 0 ? '−' : ''}${R(centsExtra(Math.abs(m)))}`;
+    $('#hx-ok').textContent = rec ? 'Salvar alteração' : m && m > 0 ? `Lançar ${hm(m)}` : 'Lançar horas';
+  }
+  ['#hx-dia', '#hx-qtd'].forEach((s) => $(s).addEventListener('input', () => { if (s === '#hx-dia') { abrirDia($('#hx-dia').value, true); renderCal(); } else hxPrev(); }));
+  $('#hx-chips').addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (!b) return; $('#hx-qtd').value = hm(+b.dataset.m); hxPrev(); });
+  $('#hx-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const m = lerHoras($('#hx-qtd').value), dia = $('#hx-dia').value;
+    if (m === null) { toast('Não entendi as horas. Use 2, 1:30 ou 2h15.', true); $('#hx-qtd').focus(); return; }
+    $('#hx-ok').disabled = true;
+    try {
+      setM(await apiMei({ acao: 'horas_salvar', dia, minutos: m, obs: $('#hx-obs').value }));
+      if (dia.slice(0, 7) !== ms.mes) { ms.mes = dia.slice(0, 7); renderMei(); }
+      toast(m ? `${sgn(m)} lançadas em ${fmtDia(dia).slice(0, 5)}.` : 'Lançamento apagado.');
+      abrirDia(dia, true); renderCal();
+    } catch (err) { toast(err.message, true); } finally { $('#hx-ok').disabled = false; }
   });
+  $('#hx-del').addEventListener('click', async () => {
+    const dia = $('#hx-dia').value;
+    if (!confirm(`Apagar as horas extras de ${fmtDia(dia)}?`)) return;
+    try { setM(await apiMei({ acao: 'horas_remover', dia })); abrirDia(dia, true); toast('Lançamento apagado.'); } catch (err) { toast(err.message, true); }
+  });
+  function renderHx() {
+    const l = M.horas.filter((h) => h.dia.slice(0, 7) === ms.mes);
+    $('#hx-lista').innerHTML = l.length ? l.map((h) => `<div class="mov"><span class="d">${fmtDia(h.dia).slice(0, 5)}</span><span class="o">${esc(h.obs || (feriado(h.dia) || SEM[wd(h.dia)]))}</span><span class="q ${h.minutos > 0 ? 'pos' : 'neg'}">${sgn(h.minutos)}</span><button class="icon-btn" data-hx="${h.dia}" aria-label="Editar ${fmtDia(h.dia)}">Editar</button></div>`).join('')
+      : `<p class="muted" style="margin-top:6px">Nenhuma hora extra lançada em ${mesNome(ms.mes)}.</p>`;
+    hxPrev();
+  }
+  $('#hx-lista').addEventListener('click', (e) => { const b = e.target.closest('[data-hx]'); if (b) abrirDia(b.dataset.hx); });
 
   function renderCal() {
     const c = calcMes(ms.mes), h = brNow();
@@ -1025,52 +1033,20 @@
     for (const d of c.dias) {
       const cls = ['day'];
       if (d.fds) cls.push('fim'); if (d.fer) cls.push('fer');
-      if (d.dia === h.dia) cls.push('hoje'); if (d.futuro && !d.rec) cls.push('futuro');
+      if (d.dia === h.dia) cls.push('hoje'); if (d.futuro) cls.push('futuro');
       if (d.dia === ms.sel) cls.push('sel');
-      if (d.live) cls.push('live'); else if (d.extra > 0) cls.push('on-pos'); else if (d.extra < 0) cls.push('on-neg');
-      const lbl = d.fer ? d.fer : d.rec && d.rec.tipo === 'falta' ? 'falta' : d.rec && d.rec.tipo === 'feriado' ? 'folga paga' : d.dia === h.dia ? 'hoje' : '';
-      const hrs = d.rec && d.rec.entrada ? `${d.rec.entrada}${d.rec.saida ? '–' + d.rec.saida : '…'}` : '';
-      const ex = d.live ? '<span class="ex">agora</span>' : d.extra ? `<span class="ex ${d.extra > 0 ? 'pos' : 'neg'}">${sgn(d.extra)}</span>` : '';
-      const aria = `${+d.dia.slice(8)} de ${MESES[+d.dia.slice(5, 7) - 1]}${lbl ? ', ' + lbl : ''}${hrs ? ', ' + hrs : ''}${d.extra ? ', ' + sgn(d.extra) : ''}`;
-      s += `<button type="button" class="${cls.join(' ')}" data-dia="${d.dia}" aria-label="${esc(aria)}"><span class="dn">${+d.dia.slice(8)}<small>${esc(lbl)}</small></span><span><span class="hrs">${hrs}</span><br>${ex}</span></button>`;
+      if (d.extra > 0) cls.push('on-pos'); else if (d.extra < 0) cls.push('on-neg');
+      const lbl = d.fer ? d.fer : d.dia === h.dia ? 'hoje' : '';
+      const obs = d.rec && d.rec.obs ? d.rec.obs : '';
+      const ex = d.extra ? `<span class="ex ${d.extra > 0 ? 'pos' : 'neg'}">${sgn(d.extra)}</span>` : '';
+      const aria = `${+d.dia.slice(8)} de ${MESES[+d.dia.slice(5, 7) - 1]}${lbl ? ', ' + lbl : ''}${d.extra ? ', ' + sgn(d.extra) : ', sem hora extra'}${obs ? ', ' + obs : ''}`;
+      s += `<button type="button" class="${cls.join(' ')}" data-dia="${d.dia}" aria-label="${esc(aria)}" title="${esc(obs)}"><span class="dn">${+d.dia.slice(8)}<small>${esc(lbl)}</small></span><span><span class="hrs">${esc(obs)}</span><br>${ex}</span></button>`;
     }
     $('#cal').innerHTML = s;
     const p = previa(ms.mes);
     $('#cal-resumo').textContent = `${sgn(c.saldo)} no mês${p.vExtra ? ' · ' + R(p.vExtra) : ''}`;
   }
   $('#cal').addEventListener('click', (e) => { const b = e.target.closest('[data-dia]'); if (b) abrirDia(b.dataset.dia); });
-  function abrirDia(dia) {
-    ms.sel = dia;
-    const rec = pontoDe(dia), d = calcDia(dia, rec, brNow());
-    $('#d-dia').value = dia;
-    $('#d-tipo').value = rec ? rec.tipo : d.util ? 'normal' : 'folga';
-    $('#d-ent').value = rec && rec.entrada ? rec.entrada : d.util && !rec ? cfg().entrada : '';
-    $('#d-sai').value = rec && rec.saida ? rec.saida : d.util && !rec ? cfg().saida : '';
-    $('#d-alm').value = rec ? rec.almoco : d.util ? cfg().almoco : 0;
-    $('#d-obs').value = rec && rec.obs ? rec.obs : '';
-    $('#d-del').hidden = !rec;
-    $('#dia-tit').textContent = `${+dia.slice(8)} de ${MESES[+dia.slice(5, 7) - 1]} · ${d.fer || SEM[wd(dia)]}`;
-    $('#dia-box').open = true;
-    diaPrev(); renderCal();
-    if (innerWidth < 980) $('#dia-box').scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
-  function diaPrev() {
-    const dia = $('#d-dia').value; if (!dia) { $('#d-prev').textContent = ''; return; }
-    const fake = { tipo: $('#d-tipo').value, entrada: $('#d-ent').value || null, saida: $('#d-sai').value || null, almoco: +$('#d-alm').value || 0 };
-    const d = calcDia(dia, fake, { dia: '9999-12-31' });
-    $('#d-prev').textContent = d.trab !== null ? `${hm(d.trab)} trabalhadas · esperado ${hm(d.esperado)} · ${d.extra ? sgn(d.extra) + (d.extra > 0 ? ' de hora extra (' + R(centsExtra(d.extra)) + ')' : ' a menos') : 'sem hora extra'}` : d.tipo === 'falta' ? `Conta ${sgn(-d.esperado)} no saldo do mês.` : 'Preencha entrada e saída.';
-  }
-  ['#d-dia', '#d-tipo', '#d-ent', '#d-sai', '#d-alm'].forEach((s) => $(s).addEventListener('input', diaPrev));
-  $('#dia-form').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    try { setM(await apiMei({ acao: 'ponto_salvar', dia: $('#d-dia').value, tipo: $('#d-tipo').value, entrada: $('#d-ent').value, saida: $('#d-sai').value, almoco: +$('#d-alm').value || 0, obs: $('#d-obs').value })); $('#d-del').hidden = false; toast('Dia salvo.'); }
-    catch (err) { toast(err.message, true); }
-  });
-  $('#d-del').addEventListener('click', async () => {
-    const dia = $('#d-dia').value;
-    if (!confirm(`Apagar o registro de ${fmtDia(dia)}? O dia volta a contar como jornada normal.`)) return;
-    try { setM(await apiMei({ acao: 'ponto_remover', dia })); $('#d-del').hidden = true; toast('Registro apagado.'); } catch (err) { toast(err.message, true); }
-  });
   $('#mes-ant').addEventListener('click', () => { ms.mes = mesAdd(ms.mes, -1); ms.sel = null; renderMei(); });
   $('#mes-prox').addEventListener('click', () => { ms.mes = mesAdd(ms.mes, 1); ms.sel = null; renderMei(); });
 
@@ -1248,7 +1224,7 @@
   // ---------- configurações ----------
   function fillCfg() {
     const c = cfg();
-    $('#cf-sal').value = fmtCents(c.salario); $('#cf-hm').value = c.horas_mes; $('#cf-ent').value = c.entrada; $('#cf-sai').value = c.saida; $('#cf-alm').value = c.almoco;
+    $('#cf-sal').value = fmtCents(c.salario); $('#cf-hm').value = c.horas_mes;
     $('#cf-vt').value = c.vt ? fmtCents(c.vt) : ''; $('#cf-tnome').value = c.tomador_nome; $('#cf-tcnpj').value = c.tomador_cnpj; $('#cf-desc').value = c.descricao; $('#cf-dvt').value = c.descricao_vt;
     $('#cf-ctrib').value = c.ctrib; $('#cf-nbs').value = c.nbs; $('#cf-lim').value = fmtCents(c.limite); cfHora();
     resetNota();
@@ -1257,7 +1233,7 @@
   $('#cf-sal').addEventListener('input', cfHora); $('#cf-hm').addEventListener('input', cfHora);
   $('#cfg-form').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const config = { salario: toCents($('#cf-sal').value), horas_mes: +$('#cf-hm').value, entrada: $('#cf-ent').value, saida: $('#cf-sai').value, almoco: +$('#cf-alm').value, vt: toCents($('#cf-vt').value) ?? 0, tomador_nome: $('#cf-tnome').value, tomador_cnpj: $('#cf-tcnpj').value, descricao: $('#cf-desc').value, descricao_vt: $('#cf-dvt').value, ctrib: $('#cf-ctrib').value, nbs: $('#cf-nbs').value, limite: toCents($('#cf-lim').value) };
+    const config = { salario: toCents($('#cf-sal').value), horas_mes: +$('#cf-hm').value, vt: toCents($('#cf-vt').value) ?? 0, tomador_nome: $('#cf-tnome').value, tomador_cnpj: $('#cf-tcnpj').value, descricao: $('#cf-desc').value, descricao_vt: $('#cf-dvt').value, ctrib: $('#cf-ctrib').value, nbs: $('#cf-nbs').value, limite: toCents($('#cf-lim').value) };
     try { setM(await apiMei({ acao: 'config_salvar', config })); fillCfg(); toast('Configurações salvas.'); } catch (err) { toast(err.message, true); }
   });
 
