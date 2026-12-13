@@ -1,0 +1,22 @@
+{
+  "name": "gserejo vendas",
+  "short_name": "Vendas",
+  "description": "Vendas de impressão 3D, horas extras e notas do MEI.",
+  "id": "/vendas/",
+  "start_url": "/vendas/?app=1",
+  "scope": "/vendas/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3efe6",
+  "theme_color": "#15140f",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "/vendas/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/vendas/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/vendas/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Registrar venda", "short_name": "Venda", "url": "/vendas/?tab=3d&acao=venda", "icons": [{ "src": "/vendas/icone-192.png", "sizes": "192x192" }] },
+    { "name": "Lançar horas extras", "short_name": "Horas", "url": "/vendas/?tab=mei&acao=horas", "icons": [{ "src": "/vendas/icone-192.png", "sizes": "192x192" }] }
+  ]
+}
