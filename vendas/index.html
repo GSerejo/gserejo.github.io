@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Vendas gserejo</title>
+<title>Vendas e MEI · gserejo</title>
 <link rel="icon" href="/assets/marca/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -153,6 +153,68 @@
   .toast.err { background: var(--bad); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+
+  /* ---------- CDS · MEI ---------- */
+  .mes-nav { display: flex; align-items: center; gap: 6px; }
+  .mes-nav b { min-width: 150px; text-align: center; font-weight: 700; }
+  #mei-kpis .kpi b { font-size: clamp(22px, 2.3vw, 30px); white-space: nowrap; }
+  .mes-nav .chip { min-width: 44px; padding: 0; font-size: 18px; }
+  .meter { height: 8px; border-radius: 99px; background: var(--paper-2); overflow: hidden; margin-top: 10px; }
+  .kpi.hero .meter { background: rgba(255,255,255,.15); }
+  .meter i { display: block; height: 100%; border-radius: 99px; background: var(--good); }
+  .meter i.warn { background: var(--warn); } .meter i.bad { background: var(--bad); }
+  .clock { display: grid; gap: 12px; }
+  .clock .now { font: 800 clamp(40px, 7vw, 56px)/1 var(--sans); font-stretch: 112%; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .clock .state { color: var(--ink-2); font-size: 14.5px; }
+  .clock .state b { color: var(--ink); }
+  .btn.punch { min-height: 58px; font-size: 17px; width: 100%; }
+  .btn.punch.out-p { background: var(--accent); border-color: var(--accent); }
+  .cal-head, .cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+  .cal-head span { font: 500 10px var(--mono); text-transform: uppercase; color: var(--muted); text-align: center; padding-bottom: 2px; }
+  .day { position: relative; border: 1px solid var(--line); background: #fff; border-radius: 10px; min-height: 74px; padding: 6px 7px; display: grid; align-content: space-between; text-align: left; cursor: pointer; font-size: 12px; line-height: 1.25; }
+  .day:hover { border-color: var(--ink); }
+  .day .dn { font-weight: 700; font-size: 13px; display: flex; justify-content: space-between; gap: 4px; }
+  .day .dn small { font: 500 9px var(--mono); text-transform: uppercase; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .day .hrs { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .day .ex { font-weight: 800; font-variant-numeric: tabular-nums; }
+  .day .ex.pos { color: var(--good); } .day .ex.neg { color: var(--bad); }
+  .day.fim, .day.fer { background: var(--paper-2); border-color: transparent; }
+  .day.vazio { visibility: hidden; }
+  .day.hoje { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .day.sel { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; }
+  .day.futuro { opacity: .55; }
+  .day.on-pos { background: #e3f1e8; border-color: #b9dcc6; }
+  .day.on-neg { background: #f8e6e3; border-color: #ecc4bd; }
+  .day.live { background: #fff6dc; border-color: #ecd9a0; }
+  .cal-leg { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+  .cal-leg i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; border: 1px solid var(--line); }
+  .conta { display: grid; gap: 0; font-variant-numeric: tabular-nums; }
+  .conta .l { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 14.5px; }
+  .conta .l span:first-child { color: var(--ink-2); min-width: 0; }
+  .conta .l small { color: var(--muted); display: block; font-size: 12.5px; }
+  .conta .l.tot { border-bottom: 0; padding-top: 12px; font-size: 18px; font-weight: 800; }
+  .conta .l .x { border: 0; background: none; color: var(--muted); cursor: pointer; padding: 0 4px; font-size: 15px; }
+  .conta .l .x:hover { color: var(--bad); }
+  .fields { display: grid; gap: 8px; margin: 14px 0; }
+  .fld { display: grid; grid-template-columns: 128px minmax(0, 1fr) auto; gap: 8px; align-items: center; font-size: 13.5px; }
+  .fld > span { color: var(--muted); font: 500 10.5px var(--mono); text-transform: uppercase; }
+  .fld code { font: 13px/1.4 var(--sans); background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-width: 0; overflow-wrap: anywhere; }
+  .fld .btn { min-height: 36px; padding: 0 12px; font-size: 13px; }
+  .fld .btn.ok { background: var(--good); border-color: var(--good); color: #fff; }
+  .emitida { display: flex; gap: 10px; align-items: center; background: #e3f1e8; color: var(--good); border-radius: 12px; padding: 12px 14px; font-weight: 600; font-size: 14px; flex-wrap: wrap; }
+  .emitida.dif { background: #f6e7c8; color: var(--warn); }
+  .steps { display: grid; gap: 6px; counter-reset: s; margin: 0; padding: 0; list-style: none; font-size: 14px; color: var(--ink-2); }
+  .steps li { counter-increment: s; display: flex; gap: 10px; }
+  .steps li::before { content: counter(s); flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: var(--paper); font: 700 12px/22px var(--sans); text-align: center; }
+  .chart.mini { height: 200px; }
+  @media (max-width: 640px) {
+    .day { min-height: 58px; padding: 4px 5px; font-size: 11px; }
+    .day .dn small, .day .hrs { display: none; }
+    .cal-head, .cal { gap: 4px; }
+    .fld { grid-template-columns: minmax(0, 1fr) auto; }
+    .fld > span { grid-column: span 2; }
+    .mes-nav b { min-width: 120px; }
+  }
   @media (max-width: 980px) {
     .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .kpi.hero { grid-column: span 2; }
@@ -191,6 +253,7 @@
       <div class="brand">gserejo <span>vendas</span></div>
       <nav class="tabs" role="tablist" aria-label="Tipo de venda">
         <button class="tab" role="tab" data-tab="3d">Impressão 3D</button>
+        <button class="tab" role="tab" data-tab="mei">CDS · MEI</button>
         <button class="tab" role="tab" data-tab="sites">Sites</button>
       </nav>
       <div class="top-acts">
@@ -310,6 +373,171 @@
       </div>
     </section>
 
+
+    <section id="view-mei" hidden>
+      <div class="bar">
+        <div>
+          <h1>CDS · MEI</h1>
+          <p class="sub" id="mei-sub">Ponto, horas extras e notas fiscais</p>
+        </div>
+        <div class="mes-nav" role="group" aria-label="Mês">
+          <button class="chip" type="button" id="mes-ant" aria-label="Mês anterior">‹</button>
+          <b id="mes-lbl" aria-live="polite"></b>
+          <button class="chip" type="button" id="mes-prox" aria-label="Próximo mês">›</button>
+        </div>
+      </div>
+      <p class="msg" id="mei-msg" role="status"></p>
+      <div class="kpis" id="mei-kpis"></div>
+
+      <div class="grid">
+        <article class="card c5">
+          <header><h2>Ponto de hoje</h2><span class="mono" id="pt-jornada"></span></header>
+          <div class="clock">
+            <div class="now" id="pt-agora">--:--</div>
+            <div class="state" id="pt-estado"></div>
+            <button class="btn punch" type="button" id="pt-bater">Bater ponto</button>
+          </div>
+          <details class="more-box" id="dia-box" style="margin-top:12px">
+            <summary id="dia-tit">Lançar ou corrigir um dia</summary>
+            <form class="form" id="dia-form" autocomplete="off">
+              <div class="two">
+                <label class="field"><span>Dia</span><input type="date" id="d-dia" required></label>
+                <label class="field"><span>Como foi</span><select id="d-tipo"><option value="normal">Dia de trabalho</option><option value="feriado">Feriado / folga paga</option><option value="folga">Fim de semana / folga</option><option value="falta">Faltei</option></select></label>
+              </div>
+              <div class="three">
+                <label class="field"><span>Entrada</span><input type="time" id="d-ent"></label>
+                <label class="field"><span>Saída</span><input type="time" id="d-sai"></label>
+                <label class="field"><span>Almoço (min)</span><input type="number" id="d-alm" min="0" max="600" step="5" inputmode="numeric"></label>
+              </div>
+              <label class="field"><span>Observação <small style="font-weight:400;color:var(--muted)">(opcional)</small></span><input id="d-obs" maxlength="200" placeholder="Ex.: deploy à noite, reunião com cliente"></label>
+              <p class="preview" id="d-prev"></p>
+              <div class="btns"><button class="btn">Salvar dia</button><button class="btn danger" type="button" id="d-del" hidden>Apagar registro</button></div>
+            </form>
+          </details>
+        </article>
+
+        <article class="card c7">
+          <header><h2>Calendário do mês</h2><span class="mono" id="cal-resumo"></span></header>
+          <div class="cal-head"><span>dom</span><span>seg</span><span>ter</span><span>qua</span><span>qui</span><span>sex</span><span>sáb</span></div>
+          <div class="cal" id="cal"></div>
+          <div class="cal-leg"><span><i style="background:#e3f1e8"></i>fez hora extra</span><span><i style="background:#f8e6e3"></i>saiu mais cedo / faltou</span><span><i style="background:#fff"></i>jornada normal</span><span><i style="background:var(--paper-2);border-color:transparent"></i>fim de semana / feriado</span></div>
+          <p class="muted" style="margin-top:8px">Dia útil sem registro conta como jornada normal. Toque num dia para lançar ou corrigir.</p>
+        </article>
+
+        <article class="card c7" id="nota-card">
+          <header><h2 id="nota-tit">Nota de serviço</h2><span class="mono">emissão simplificada · nfse.gov.br</span></header>
+          <div id="nota-status"></div>
+          <div class="conta" id="nota-conta"></div>
+          <form class="form" id="item-form" autocomplete="off" style="margin-top:6px">
+            <details class="more-box">
+              <summary>Somar outro valor nesta nota</summary>
+              <p class="muted">Parcela de equipamento, reembolso, ajuste de mês incompleto (use valor negativo para descontar).</p>
+              <div class="two" style="margin-top:10px">
+                <label class="field"><span>Descrição</span><input id="it-desc" maxlength="160" placeholder="Notebook, parcela 1/2" required></label>
+                <label class="field"><span>Valor</span><span class="money"><input id="it-val" inputmode="decimal" placeholder="0,00" required></span></label>
+              </div>
+              <button class="btn alt small" style="margin-top:10px">Somar na nota</button>
+            </details>
+          </form>
+          <div class="fields" id="nota-campos"></div>
+          <ol class="steps">
+            <li>Abra o Emissor Nacional em <b>Emissão simplificada</b>.</li>
+            <li>Copie cada campo acima no lugar correspondente e emita.</li>
+            <li>Volte aqui e toque em <b>Registrar como emitida</b> (ou importe o XML da nota).</li>
+          </ol>
+          <div class="btns" style="margin-top:14px">
+            <a class="btn" href="https://www.nfse.gov.br/EmissorNacional/DPS/Simplificada" target="_blank" rel="noopener">Abrir Emissor Nacional ↗</a>
+            <button class="btn alt" type="button" id="nota-reg">Registrar como emitida</button>
+          </div>
+        </article>
+
+        <article class="card c5">
+          <header><h2>Nota do vale-transporte</h2><span class="mono">emitida separado</span></header>
+          <div id="vt-status"></div>
+          <form class="form" id="vt-form" autocomplete="off">
+            <label class="field"><span>Valor do VT neste mês</span><span class="money"><input id="vt-val" inputmode="decimal" placeholder="0,00"></span><small>O valor padrão fica nas configurações, lá embaixo.</small></label>
+          </form>
+          <div class="fields" id="vt-campos"></div>
+          <div class="btns">
+            <a class="btn alt" href="https://www.nfse.gov.br/EmissorNacional/DPS/Simplificada" target="_blank" rel="noopener">Emissor ↗</a>
+            <button class="btn alt" type="button" id="vt-reg">Registrar como emitida</button>
+          </div>
+        </article>
+
+        <article class="card c12">
+          <header><h2>Faturamento por mês</h2><div class="legend"><span><i style="background:var(--ink)"></i>Serviço</span><span><i style="background:var(--ml)"></i>Vale-transporte e outros</span><span class="mono">notas emitidas · por competência</span></div></header>
+          <div class="chart mini" id="mei-chart"><div class="tip" id="mei-tip"></div></div>
+        </article>
+
+        <article class="card c12">
+          <header><h2>Notas emitidas <span class="mono" id="n-count"></span></h2></header>
+          <div class="scroll-x" id="notas-tab"></div>
+        </article>
+
+        <article class="card c6" id="nreg-card">
+          <header><h2 id="nreg-tit">Registrar nota emitida</h2></header>
+          <form class="form" id="nreg-form" autocomplete="off">
+            <div class="three">
+              <label class="field"><span>Competência</span><input type="month" id="n-comp" required></label>
+              <label class="field"><span>Tipo</span><select id="n-tipo"><option value="servico">Serviço</option><option value="vt">Vale-transporte</option><option value="outro">Outro</option></select></label>
+              <label class="field"><span>Número</span><input type="number" id="n-num" min="1" inputmode="numeric"></label>
+            </div>
+            <div class="two">
+              <label class="field"><span>Emitida em</span><input type="date" id="n-emi"></label>
+              <label class="field"><span>Valor</span><span class="money"><input id="n-val" inputmode="decimal" required></span></label>
+            </div>
+            <label class="field"><span>Descrição</span><input id="n-desc" maxlength="500"></label>
+            <div class="two">
+              <label class="field"><span>Recebido em <small style="font-weight:400;color:var(--muted)">(deixe vazio se não pagou)</small></span><input type="date" id="n-pago"></label>
+              <label class="field"><span>Chave de acesso <small style="font-weight:400;color:var(--muted)">(opcional)</small></span><input id="n-chave" maxlength="70" inputmode="numeric"></label>
+            </div>
+            <div class="btns"><button class="btn" id="n-ok">Salvar nota</button><button class="btn alt" type="button" id="n-cancel" hidden>Cancelar edição</button></div>
+          </form>
+        </article>
+
+        <article class="card c6">
+          <header><h2>Importar e configurar</h2></header>
+          <details class="more-box">
+            <summary>Importar notas do Emissor Nacional</summary>
+            <form class="form" id="nimp-form">
+              <p class="muted">Duas formas: escolha os <b>XML</b> baixados (Download XML) ou copie a lista da página <b>NFS-e Emitidas</b> e cole abaixo. Notas repetidas não são duplicadas.</p>
+              <label class="field"><span>Arquivos XML</span><input type="file" id="nimp-xml" accept=".xml,text/xml,application/xml" multiple></label>
+              <label class="field"><span>Ou cole a lista</span><textarea id="nimp-txt" placeholder="27/11/2026  11/2026  61458397000154 - CDS SOLUTIONS LTDA  Brasília/DF  4.809,52"></textarea></label>
+              <p class="preview" id="nimp-prev" aria-live="polite"></p>
+              <button class="btn" id="nimp-ok" disabled>Importar</button>
+            </form>
+          </details>
+          <details class="more-box">
+            <summary>Configurações do contrato</summary>
+            <form class="form" id="cfg-form" autocomplete="off">
+              <div class="two">
+                <label class="field"><span>Valor fixo por mês</span><span class="money"><input id="cf-sal" inputmode="decimal" required></span></label>
+                <label class="field"><span>Horas por mês</span><input type="number" id="cf-hm" min="1" max="744" inputmode="numeric" required><small id="cf-hora"></small></label>
+              </div>
+              <div class="three">
+                <label class="field"><span>Entrada</span><input type="time" id="cf-ent" required></label>
+                <label class="field"><span>Saída</span><input type="time" id="cf-sai" required></label>
+                <label class="field"><span>Almoço (min)</span><input type="number" id="cf-alm" min="0" max="600" step="5" required></label>
+              </div>
+              <label class="field"><span>Vale-transporte padrão por mês</span><span class="money"><input id="cf-vt" inputmode="decimal"></span></label>
+              <div class="two">
+                <label class="field"><span>Tomador</span><input id="cf-tnome" maxlength="120"></label>
+                <label class="field"><span>CNPJ do tomador</span><input id="cf-tcnpj" maxlength="20"></label>
+              </div>
+              <label class="field"><span>Descrição da nota de serviço</span><input id="cf-desc" maxlength="300"><small>{mes} vira o nome do mês, por exemplo "Dezembro de 2026".</small></label>
+              <label class="field"><span>Descrição da nota de VT</span><input id="cf-dvt" maxlength="300"></label>
+              <div class="three">
+                <label class="field"><span>Cód. tributação</span><input id="cf-ctrib" maxlength="12"></label>
+                <label class="field"><span>NBS</span><input id="cf-nbs" maxlength="12"></label>
+                <label class="field"><span>Limite MEI/ano</span><span class="money"><input id="cf-lim" inputmode="decimal"></span></label>
+              </div>
+              <button class="btn alt">Salvar configurações</button>
+            </form>
+          </details>
+        </article>
+      </div>
+    </section>
+
     <section id="view-sites" hidden>
       <div class="bar"><div><h1>Sites</h1><p class="sub">Projetos de sites, sistemas e automações</p></div></div>
       <div class="card empty-state">
@@ -347,8 +575,8 @@
     const el = $('#toast'); el.textContent = t; el.classList.toggle('err', !!err); el.classList.add('on');
     clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), err ? 5000 : 2600);
   }
-  async function api(body) {
-    const r = await fetch('/api/vendas', { method: body ? 'POST' : 'GET', headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json' }, body: body && JSON.stringify(body) });
+  async function api(body, path = '/api/vendas') {
+    const r = await fetch(path, { method: body ? 'POST' : 'GET', headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json' }, body: body && JSON.stringify(body) });
     const j = await r.json().catch(() => ({}));
     if (r.status === 401) { logout(j.erro || 'Senha incorreta.'); throw new Error(j.erro || 'Senha incorreta.'); }
     if (!r.ok) throw new Error(j.erro || 'Erro ' + r.status);
@@ -378,7 +606,8 @@
   function setTab(t) {
     st.tab = t; ls.set('vd-tab', t);
     $$('.tab').forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === t));
-    $('#view-3d').hidden = t !== '3d'; $('#view-sites').hidden = t !== 'sites';
+    $('#view-3d').hidden = t !== '3d'; $('#view-sites').hidden = t !== 'sites'; $('#view-mei').hidden = t !== 'mei';
+    if (t === 'mei') meiAbrir();
   }
   $$('.tab').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.tab)));
 
@@ -657,7 +886,382 @@
     catch (err) { toast(err.message, true); }
   });
 
-  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => D && !$('#view-3d').hidden && renderChart(), 150); });
+  // ================= CDS · MEI =================
+  let M = null;
+  const ms = { mes: null, sel: null, editNota: null, imp: [] };
+  const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  const SEM = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+  const toMin = (h) => { if (!h) return null; const [a, b] = h.split(':').map(Number); return a * 60 + b; };
+  const hm = (m) => { const a = Math.abs(Math.round(m)); return `${Math.floor(a / 60)}h${String(a % 60).padStart(2, '0')}`; };
+  const sgn = (m) => (m > 0 ? '+' : m < 0 ? '−' : '') + hm(m);
+  const mesNome = (k) => { const [y, m] = k.split('-').map(Number); return `${MESES[m - 1]} de ${y}`; };
+  const Mes = (k) => { const s = mesNome(k); return s[0].toUpperCase() + s.slice(1); };
+  const mesAdd = (k, n) => { const [y, m] = k.split('-').map(Number); const d = new Date(Date.UTC(y, m - 1 + n, 1)); return d.toISOString().slice(0, 7); };
+  const compBR = (k) => k.split('-').reverse().join('/');
+  const fmtCents = (c) => ((c || 0) / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function brNow() {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map((x) => [x.type, x.value]));
+    return { dia: `${p.year}-${p.month}-${p.day}`, hm: `${p.hour}:${p.minute}` };
+  }
+  const wd = (dia) => new Date(dia + 'T12:00:00Z').getUTCDay();
+
+  // feriados nacionais + do DF (dia do evangélico)
+  const ferCache = {};
+  function feriados(ano) {
+    if (ferCache[ano]) return ferCache[ano];
+    const f = { '01-01': 'Ano-novo', '04-21': 'Tiradentes', '05-01': 'Dia do trabalho', '09-07': 'Independência', '10-12': 'N. S. Aparecida', '11-02': 'Finados', '11-15': 'Proclamação', '11-20': 'Consciência negra', '11-30': 'Dia do evangélico', '12-25': 'Natal' };
+    const a = ano % 19, b = Math.floor(ano / 100), c = ano % 100, d = Math.floor(b / 4), e = b % 4, g = Math.floor((8 * b + 13) / 25), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 19 * l) / 433);
+    const pm = Math.floor((h + l - 7 * m + 90) / 25), pd = (h + l - 7 * m + 33 * pm + 19) % 32;
+    const pascoa = Date.UTC(ano, pm - 1, pd);
+    const rel = (n) => new Date(pascoa + n * 864e5).toISOString().slice(5, 10);
+    f[rel(-2)] = 'Sexta-feira santa'; f[rel(60)] = 'Corpus Christi';
+    return (ferCache[ano] = f);
+  }
+  const feriado = (dia) => feriados(+dia.slice(0, 4))[dia.slice(5)] || null;
+
+  const cfg = () => M.config;
+  const jornada = () => toMin(cfg().saida) - toMin(cfg().entrada) - cfg().almoco;
+  const valorHora = () => cfg().salario / cfg().horas_mes; // centavos
+  const centsExtra = (min) => Math.round((min * cfg().salario) / (cfg().horas_mes * 60));
+  const pontoDe = (dia) => M.ponto.find((p) => p.dia === dia);
+
+  function calcDia(dia, rec, hojeBR) {
+    const fds = wd(dia) === 0 || wd(dia) === 6, fer = feriado(dia);
+    const util = !fds && !fer;
+    const tipo = rec ? rec.tipo : util ? 'normal' : 'folga';
+    const esperado = tipo === 'normal' && util ? jornada() : tipo === 'falta' ? jornada() : 0;
+    let trab = null, extra = 0, live = false;
+    if (rec && rec.entrada && rec.saida) { trab = toMin(rec.saida) - toMin(rec.entrada) - (rec.almoco || 0); extra = trab - esperado; }
+    else if (rec && rec.entrada && dia === hojeBR.dia) { live = true; }
+    else if (tipo === 'falta') extra = -esperado;
+    return { dia, rec, fds, fer, util, tipo, esperado, trab, extra, live, futuro: dia > hojeBR.dia };
+  }
+  function calcMes(k) {
+    const h = brNow();
+    const [y, m] = k.split('-').map(Number), n = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    const dias = [];
+    for (let d = 1; d <= n; d++) { const dia = `${k}-${String(d).padStart(2, '0')}`; dias.push(calcDia(dia, pontoDe(dia), h)); }
+    const saldo = dias.reduce((a, x) => a + x.extra, 0);
+    const uteisAteHoje = dias.filter((x) => x.util && !x.futuro).length;
+    const uteis = dias.filter((x) => x.util).length;
+    const reg = dias.filter((x) => x.rec).length;
+    return { dias, saldo, uteis, uteisAteHoje, reg };
+  }
+  function previa(k) {
+    const c = calcMes(k), its = M.itens.filter((i) => i.competencia === k);
+    const extraMin = Math.max(0, c.saldo), vExtra = centsExtra(extraMin);
+    const total = cfg().salario + vExtra + its.reduce((a, i) => a + i.valor, 0);
+    return { ...c, its, extraMin, vExtra, total };
+  }
+  const descr = (tpl, k) => String(tpl || '').replace(/\{mes\}/g, Mes(k));
+
+  async function apiMei(body) { return api(body, '/api/mei'); }
+  let relogio = null;
+  async function meiAbrir() {
+    if (!ms.mes) ms.mes = brNow().dia.slice(0, 7);
+    try {
+      if (!M) { $('#mei-kpis').innerHTML = '<p class="muted">Carregando…</p>'; M = await apiMei(); fillCfg(); }
+      renderMei();
+    } catch (e) { $('#mei-msg').textContent = e.message; }
+    clearInterval(relogio);
+    relogio = setInterval(() => { if (!$('#view-mei').hidden && M) renderPonto(); }, 20000);
+  }
+  function setM(r) { M = r; renderMei(); }
+
+  function renderMei() {
+    $('#mes-lbl').textContent = Mes(ms.mes);
+    $('#pt-jornada').textContent = `${cfg().entrada}–${cfg().saida} · almoço ${cfg().almoco} min`;
+    renderMeiKpis(); renderPonto(); renderCal(); renderNota(); renderVT(); renderNotas(); renderMeiChart();
+  }
+
+  function renderMeiKpis() {
+    const p = previa(ms.mes), ano = ms.mes.slice(0, 4);
+    const serv = M.notas.filter((n) => n.competencia === ms.mes && n.tipo === 'servico');
+    const noAno = M.notas.filter((n) => (n.emitida || n.competencia).slice(0, 4) === ano).reduce((a, n) => a + n.valor, 0);
+    const lim = cfg().limite || 1, pct = Math.min(100, (noAno / lim) * 100);
+    const aReceber = M.notas.filter((n) => !n.pago);
+    const k = (cls, lbl, val, det, extra = '') => `<div class="kpi ${cls}"><span class="mono">${lbl}</span><b>${val}</b><div class="det">${det}</div>${extra}</div>`;
+    const outros = p.its.reduce((a, i) => a + i.valor, 0);
+    $('#mei-kpis').innerHTML =
+      k('hero', `Nota de ${mesNome(ms.mes)}`, R(serv.length ? serv.reduce((a, n) => a + n.valor, 0) : p.total),
+        serv.length ? `<strong>emitida</strong> · nº ${serv.map((n) => n.numero || '?').join(', ')}${serv.some((n) => n.pago) ? ' · recebida' : ''}` : `prévia · fixo ${R(cfg().salario)}${p.vExtra ? ` + extras <strong>${R(p.vExtra)}</strong>` : ''}${outros ? ` + outros ${R(outros)}` : ''}`) +
+      k(p.saldo < 0 ? 'low' : '', 'Horas extras no mês', sgn(p.saldo), p.saldo > 0 ? `<strong>${R(p.vExtra)}</strong> · hora a ${R(valorHora())}` : p.saldo < 0 ? 'saldo negativo, não entra na nota' : `hora a ${R(valorHora())}`) +
+      k('', 'Ponto registrado', `${num(p.reg)}<small>${p.reg === 1 ? 'dia' : 'dias'}</small>`, `${p.uteisAteHoje} de ${p.uteis} dias úteis já passaram`) +
+      k(aReceber.length ? '' : '', 'A receber', R(aReceber.reduce((a, n) => a + n.valor, 0)), aReceber.length ? `${aReceber.length} ${aReceber.length === 1 ? 'nota sem pagamento marcado' : 'notas sem pagamento marcado'}` : 'tudo recebido') +
+      k('', `Faturamento MEI ${ano}`, R(noAno), `${pct.toFixed(0)}% do limite de ${R(lim)} · sobra <strong>${R(Math.max(0, lim - noAno))}</strong>`, `<div class="meter" role="img" aria-label="${pct.toFixed(0)}% do limite"><i class="${pct > 90 ? 'bad' : pct > 75 ? 'warn' : ''}" style="width:${pct}%"></i></div>`);
+  }
+
+  function renderPonto() {
+    const h = brNow(), rec = pontoDe(h.dia), d = calcDia(h.dia, rec, h);
+    $('#pt-agora').textContent = h.hm;
+    const btn = $('#pt-bater');
+    btn.classList.remove('out-p', 'alt');
+    let txt;
+    if (!rec || !rec.entrada) {
+      txt = d.util ? `Você ainda não bateu o ponto hoje (${SEM[wd(h.dia)]}).` : `Hoje é ${d.fer || SEM[wd(h.dia)]}: tudo o que trabalhar conta como <b>hora extra</b>.`;
+      btn.textContent = 'Bater entrada';
+    } else if (!rec.saida) {
+      const ja = toMin(h.hm) - toMin(rec.entrada) - (toMin(h.hm) - toMin(rec.entrada) > 300 ? rec.almoco || 0 : 0);
+      const fim = toMin(rec.entrada) + (d.esperado ? d.esperado + (rec.almoco || 0) : 0);
+      txt = `Entrou às <b>${rec.entrada}</b> · trabalhando há <b>${hm(Math.max(0, ja))}</b>${d.esperado ? ` · jornada fecha às <b>${String(Math.floor(fim / 60)).padStart(2, '0')}:${String(fim % 60).padStart(2, '0')}</b>` : ''}`;
+      btn.textContent = 'Bater saída'; btn.classList.add('out-p');
+    } else {
+      txt = `Entrou às <b>${rec.entrada}</b>, saiu às <b>${rec.saida}</b> · ${hm(d.trab)} trabalhadas${d.extra ? ` · <b>${sgn(d.extra)}</b> ${d.extra > 0 ? 'de extra' : 'a menos'}` : ''}`;
+      btn.textContent = 'Bater saída de novo (corrigir)'; btn.classList.add('alt');
+    }
+    $('#pt-estado').innerHTML = txt;
+  }
+  $('#pt-bater').addEventListener('click', async (e) => {
+    const b = e.currentTarget; b.disabled = true;
+    try { const r = await apiMei({ acao: 'ponto_bater' }); setM(r); toast(`${r.bateu === 'entrada' ? 'Entrada' : 'Saída'} às ${r.hora} registrada.`); }
+    catch (err) { toast(err.message, true); } finally { b.disabled = false; }
+  });
+
+  function renderCal() {
+    const c = calcMes(ms.mes), h = brNow();
+    const pad = wd(c.dias[0].dia);
+    let s = '';
+    for (let i = 0; i < pad; i++) s += '<span class="day vazio" aria-hidden="true"></span>';
+    for (const d of c.dias) {
+      const cls = ['day'];
+      if (d.fds) cls.push('fim'); if (d.fer) cls.push('fer');
+      if (d.dia === h.dia) cls.push('hoje'); if (d.futuro && !d.rec) cls.push('futuro');
+      if (d.dia === ms.sel) cls.push('sel');
+      if (d.live) cls.push('live'); else if (d.extra > 0) cls.push('on-pos'); else if (d.extra < 0) cls.push('on-neg');
+      const lbl = d.fer ? d.fer : d.rec && d.rec.tipo === 'falta' ? 'falta' : d.rec && d.rec.tipo === 'feriado' ? 'folga paga' : d.dia === h.dia ? 'hoje' : '';
+      const hrs = d.rec && d.rec.entrada ? `${d.rec.entrada}${d.rec.saida ? '–' + d.rec.saida : '…'}` : '';
+      const ex = d.live ? '<span class="ex">agora</span>' : d.extra ? `<span class="ex ${d.extra > 0 ? 'pos' : 'neg'}">${sgn(d.extra)}</span>` : '';
+      const aria = `${+d.dia.slice(8)} de ${MESES[+d.dia.slice(5, 7) - 1]}${lbl ? ', ' + lbl : ''}${hrs ? ', ' + hrs : ''}${d.extra ? ', ' + sgn(d.extra) : ''}`;
+      s += `<button type="button" class="${cls.join(' ')}" data-dia="${d.dia}" aria-label="${esc(aria)}"><span class="dn">${+d.dia.slice(8)}<small>${esc(lbl)}</small></span><span><span class="hrs">${hrs}</span><br>${ex}</span></button>`;
+    }
+    $('#cal').innerHTML = s;
+    const p = previa(ms.mes);
+    $('#cal-resumo').textContent = `${sgn(c.saldo)} no mês${p.vExtra ? ' · ' + R(p.vExtra) : ''}`;
+  }
+  $('#cal').addEventListener('click', (e) => { const b = e.target.closest('[data-dia]'); if (b) abrirDia(b.dataset.dia); });
+  function abrirDia(dia) {
+    ms.sel = dia;
+    const rec = pontoDe(dia), d = calcDia(dia, rec, brNow());
+    $('#d-dia').value = dia;
+    $('#d-tipo').value = rec ? rec.tipo : d.util ? 'normal' : 'folga';
+    $('#d-ent').value = rec && rec.entrada ? rec.entrada : d.util && !rec ? cfg().entrada : '';
+    $('#d-sai').value = rec && rec.saida ? rec.saida : d.util && !rec ? cfg().saida : '';
+    $('#d-alm').value = rec ? rec.almoco : d.util ? cfg().almoco : 0;
+    $('#d-obs').value = rec && rec.obs ? rec.obs : '';
+    $('#d-del').hidden = !rec;
+    $('#dia-tit').textContent = `${+dia.slice(8)} de ${MESES[+dia.slice(5, 7) - 1]} · ${d.fer || SEM[wd(dia)]}`;
+    $('#dia-box').open = true;
+    diaPrev(); renderCal();
+    if (innerWidth < 980) $('#dia-box').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  function diaPrev() {
+    const dia = $('#d-dia').value; if (!dia) { $('#d-prev').textContent = ''; return; }
+    const fake = { tipo: $('#d-tipo').value, entrada: $('#d-ent').value || null, saida: $('#d-sai').value || null, almoco: +$('#d-alm').value || 0 };
+    const d = calcDia(dia, fake, { dia: '9999-12-31' });
+    $('#d-prev').textContent = d.trab !== null ? `${hm(d.trab)} trabalhadas · esperado ${hm(d.esperado)} · ${d.extra ? sgn(d.extra) + (d.extra > 0 ? ' de hora extra (' + R(centsExtra(d.extra)) + ')' : ' a menos') : 'sem hora extra'}` : d.tipo === 'falta' ? `Conta ${sgn(-d.esperado)} no saldo do mês.` : 'Preencha entrada e saída.';
+  }
+  ['#d-dia', '#d-tipo', '#d-ent', '#d-sai', '#d-alm'].forEach((s) => $(s).addEventListener('input', diaPrev));
+  $('#dia-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    try { setM(await apiMei({ acao: 'ponto_salvar', dia: $('#d-dia').value, tipo: $('#d-tipo').value, entrada: $('#d-ent').value, saida: $('#d-sai').value, almoco: +$('#d-alm').value || 0, obs: $('#d-obs').value })); $('#d-del').hidden = false; toast('Dia salvo.'); }
+    catch (err) { toast(err.message, true); }
+  });
+  $('#d-del').addEventListener('click', async () => {
+    const dia = $('#d-dia').value;
+    if (!confirm(`Apagar o registro de ${fmtDia(dia)}? O dia volta a contar como jornada normal.`)) return;
+    try { setM(await apiMei({ acao: 'ponto_remover', dia })); $('#d-del').hidden = true; toast('Registro apagado.'); } catch (err) { toast(err.message, true); }
+  });
+  $('#mes-ant').addEventListener('click', () => { ms.mes = mesAdd(ms.mes, -1); ms.sel = null; renderMei(); });
+  $('#mes-prox').addEventListener('click', () => { ms.mes = mesAdd(ms.mes, 1); ms.sel = null; renderMei(); });
+
+  const campo = (lbl, val, copia = val) => `<div class="fld"><span>${lbl}</span><code>${esc(val)}</code><button type="button" class="btn alt" data-cp="${esc(copia)}">Copiar</button></div>`;
+  function statusNota(lista, esperado) {
+    if (!lista.length) return '';
+    return lista.map((n) => {
+      const dif = esperado != null && n.valor !== esperado;
+      return `<div class="emitida ${dif ? 'dif' : ''}" style="margin-bottom:12px">✓ Nota ${n.numero ? 'nº ' + n.numero + ' ' : ''}emitida${n.emitida ? ' em ' + fmtDia(n.emitida) : ''} · ${R(n.valor)} · ${n.pago ? 'recebida em ' + fmtDia(n.pago) : 'aguardando pagamento'}${dif ? ` · a prévia agora dá ${R(esperado)}` : ''}</div>`;
+    }).join('');
+  }
+  function renderNota() {
+    const p = previa(ms.mes), c = cfg();
+    $('#nota-tit').textContent = `Nota de serviço · ${mesNome(ms.mes)}`;
+    $('#nota-status').innerHTML = statusNota(M.notas.filter((n) => n.competencia === ms.mes && n.tipo === 'servico'), p.total);
+    let s = `<div class="l"><span>Valor fixo do mês</span><span>${R(c.salario)}</span></div>`;
+    s += `<div class="l"><span>Horas extras<small>${p.extraMin ? `${hm(p.extraMin)} × ${R(valorHora())}/h` : p.saldo < 0 ? `saldo de ${sgn(p.saldo)}, não descontado` : 'nenhuma até agora'}</small></span><span>${R(p.vExtra)}</span></div>`;
+    for (const i of p.its) s += `<div class="l"><span>${esc(i.descricao)}</span><span>${R(i.valor)} <button class="x" type="button" data-irem="${i.id}" aria-label="Tirar ${esc(i.descricao)} da nota">×</button></span></div>`;
+    s += `<div class="l tot"><span>Total da nota</span><span>${R(p.total)}</span></div>`;
+    $('#nota-conta').innerHTML = s;
+    $('#nota-campos').innerHTML =
+      campo('Competência', compBR(ms.mes)) +
+      campo('Tomador', `${c.tomador_cnpj} · ${c.tomador_nome}`, c.tomador_cnpj.replace(/\D/g, '')) +
+      campo('Cód. tributação', `${c.ctrib} · assessoria ou consultoria`, c.ctrib) +
+      campo('NBS', c.nbs) +
+      campo('Descrição', descr(c.descricao, ms.mes)) +
+      campo('Valor', fmtCents(p.total));
+  }
+  $('#nota-conta').addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-irem]'); if (!b) return;
+    try { setM(await apiMei({ acao: 'item_remover', id: +b.dataset.irem })); toast('Valor retirado da nota.'); } catch (err) { toast(err.message, true); }
+  });
+  $('#item-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const t = $('#it-val').value.trim(), neg = /^-|^−/.test(t), v = toCents(t.replace(/^[-−]/, ''));
+    if (v === null) { toast('Confira o valor.', true); return; }
+    try { setM(await apiMei({ acao: 'item_salvar', competencia: ms.mes, descricao: $('#it-desc').value, valor: neg ? -v : v })); $('#it-desc').value = ''; $('#it-val').value = ''; toast('Somado na nota.'); }
+    catch (err) { toast(err.message, true); }
+  });
+  document.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-cp]'); if (!b) return;
+    try { await navigator.clipboard.writeText(b.dataset.cp); b.textContent = 'Copiado ✓'; b.classList.add('ok'); setTimeout(() => { b.textContent = 'Copiar'; b.classList.remove('ok'); }, 2500); }
+    catch { toast('Não deu para copiar. Selecione o texto.', true); }
+  });
+
+  function vtValor() { const v = toCents($('#vt-val').value); return v === null ? cfg().vt : v; }
+  function renderVT() {
+    const lista = M.notas.filter((n) => n.competencia === ms.mes && n.tipo === 'vt');
+    $('#vt-status').innerHTML = statusNota(lista, null);
+    if (document.activeElement !== $('#vt-val')) $('#vt-val').value = lista.length ? fmtCents(lista[0].valor) : cfg().vt ? fmtCents(cfg().vt) : '';
+    renderVTCampos();
+  }
+  function renderVTCampos() {
+    const c = cfg();
+    $('#vt-campos').innerHTML = campo('Competência', compBR(ms.mes)) + campo('Tomador', c.tomador_cnpj, c.tomador_cnpj.replace(/\D/g, '')) + campo('Descrição', descr(c.descricao_vt, ms.mes)) + campo('Valor', fmtCents(vtValor()));
+  }
+  $('#vt-val').addEventListener('input', renderVTCampos);
+  $('#vt-form').addEventListener('submit', (e) => e.preventDefault());
+
+  // ---------- registrar / editar nota ----------
+  function resetNota() {
+    ms.editNota = null;
+    $('#nreg-form').reset(); $('#n-comp').value = ms.mes || brNow().dia.slice(0, 7);
+    $('#nreg-tit').textContent = 'Registrar nota emitida'; $('#n-cancel').hidden = true; $('#nreg-card').classList.remove('editing');
+  }
+  function preencherNota(n) {
+    $('#n-comp').value = n.competencia; $('#n-tipo').value = n.tipo; $('#n-num').value = n.numero || ''; $('#n-emi').value = n.emitida || '';
+    $('#n-val').value = fmtCents(n.valor); $('#n-desc').value = n.descricao || ''; $('#n-pago').value = n.pago || ''; $('#n-chave').value = n.chave || '';
+    $('#nreg-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  $('#nota-reg').addEventListener('click', () => {
+    resetNota(); const p = previa(ms.mes);
+    preencherNota({ competencia: ms.mes, tipo: 'servico', emitida: brNow().dia, valor: p.total, descricao: descr(cfg().descricao, ms.mes) });
+    $('#n-num').focus({ preventScroll: true });
+  });
+  $('#vt-reg').addEventListener('click', () => {
+    resetNota();
+    preencherNota({ competencia: ms.mes, tipo: 'vt', emitida: brNow().dia, valor: vtValor(), descricao: descr(cfg().descricao_vt, ms.mes) });
+  });
+  $('#n-cancel').addEventListener('click', resetNota);
+  $('#nreg-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const valor = toCents($('#n-val').value);
+    if (valor === null) { toast('Confira o valor.', true); return; }
+    const body = { acao: 'nota_salvar', id: ms.editNota || undefined, competencia: $('#n-comp').value, tipo: $('#n-tipo').value, numero: $('#n-num').value || null, emitida: $('#n-emi').value, valor, descricao: $('#n-desc').value, pago: $('#n-pago').value, chave: $('#n-chave').value };
+    try { setM(await apiMei(body)); toast(ms.editNota ? 'Nota atualizada.' : 'Nota registrada.'); resetNota(); }
+    catch (err) { toast(err.message, true); }
+  });
+
+  const TIPO_N = { servico: 'Serviço', vt: 'Vale-transporte', outro: 'Outro' };
+  function renderNotas() {
+    const ns = M.notas;
+    $('#n-count').textContent = ns.length ? `· ${ns.length}` : '';
+    if (!ns.length) { $('#notas-tab').innerHTML = '<p class="muted">Nenhuma nota registrada. Importe as que você já emitiu em "Importar notas do Emissor Nacional".</p>'; return; }
+    $('#notas-tab').innerHTML = `<table><thead><tr><th>Nº</th><th>Competência</th><th>Tipo</th><th class="hide-m">Emitida</th><th class="n">Valor</th><th>Pagamento</th><th aria-label="Ações"></th></tr></thead><tbody>${ns.map((n) => `
+      <tr><td>${n.numero || '—'}</td><td style="text-transform:capitalize;white-space:nowrap">${MES[+n.competencia.slice(5) - 1]} ${n.competencia.slice(0, 4)}</td>
+      <td><span class="tag"><i style="background:${n.tipo === 'servico' ? 'var(--ink)' : 'var(--ml)'}"></i>${TIPO_N[n.tipo]}</span></td>
+      <td class="hide-m" style="white-space:nowrap">${n.emitida ? fmtDia(n.emitida) : '—'}</td><td class="n">${R(n.valor)}</td>
+      <td>${n.pago ? `<span class="tag" style="background:#e3f1e8;color:var(--good)">recebida ${fmtDia(n.pago).slice(0, 5)}</span>` : `<button class="icon-btn" data-npago="${n.id}" style="color:var(--warn)">Marcar recebida</button>`}</td>
+      <td><div class="acts">${n.chave ? `<a class="icon-btn" href="https://www.nfse.gov.br/EmissorNacional/Notas/Download/DANFSe/${encodeURIComponent(n.chave)}" target="_blank" rel="noopener">PDF</a>` : ''}<button class="icon-btn" data-nedit="${n.id}">Editar</button><button class="icon-btn del" data-ndel="${n.id}">Apagar</button></div></td></tr>`).join('')}</tbody></table>`;
+  }
+  $('#notas-tab').addEventListener('click', async (e) => {
+    const pg = e.target.closest('[data-npago]'), ed = e.target.closest('[data-nedit]'), del = e.target.closest('[data-ndel]');
+    try {
+      if (pg) { setM(await apiMei({ acao: 'nota_pago', id: +pg.dataset.npago, pago: brNow().dia })); toast('Marcada como recebida hoje. Para outra data, use Editar.'); }
+      if (ed) { const n = M.notas.find((x) => x.id === +ed.dataset.nedit); ms.editNota = n.id; preencherNota(n); $('#nreg-tit').textContent = 'Editar nota'; $('#n-cancel').hidden = false; $('#nreg-card').classList.add('editing'); }
+      if (del) { const n = M.notas.find((x) => x.id === +del.dataset.ndel); if (!confirm(`Apagar o registro da nota ${n.numero ? 'nº ' + n.numero + ' ' : ''}de ${R(n.valor)}? (Isso não cancela a nota no Emissor.)`)) return; setM(await apiMei({ acao: 'nota_remover', id: n.id })); toast('Registro apagado.'); }
+    } catch (err) { toast(err.message, true); }
+  });
+
+  function renderMeiChart() {
+    const el = $('#mei-chart'), tip = $('#mei-tip');
+    const fim = brNow().dia.slice(0, 7) > ms.mes ? brNow().dia.slice(0, 7) : ms.mes;
+    const meses = []; for (let i = 11; i >= 0; i--) { const k = mesAdd(fim, -i); meses.push({ k, s: 0, o: 0, ns: [] }); }
+    for (const n of M.notas) { const mm = meses.find((x) => x.k === n.competencia); if (!mm) continue; if (n.tipo === 'servico') mm.s += n.valor; else mm.o += n.valor; mm.ns.push(n); }
+    const W = el.clientWidth || 800, H = el.clientHeight || 200, pl = 44, pb = 22, pt = 8;
+    const max = Math.max(cfg().salario, ...meses.map((x) => x.s + x.o));
+    const step = Math.pow(10, Math.floor(Math.log10(max / 4))); const st2 = [1, 2, 5, 10].map((f) => f * step).find((s) => max / s <= 5) || step * 10;
+    const top = Math.ceil(max / st2) * st2, ys = (v) => pt + (H - pt - pb) * (1 - v / top);
+    const cw = (W - pl) / 12, bw = Math.min(36, cw * .56);
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Valor das notas por mês">`;
+    for (let v = 0; v <= top; v += st2) s += `<line class="grid-l" x1="${pl}" x2="${W}" y1="${ys(v)}" y2="${ys(v)}"/><text class="axis" x="${pl - 8}" y="${ys(v) + 3}" text-anchor="end">${v >= 100000 ? (v / 100000).toLocaleString('pt-BR') + 'k' : v / 100}</text>`;
+    meses.forEach((mm, i) => {
+      const cx = pl + cw * i + cw / 2, x = cx - bw / 2, y0 = ys(0), y1 = ys(mm.s), y2 = ys(mm.s + mm.o);
+      s += `<g class="col" data-i="${i}"><rect class="hl" x="${pl + cw * i}" y="${pt}" width="${cw}" height="${H - pt - pb}" fill="transparent" rx="6"/>`;
+      const bar = (yA, yB, c, rt) => { const h = yB - yA; if (h <= 0) return ''; const r = Math.min(4, h, bw / 2); return rt ? `<path d="M${x},${yB} V${yA + r} Q${x},${yA} ${x + r},${yA} H${x + bw - r} Q${x + bw},${yA} ${x + bw},${yA + r} V${yB} Z" fill="${c}"/>` : `<rect x="${x}" y="${yA}" width="${bw}" height="${h}" fill="${c}"/>`; };
+      if (mm.s) s += bar(y1, y0, 'var(--ink)', !mm.o);
+      if (mm.o) s += bar(y2, y1 - (mm.s ? 2 : 0), 'var(--ml)', true);
+      if (mm.k === ms.mes) s += `<line x1="${x - 3}" x2="${x + bw + 3}" y1="${y0 + 3}" y2="${y0 + 3}" stroke="var(--accent)" stroke-width="2"/>`;
+      s += `<text class="axis" x="${cx}" y="${H - 6}" text-anchor="middle">${MES[+mm.k.slice(5) - 1]}${mm.k.endsWith('-01') || i === 0 ? ' ' + mm.k.slice(2, 4) : ''}</text>`;
+      s += `<rect class="hit" x="${pl + cw * i}" y="0" width="${cw}" height="${H}"/></g>`;
+    });
+    el.innerHTML = s + '</svg>'; el.appendChild(tip);
+    $$('.col', el).forEach((g) => {
+      const mm = meses[+g.dataset.i];
+      const show = () => {
+        $$('.col', el).forEach((x) => x.classList.toggle('on', x === g));
+        tip.innerHTML = `<b style="text-transform:capitalize">${mesNome(mm.k)}</b><br>${mm.ns.length ? mm.ns.map((n) => `<i style="background:${n.tipo === 'servico' ? 'var(--paper)' : '#7fb3d9'}"></i>${TIPO_N[n.tipo]}${n.numero ? ' nº ' + n.numero : ''}: ${R(n.valor)}`).join('<br>') + `<br><b>Total ${R(mm.s + mm.o)}</b>` : 'Nenhuma nota'}`;
+        const bx = el.getBoundingClientRect(), rb = g.querySelector('.hl').getBoundingClientRect();
+        tip.classList.add('on'); const tw = tip.offsetWidth;
+        tip.style.left = Math.max(tw / 2, Math.min(bx.width - tw / 2, rb.left - bx.left + rb.width / 2)) + 'px'; tip.style.top = ys(mm.s + mm.o) + 'px';
+      };
+      g.addEventListener('mouseenter', show); g.addEventListener('click', () => { show(); ms.mes = mm.k; renderMei(); });
+      g.addEventListener('mouseleave', () => { tip.classList.remove('on'); g.classList.remove('on'); });
+    });
+  }
+
+  // ---------- importar notas ----------
+  function lerXML(txt) {
+    const d = new DOMParser().parseFromString(txt, 'text/xml');
+    const g = (t) => { const e = d.getElementsByTagNameNS('*', t)[0]; return e ? e.textContent.trim() : ''; };
+    const inf = d.getElementsByTagNameNS('*', 'infNFSe')[0];
+    const vServ = g('vServ'); if (!vServ) return null;
+    const desc = g('xDescServ'), comp = g('dCompet'), emi = (g('dhEmi') || g('dhProc')).slice(0, 10);
+    return { competencia: (comp || emi).slice(0, 7), emitida: emi, numero: +g('nNFSe') || null, valor: Math.round(Number(vServ) * 100), descricao: desc, chave: inf ? (inf.getAttribute('Id') || '').replace(/\D/g, '') : '', tipo: /transporte|\bVT\b/i.test(desc) ? 'vt' : 'servico' };
+  }
+  function lerLista(txt) {
+    const out = [], re = /(\d{2})\/(\d{2})\/(\d{4})\s+(\d{2})\/(\d{4})[\s\S]*?(\d{1,3}(?:\.\d{3})*,\d{2})/g;
+    let m; while ((m = re.exec(txt))) { const valor = toCents(m[6]); out.push({ emitida: `${m[3]}-${m[2]}-${m[1]}`, competencia: `${m[5]}-${m[4]}`, valor, tipo: valor < cfg().salario * 0.25 ? 'vt' : 'servico' }); }
+    return out;
+  }
+  async function impPrev() {
+    const xs = []; for (const f of $('#nimp-xml').files) { const n = lerXML(await f.text()); if (n) xs.push(n); }
+    ms.imp = [...xs, ...lerLista($('#nimp-txt').value)];
+    $('#nimp-prev').innerHTML = ms.imp.length ? ms.imp.map((n) => `${TIPO_N[n.tipo]} · ${compBR(n.competencia)} · ${R(n.valor)}${n.numero ? ' · nº ' + n.numero : ''}`).join('<br>') + `<br><b>${ms.imp.length} ${ms.imp.length === 1 ? 'nota' : 'notas'} · ${R(ms.imp.reduce((a, n) => a + n.valor, 0))}</b>` : (($('#nimp-txt').value.trim() || $('#nimp-xml').files.length) ? 'Nenhuma nota reconhecida.' : '');
+    $('#nimp-ok').disabled = !ms.imp.length;
+  }
+  $('#nimp-xml').addEventListener('change', impPrev); $('#nimp-txt').addEventListener('input', impPrev);
+  $('#nimp-form').addEventListener('submit', async (e) => {
+    e.preventDefault(); if (!ms.imp.length) return; $('#nimp-ok').disabled = true;
+    try { const r = await apiMei({ acao: 'notas_importar', notas: ms.imp }); setM(r); $('#nimp-form').reset(); ms.imp = []; $('#nimp-prev').textContent = ''; toast(`${r.novas} ${r.novas === 1 ? 'nota importada' : 'notas importadas'}${r.repetidas ? `, ${r.repetidas} já existiam` : ''}.`); }
+    catch (err) { toast(err.message, true); $('#nimp-ok').disabled = false; }
+  });
+
+  // ---------- configurações ----------
+  function fillCfg() {
+    const c = cfg();
+    $('#cf-sal').value = fmtCents(c.salario); $('#cf-hm').value = c.horas_mes; $('#cf-ent').value = c.entrada; $('#cf-sai').value = c.saida; $('#cf-alm').value = c.almoco;
+    $('#cf-vt').value = c.vt ? fmtCents(c.vt) : ''; $('#cf-tnome').value = c.tomador_nome; $('#cf-tcnpj').value = c.tomador_cnpj; $('#cf-desc').value = c.descricao; $('#cf-dvt').value = c.descricao_vt;
+    $('#cf-ctrib').value = c.ctrib; $('#cf-nbs').value = c.nbs; $('#cf-lim').value = fmtCents(c.limite); cfHora();
+    resetNota();
+  }
+  function cfHora() { const s = toCents($('#cf-sal').value), h = +$('#cf-hm').value; $('#cf-hora').textContent = s && h ? `Hora: ${R(s / h)}` : ''; }
+  $('#cf-sal').addEventListener('input', cfHora); $('#cf-hm').addEventListener('input', cfHora);
+  $('#cfg-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const config = { salario: toCents($('#cf-sal').value), horas_mes: +$('#cf-hm').value, entrada: $('#cf-ent').value, saida: $('#cf-sai').value, almoco: +$('#cf-alm').value, vt: toCents($('#cf-vt').value) ?? 0, tomador_nome: $('#cf-tnome').value, tomador_cnpj: $('#cf-tcnpj').value, descricao: $('#cf-desc').value, descricao_vt: $('#cf-dvt').value, ctrib: $('#cf-ctrib').value, nbs: $('#cf-nbs').value, limite: toCents($('#cf-lim').value) };
+    try { setM(await apiMei({ acao: 'config_salvar', config })); fillCfg(); toast('Configurações salvas.'); } catch (err) { toast(err.message, true); }
+  });
+
+  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (D && !$('#view-3d').hidden) renderChart(); if (M && !$('#view-mei').hidden) renderMeiChart(); }, 150); });
 
   // volta do Mercado Livre
   const q = new URLSearchParams(location.search);
