@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
+Disallow: /vendas/
 Disallow: /api/
 
 Sitemap: https://gserejo.com.br/sitemap.xml

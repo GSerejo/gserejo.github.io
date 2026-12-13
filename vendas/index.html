@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Vendas gserejo</title>
+<link rel="icon" href="/assets/marca/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f3efe6; --paper-2: #ebe5d8; --card: #fffdf8; --ink: #15140f; --ink-2: #3a3833; --muted: #776f5f; --line: #d8cfbd;
+    --accent: #e4472b; --clin: #e4472b; --ml: #2b6f9e; --good: #1d7a45; --bad: #b3261e; --warn: #9a6400;
+    --sans: Archivo, system-ui, sans-serif; --mono: "Martian Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 15px/1.5 var(--sans); }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  .mono { font-family: var(--mono); font-size: 11px; letter-spacing: .02em; text-transform: uppercase; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+
+  .top { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; align-items: center; gap: 16px; min-height: 64px; }
+  .brand { font-weight: 800; font-stretch: 115%; font-size: 18px; white-space: nowrap; }
+  .brand span { color: var(--muted); font-weight: 500; }
+  .tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; flex: 1; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { border: 0; background: none; padding: 0 14px; min-height: 44px; border-radius: 999px; cursor: pointer; font-weight: 600; white-space: nowrap; color: var(--ink-2); }
+  .tab[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+  .out { color: var(--ink); border: 1.5px solid var(--ink); background: none; border-radius: 999px; min-height: 44px; padding: 0 16px; cursor: pointer; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; white-space: nowrap; }
+  .top-acts { display: flex; gap: 8px; }
+
+  main { padding: 28px 0 80px; }
+  h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.05; font-stretch: 115%; font-weight: 800; margin: 0; letter-spacing: -.01em; }
+  h2 { font-size: 15px; margin: 0; font-weight: 700; }
+  .sub { color: var(--muted); margin: 6px 0 0; }
+  .bar { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { border: 1.5px solid var(--line); background: var(--card); border-radius: 999px; min-height: 44px; padding: 0 14px; cursor: pointer; font-weight: 600; font-size: 14px; }
+  .chip[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+  .chips.sm .chip { min-height: 36px; font-size: 13px; padding: 0 12px; }
+
+  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; min-width: 0; }
+  .card > header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+  .card > header .mono { color: var(--muted); }
+  .c5 { grid-column: span 5; } .c6 { grid-column: span 6; } .c7 { grid-column: span 7; } .c12 { grid-column: span 12; }
+
+  .kpis { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; min-width: 0; }
+  .kpi.hero { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .kpi .mono { color: var(--muted); display: flex; align-items: center; gap: 7px; }
+  .kpi.hero .mono { color: #bdb4a2; }
+  .kpi .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+  .kpi b { display: block; font-size: clamp(26px, 3vw, 36px); line-height: 1.1; font-weight: 800; font-stretch: 112%; margin: 8px 0 4px; font-variant-numeric: tabular-nums; }
+  .kpi b small { font-size: .45em; font-weight: 600; color: var(--muted); margin-left: 4px; }
+  .kpi.hero b small { color: #bdb4a2; }
+  .kpi .det { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .kpi.hero .det { color: #d6cdbb; }
+  .kpi .det strong { color: var(--ink); font-weight: 700; }
+  .kpi.hero .det strong { color: var(--paper); }
+  .kpi.low b { color: var(--bad); }
+
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .chart { position: relative; height: 240px; touch-action: pan-y; }
+  .chart svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .chart .axis { fill: var(--muted); font: 10px var(--mono); }
+  .chart .grid-l { stroke: #ebe5d8; stroke-width: 1; }
+  .chart .hit { fill: transparent; cursor: default; }
+  .chart .col.on .hl { fill: rgba(21, 20, 15, .05); }
+  .tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--paper); border-radius: 10px; padding: 9px 12px; font-size: 13px; line-height: 1.5; white-space: nowrap; transform: translate(-50%, calc(-100% - 10px)); opacity: 0; transition: opacity .12s; z-index: 2; }
+  .tip.on { opacity: 1; }
+  .tip i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; font: 500 10.5px var(--mono); text-transform: uppercase; color: var(--muted); padding: 0 10px 8px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td { padding: 9px 10px 9px 0; border-bottom: 1px solid #efe9dd; vertical-align: middle; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr.off td { color: var(--muted); }
+  tr.off td.n { text-decoration: line-through; }
+  .scroll-x { overflow-x: auto; }
+  .tag { display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border-radius: 999px; background: var(--paper-2); font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .tag i { width: 7px; height: 7px; border-radius: 50%; }
+  .tag.warn { background: #f6e7c8; color: var(--warn); }
+  .tag.bad { background: #f5dcd8; color: var(--bad); }
+  .acts { display: flex; gap: 4px; justify-content: flex-end; }
+  .icon-btn { border: 0; background: none; min-width: 36px; min-height: 36px; border-radius: 8px; cursor: pointer; color: var(--muted); font-size: 13px; font-weight: 600; padding: 0 8px; text-decoration: none; display: inline-flex; align-items: center; }
+  .icon-btn:hover { background: var(--paper-2); color: var(--ink); }
+  .icon-btn.del:hover { color: var(--bad); }
+  .more { display: flex; justify-content: center; margin-top: 12px; }
+
+  .form { display: grid; gap: 14px; }
+  .field { display: grid; gap: 6px; min-width: 0; }
+  .field > span { font-weight: 700; font-size: 14px; }
+  .field > small { color: var(--muted); font-size: 13px; }
+  .field input, .field select, .field textarea { width: 100%; min-height: 46px; padding: 10px 12px; background: #fff; border: 1.5px solid var(--line); border-radius: 10px; font-size: 16px; }
+  .field textarea { min-height: 140px; font: 13px/1.5 var(--mono); resize: vertical; }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--ink); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .three { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  .money { position: relative; }
+  .money::before { content: "R$"; position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 15px; pointer-events: none; }
+  .money input { padding-left: 38px; }
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .seg .chip { min-height: 44px; font-size: 13.5px; padding: 0 8px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--ink); background: var(--ink); color: var(--paper); font-weight: 700; cursor: pointer; text-decoration: none; font-size: 15px; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .btn.alt { background: transparent; color: var(--ink); }
+  .btn.big { min-height: 54px; font-size: 16px; width: 100%; }
+  .btn.ml { background: #ffe600; border-color: #ffe600; color: #2d3277; }
+  .btn.danger { background: transparent; color: var(--bad); border-color: var(--bad); }
+  .btn.small { min-height: 40px; padding: 0 14px; font-size: 13.5px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hint { background: var(--paper-2); border-radius: 12px; padding: 14px 16px; font-size: 14px; color: var(--ink-2); }
+  .hint p { margin: 0 0 10px; } .hint p:last-child { margin: 0; }
+  .hint ol { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+  .hint b { color: var(--ink); }
+  .copy { display: flex; gap: 6px; align-items: center; margin-top: 4px; flex-wrap: wrap; }
+  .copy code { font: 12px/1.4 var(--mono); background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; word-break: break-all; flex: 1; min-width: 0; }
+  .status { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+  .status i { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); }
+  .status.on i { background: var(--good); box-shadow: 0 0 0 4px rgba(29, 122, 69, .15); }
+  .status.err i { background: var(--bad); }
+  .muted { color: var(--muted); font-size: 13.5px; margin: 0; }
+  .movs { display: grid; gap: 2px; margin-top: 14px; }
+  .mov { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid #efe9dd; font-size: 13.5px; }
+  .mov .q { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .mov .q.pos { color: var(--good); } .mov .q.neg { color: var(--bad); }
+  .mov .d { color: var(--muted); font: 11px var(--mono); }
+  .mov .o { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  details.more-box > summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; align-items: center; min-height: 44px; }
+  details.more-box > summary::-webkit-details-marker { display: none; }
+  details.more-box > summary::after { content: "+"; font-size: 20px; color: var(--muted); }
+  details.more-box[open] > summary::after { content: "–"; }
+  details.more-box > .form { margin-top: 10px; }
+  .preview { font-size: 14px; color: var(--ink-2); }
+  .empty-state { text-align: center; padding: 48px 16px; display: grid; gap: 10px; justify-items: center; }
+  .empty-state p { max-width: 520px; margin: 0; color: var(--muted); }
+  .editing { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .login { max-width: 420px; margin: 12vh auto 0; display: grid; gap: 14px; padding: 0 16px; }
+  .login form { display: grid; gap: 10px; }
+  .login input { min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; font-size: 16px; }
+  .msg { min-height: 1.4em; color: var(--bad); font-weight: 600; margin: 0; }
+  .msg:empty { display: none; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); background: var(--ink); color: var(--paper); padding: 12px 18px; border-radius: 999px; font-weight: 600; opacity: 0; transition: .25s; pointer-events: none; z-index: 10; max-width: calc(100% - 32px); text-align: center; }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+  .toast.err { background: var(--bad); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  @media (max-width: 980px) {
+    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kpi.hero { grid-column: span 2; }
+    .c5, .c6, .c7 { grid-column: span 12; }
+  }
+  @media (max-width: 640px) {
+    .top .wrap { flex-wrap: wrap; gap: 6px 12px; padding-top: 10px; padding-bottom: 8px; }
+    .tabs { order: 3; flex-basis: 100%; }
+    .brand { flex: 1; }
+    .out { min-height: 40px; padding: 0 12px; font-size: 14px; }
+    .three { grid-template-columns: 1fr 1fr; }
+    .three > :last-child { grid-column: span 2; }
+    .chart { height: 200px; }
+    .hide-m { display: none; }
+    .kpi { padding: 14px; }
+    .card { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<section class="login" id="login" hidden>
+  <p class="mono">gserejo.com.br · vendas</p>
+  <h1>Entrar em vendas</h1>
+  <form id="login-form">
+    <label class="sr" for="token">Senha do painel</label>
+    <input id="token" type="password" autocomplete="current-password" placeholder="Senha do painel (ADMIN_TOKEN)" required>
+    <button class="btn">Entrar</button>
+  </form>
+  <p class="msg" id="login-msg" role="status"></p>
+</section>
+
+<div id="app" hidden>
+  <div class="top">
+    <div class="wrap">
+      <div class="brand">gserejo <span>vendas</span></div>
+      <nav class="tabs" role="tablist" aria-label="Tipo de venda">
+        <button class="tab" role="tab" data-tab="3d">Impressão 3D</button>
+        <button class="tab" role="tab" data-tab="sites">Sites</button>
+      </nav>
+      <div class="top-acts">
+        <a class="out hide-m" href="/admin/">Painel</a>
+        <button class="out" id="sair" type="button">Sair</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section id="view-3d" hidden>
+      <div class="bar">
+        <div>
+          <h1 id="p-nome">Impressão 3D</h1>
+          <p class="sub">Clínica e Mercado Livre · estoque compartilhado</p>
+        </div>
+        <div class="chips" role="group" aria-label="Período" id="periodos">
+          <button class="chip" data-p="mes">Este mês</button>
+          <button class="chip" data-p="ano">Este ano</button>
+          <button class="chip" data-p="12m">12 meses</button>
+          <button class="chip" data-p="tudo">Tudo</button>
+        </div>
+      </div>
+      <p class="msg" id="msg" role="status"></p>
+      <div class="kpis" id="kpis"></div>
+
+      <div class="grid">
+        <article class="card c7" id="venda-card">
+          <header><h2 id="venda-titulo">Registrar venda na clínica</h2><span class="mono" id="venda-preco"></span></header>
+          <form class="form" id="venda-form" autocomplete="off">
+            <div class="three">
+              <label class="field"><span>Data</span><input type="date" id="v-dia" required></label>
+              <label class="field"><span>Quantidade</span><input type="number" id="v-qtd" min="0" max="9999" step="1" value="1" inputmode="numeric" required></label>
+              <label class="field"><span>Valor total</span><span class="money"><input id="v-valor" inputmode="decimal" required></span></label>
+            </div>
+            <label class="field"><span>Cliente <small style="font-weight:400;color:var(--muted)">(opcional)</small></span><input id="v-cliente" maxlength="120" placeholder="Nome de quem comprou" autocomplete="off"></label>
+            <div class="btns">
+              <button class="btn big" id="v-ok">Registrar venda</button>
+              <button class="btn alt" type="button" id="v-cancel" hidden>Cancelar edição</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="card c5">
+          <header><h2>Estoque</h2><span class="mono">peças</span></header>
+          <form class="form" id="est-form" autocomplete="off">
+            <div class="seg" role="group" aria-label="O que aconteceu">
+              <button type="button" class="chip" data-tipo="producao" aria-pressed="true">Produzi</button>
+              <button type="button" class="chip" data-tipo="envio">Levei p/ clínica</button>
+              <button type="button" class="chip" data-tipo="retorno">Trouxe de volta</button>
+            </div>
+            <div class="two">
+              <label class="field"><span>Quantas peças</span><input type="number" id="e-qtd" min="1" max="99999" step="1" value="1" inputmode="numeric" required></label>
+              <label class="field"><span>Data</span><input type="date" id="e-dia" required></label>
+            </div>
+            <button class="btn" id="e-ok">Registrar no estoque</button>
+          </form>
+          <details class="more-box" style="margin-top:12px">
+            <summary>Corrigir contagem</summary>
+            <form class="form" id="cont-form" autocomplete="off">
+              <p class="muted">Contou as peças e o número não bate? Informe quantas existem de verdade e o estoque é ajustado.</p>
+              <div class="two">
+                <label class="field"><span>Onde</span><select id="c-local"><option value="casa">Em casa</option><option value="clinica">Na clínica</option></select></label>
+                <label class="field"><span>Quantas tem</span><input type="number" id="c-qtd" min="0" max="99999" step="1" inputmode="numeric" required></label>
+              </div>
+              <button class="btn alt">Ajustar contagem</button>
+            </form>
+          </details>
+          <div class="movs" id="movs"></div>
+          <div class="more" id="movs-more" hidden><button class="btn alt small" type="button">Ver todas as movimentações</button></div>
+        </article>
+
+        <article class="card c12">
+          <header><h2>Vendas por mês</h2><div class="legend"><span><i style="background:var(--clin)"></i>Clínica</span><span><i style="background:var(--ml)"></i>Mercado Livre</span><span class="mono">últimos 12 meses · peças</span></div></header>
+          <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
+        </article>
+
+        <article class="card c12">
+          <header>
+            <h2>Vendas <span class="mono" id="v-count"></span></h2>
+            <div class="chips sm" role="group" aria-label="Canal" id="canais">
+              <button class="chip" data-c="todos" aria-pressed="true">Todas</button>
+              <button class="chip" data-c="clinica">Clínica</button>
+              <button class="chip" data-c="ml">Mercado Livre</button>
+            </div>
+          </header>
+          <div class="scroll-x" id="tabela"></div>
+          <div class="more" id="tab-more" hidden><button class="btn alt small" type="button">Mostrar mais</button></div>
+        </article>
+
+        <article class="card c6" id="ml-card">
+          <header><h2>Mercado Livre</h2><span class="mono">automático</span></header>
+          <div id="ml-box"></div>
+        </article>
+
+        <article class="card c6">
+          <header><h2>Importar e ajustar</h2></header>
+          <details class="more-box">
+            <summary>Importar vendas antigas da clínica</summary>
+            <form class="form" id="imp-form">
+              <p class="muted">Copie as linhas da planilha (Data, Cliente, Quantidade, Valor) e cole abaixo. Linhas que já existem não são duplicadas.</p>
+              <label class="field"><span class="sr">Linhas da planilha</span><textarea id="imp-txt" placeholder="24/10/2025&#9;Nome do cliente&#9;1&#9;R$ 50,00"></textarea></label>
+              <p class="preview" id="imp-prev" aria-live="polite"></p>
+              <button class="btn" id="imp-ok" disabled>Importar</button>
+            </form>
+          </details>
+          <details class="more-box">
+            <summary>Produto</summary>
+            <form class="form" id="prod-form" autocomplete="off">
+              <label class="field"><span>Nome</span><input id="pr-nome" maxlength="80" required></label>
+              <label class="field"><span>Preço na clínica</span><span class="money"><input id="pr-preco" inputmode="decimal" required></span><small>Usado para preencher o valor das vendas da clínica.</small></label>
+              <label class="field"><span>Anúncios no Mercado Livre</span><input id="pr-itens" placeholder="MLB1234567890" autocomplete="off"><small>Opcional. Só precisa quando tiver mais de um produto: as vendas desses anúncios vão para este produto.</small></label>
+              <button class="btn alt">Salvar produto</button>
+            </form>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <section id="view-sites" hidden>
+      <div class="bar"><div><h1>Sites</h1><p class="sub">Projetos de sites, sistemas e automações</p></div></div>
+      <div class="card empty-state">
+        <p class="mono">em breve</p>
+        <h2>O que você quer acompanhar aqui?</h2>
+        <p>Por exemplo: orçamentos enviados, projetos fechados, valor de cada um, mensalidades de manutenção e o que falta receber. Quando decidir, a aba é montada do mesmo jeito da de impressão 3D.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const ls = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+  const ss = { get: (k) => { try { return sessionStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch {} }, del: (k) => { try { sessionStorage.removeItem(k); } catch {} } };
+  const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+  const R = (c) => brl.format((c || 0) / 100);
+  const num = (n) => new Intl.NumberFormat('pt-BR').format(n || 0);
+  const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+  const fmtDia = (d) => { const [y, m, dd] = d.split('-'); return `${dd}/${m}/${y}`; };
+  const toCents = (s) => { const t = String(s || '').replace(/[R$\s]/g, ''); if (!t) return null; const n = Number(t.includes(',') ? t.replace(/\./g, '').replace(',', '.') : t); return Number.isFinite(n) && n >= 0 ? Math.round(n * 100) : null; };
+  const fromCents = (c) => ((c || 0) / 100).toFixed(2).replace('.', ',');
+  const pecas = (n) => `${num(n)} ${Math.abs(n) === 1 ? 'peça' : 'peças'}`;
+
+  let token = ss.get('adm') || '';
+  let D = null;
+  const st = { tab: ls.get('vd-tab') || '3d', periodo: ls.get('vd-per') || 'tudo', canal: 'todos', tipo: 'producao', editId: null, limite: 30, movsTodos: false };
+
+  function toast(t, err) {
+    const el = $('#toast'); el.textContent = t; el.classList.toggle('err', !!err); el.classList.add('on');
+    clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), err ? 5000 : 2600);
+  }
+  async function api(body) {
+    const r = await fetch('/api/vendas', { method: body ? 'POST' : 'GET', headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json' }, body: body && JSON.stringify(body) });
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 401) { logout(j.erro || 'Senha incorreta.'); throw new Error(j.erro || 'Senha incorreta.'); }
+    if (!r.ok) throw new Error(j.erro || 'Erro ' + r.status);
+    return j;
+  }
+  function logout(msg) {
+    token = ''; ss.del('adm');
+    $('#app').hidden = true; $('#login').hidden = false; $('#login-msg').textContent = msg || '';
+  }
+  $('#login-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    token = $('#token').value.trim(); ss.set('adm', token);
+    start();
+  });
+  $('#sair').addEventListener('click', () => logout(''));
+
+  async function start() {
+    if (!token) { $('#login').hidden = false; $('#token').focus(); return; }
+    try {
+      D = await api();
+      $('#login').hidden = true; $('#app').hidden = false;
+      setTab(st.tab);
+      resetVenda(); render();
+    } catch (e) { if (token) { $('#login').hidden = false; $('#login-msg').textContent = e.message; } }
+  }
+
+  function setTab(t) {
+    st.tab = t; ls.set('vd-tab', t);
+    $$('.tab').forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === t));
+    $('#view-3d').hidden = t !== '3d'; $('#view-sites').hidden = t !== 'sites';
+  }
+  $$('.tab').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.tab)));
+
+  const prod = () => D.produtos[0];
+  function noPeriodo(dia) {
+    const h = D.hoje;
+    if (st.periodo === 'mes') return dia.slice(0, 7) === h.slice(0, 7);
+    if (st.periodo === 'ano') return dia.slice(0, 4) === h.slice(0, 4);
+    if (st.periodo === '12m') { const d = new Date(h + 'T12:00:00Z'); d.setUTCFullYear(d.getUTCFullYear() - 1); return dia > d.toISOString().slice(0, 10); }
+    return true;
+  }
+  const perTxt = () => ({ mes: 'neste mês', ano: 'neste ano', '12m': 'nos últimos 12 meses', tudo: 'desde o início' }[st.periodo]);
+
+  function render() {
+    const p = prod();
+    $('#p-nome').textContent = p.nome;
+    $('#venda-preco').textContent = `${R(p.preco_clinica)} a peça`;
+    $$('#periodos .chip').forEach((b) => b.setAttribute('aria-pressed', b.dataset.p === st.periodo));
+    renderKpis(); renderChart(); renderTabela(); renderMovs(); renderML();
+    if (document.activeElement !== $('#pr-nome')) { $('#pr-nome').value = p.nome; $('#pr-preco').value = fromCents(p.preco_clinica); $('#pr-itens').value = (p.ml_itens || '').replace(/,/g, ', '); }
+  }
+
+  function renderKpis() {
+    const p = prod();
+    const vs = D.vendas.filter((v) => v.produto === p.id && v.status === 'ok' && noPeriodo(v.dia));
+    const sum = (arr, k) => arr.reduce((a, v) => a + (v[k] || 0), 0);
+    const cl = vs.filter((v) => v.canal === 'clinica'), ml = vs.filter((v) => v.canal === 'ml');
+    const e = D.estoque[p.id] || { casa: 0, clinica: 0 };
+    const k = (cls, lbl, val, unit, det, dot) => `<div class="kpi ${cls}"><span class="mono">${dot ? `<i class="dot" style="background:${dot}"></i>` : ''}${lbl}</span><b>${val}<small>${unit}</small></b><div class="det">${det}</div></div>`;
+    $('#kpis').innerHTML =
+      k('hero', 'Total vendido · ' + perTxt(), num(sum(vs, 'qtd')), sum(vs, 'qtd') === 1 ? 'peça' : 'peças', `Faturamento <strong>${R(sum(vs, 'valor'))}</strong>${sum(ml, 'taxa') ? ` · líquido ${R(sum(vs, 'valor') - sum(ml, 'taxa'))}` : ''}`) +
+      k('', 'Clínica', num(sum(cl, 'qtd')), 'un', `<strong>${R(sum(cl, 'valor'))}</strong> · ${cl.length} ${cl.length === 1 ? 'venda' : 'vendas'}`, 'var(--clin)') +
+      k('', 'Mercado Livre', num(sum(ml, 'qtd')), 'un', `<strong>${R(sum(ml, 'valor'))}</strong>${sum(ml, 'taxa') ? ` · taxas ${R(sum(ml, 'taxa'))}` : ''}`, 'var(--ml)') +
+      k(e.casa <= 0 ? 'low' : '', 'Estoque em casa', num(e.casa), 'un', e.casa < 0 ? '<strong>corrija a contagem</strong> no card Estoque' : 'para o Mercado Livre e reposição') +
+      k(e.clinica <= 0 ? 'low' : '', 'Estoque na clínica', num(e.clinica), 'un', e.clinica < 0 ? '<strong>corrija a contagem</strong> no card Estoque' : e.clinica === 0 ? '<strong>leve mais peças</strong>' : 'à venda na clínica');
+  }
+
+  function renderChart() {
+    const p = prod(), el = $('#chart'), tip = $('#tip');
+    const [y, m] = D.hoje.split('-').map(Number);
+    const meses = [];
+    for (let i = 11; i >= 0; i--) { const d = new Date(Date.UTC(y, m - 1 - i, 1)); meses.push({ k: d.toISOString().slice(0, 7), lbl: MES[d.getUTCMonth()], ano: d.getUTCFullYear(), cl: 0, ml: 0, vcl: 0, vml: 0 }); }
+    for (const v of D.vendas) {
+      if (v.produto !== p.id || v.status !== 'ok') continue;
+      const mm = meses.find((x) => x.k === v.dia.slice(0, 7)); if (!mm) continue;
+      if (v.canal === 'ml') { mm.ml += v.qtd; mm.vml += v.valor; } else { mm.cl += v.qtd; mm.vcl += v.valor; }
+    }
+    const W = el.clientWidth || 800, H = el.clientHeight || 240, pl = 28, pb = 22, pt = 8;
+    const max = Math.max(4, ...meses.map((x) => x.cl + x.ml));
+    const step = max <= 6 ? 1 : max <= 12 ? 2 : max <= 30 ? 5 : Math.ceil(max / 5 / 5) * 5;
+    const top = Math.ceil(max / step) * step;
+    const ys = (v) => pt + (H - pt - pb) * (1 - v / top);
+    const cw = (W - pl) / 12, bw = Math.min(36, cw * .56);
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Peças vendidas por mês, clínica e Mercado Livre">`;
+    for (let v = 0; v <= top; v += step) s += `<line class="grid-l" x1="${pl}" x2="${W}" y1="${ys(v)}" y2="${ys(v)}"/><text class="axis" x="${pl - 8}" y="${ys(v) + 3}" text-anchor="end">${v}</text>`;
+    meses.forEach((mm, i) => {
+      const cx = pl + cw * i + cw / 2, x = cx - bw / 2;
+      s += `<g class="col" data-i="${i}"><rect class="hl" x="${pl + cw * i}" y="${pt}" width="${cw}" height="${H - pt - pb}" fill="transparent" rx="6"/>`;
+      const y1 = ys(mm.cl), y2 = ys(mm.cl + mm.ml);
+      const bar = (yA, yB, c, roundTop) => {
+        const h = yB - yA; if (h <= 0) return '';
+        const r = Math.min(4, h, bw / 2);
+        return roundTop
+          ? `<path d="M${x},${yB} V${yA + r} Q${x},${yA} ${x + r},${yA} H${x + bw - r} Q${x + bw},${yA} ${x + bw},${yA + r} V${yB} Z" fill="${c}"/>`
+          : `<rect x="${x}" y="${yA}" width="${bw}" height="${h}" fill="${c}"/>`;
+      };
+      if (mm.cl) s += bar(y1, ys(0), 'var(--clin)', !mm.ml);
+      if (mm.ml) s += bar(y2, y1 - (mm.cl ? 2 : 0), 'var(--ml)', true);
+      if (mm.cl + mm.ml) s += `<text class="axis" x="${cx}" y="${y2 - 6}" text-anchor="middle" style="fill:var(--ink-2);font-weight:500">${mm.cl + mm.ml}</text>`;
+      s += `<text class="axis" x="${cx}" y="${H - 6}" text-anchor="middle">${mm.lbl}${mm.k.endsWith('-01') || i === 0 ? ' ' + String(mm.ano).slice(2) : ''}</text>`;
+      s += `<rect class="hit" x="${pl + cw * i}" y="0" width="${cw}" height="${H}"/></g>`;
+    });
+    s += '</svg>';
+    el.innerHTML = s; el.appendChild(tip);
+    $$('.col', el).forEach((g) => {
+      const mm = meses[+g.dataset.i];
+      const show = () => {
+        $$('.col', el).forEach((x) => x.classList.toggle('on', x === g));
+        const r = g.querySelector('.hl'), bx = el.getBoundingClientRect(), rb = r.getBoundingClientRect();
+        tip.innerHTML = `<b>${mm.lbl} ${mm.ano}</b><br><i style="background:var(--clin)"></i>Clínica: ${pecas(mm.cl)} · ${R(mm.vcl)}<br><i style="background:var(--ml)"></i>Mercado Livre: ${pecas(mm.ml)} · ${R(mm.vml)}`;
+        let left = rb.left - bx.left + rb.width / 2;
+        tip.classList.add('on');
+        const tw = tip.offsetWidth; left = Math.max(tw / 2, Math.min(bx.width - tw / 2, left));
+        tip.style.left = left + 'px'; tip.style.top = (ys(mm.cl + mm.ml)) + 'px';
+      };
+      g.addEventListener('mouseenter', show); g.addEventListener('click', show);
+      g.addEventListener('mouseleave', () => { tip.classList.remove('on'); g.classList.remove('on'); });
+    });
+  }
+
+  function renderTabela() {
+    const p = prod();
+    const vs = D.vendas.filter((v) => v.produto === p.id && noPeriodo(v.dia) && (st.canal === 'todos' || v.canal === st.canal));
+    $$('#canais .chip').forEach((b) => b.setAttribute('aria-pressed', b.dataset.c === st.canal));
+    $('#v-count').textContent = vs.length ? `· ${vs.length}` : '';
+    if (!vs.length) { $('#tabela').innerHTML = `<p class="muted">Nenhuma venda ${st.canal === 'ml' ? 'do Mercado Livre ' : st.canal === 'clinica' ? 'da clínica ' : ''}${perTxt()}.</p>`; $('#tab-more').hidden = true; return; }
+    const linhas = vs.slice(0, st.limite).map((v) => {
+      const canal = v.canal === 'ml' ? '<span class="tag"><i style="background:var(--ml)"></i>Mercado Livre</span>' : '<span class="tag"><i style="background:var(--clin)"></i>Clínica</span>';
+      const stt = v.status === 'cancelada' ? ' <span class="tag bad">cancelada</span>' : v.status === 'pendente' ? ' <span class="tag warn">aguardando pagamento</span>' : '';
+      const acts = v.canal === 'clinica'
+        ? `<button class="icon-btn" data-edit="${v.id}" aria-label="Editar venda de ${esc(fmtDia(v.dia))}">Editar</button><button class="icon-btn del" data-del="${v.id}" aria-label="Apagar venda de ${esc(fmtDia(v.dia))}">Apagar</button>`
+        : `<a class="icon-btn" href="https://www.mercadolivre.com.br/vendas/${encodeURIComponent(v.ml_pedido)}/detalhe" target="_blank" rel="noopener">Ver pedido</a>`;
+      return `<tr class="${v.status !== 'ok' ? 'off' : ''}"><td style="white-space:nowrap">${fmtDia(v.dia)}</td><td>${canal}${stt}</td><td>${esc(v.cliente || '—')}</td><td class="n">${v.qtd}</td><td class="n">${R(v.valor)}</td><td class="n hide-m">${v.taxa ? R(v.taxa) : '—'}</td><td><div class="acts">${acts}</div></td></tr>`;
+    }).join('');
+    $('#tabela').innerHTML = `<table><thead><tr><th>Data</th><th>Canal</th><th>Cliente</th><th class="n">Qtd</th><th class="n">Valor</th><th class="n hide-m">Taxa ML</th><th aria-label="Ações"></th></tr></thead><tbody>${linhas}</tbody></table>`;
+    $('#tab-more').hidden = vs.length <= st.limite;
+  }
+  $('#tab-more button').addEventListener('click', () => { st.limite += 50; renderTabela(); });
+  $$('#canais .chip').forEach((b) => b.addEventListener('click', () => { st.canal = b.dataset.c; st.limite = 30; renderTabela(); }));
+  $$('#periodos .chip').forEach((b) => b.addEventListener('click', () => { st.periodo = b.dataset.p; ls.set('vd-per', st.periodo); st.limite = 30; render(); }));
+  $('#tabela').addEventListener('click', async (e) => {
+    const ed = e.target.closest('[data-edit]'), del = e.target.closest('[data-del]');
+    if (ed) {
+      const v = D.vendas.find((x) => x.id === +ed.dataset.edit); if (!v) return;
+      st.editId = v.id;
+      $('#v-dia').value = v.dia; $('#v-qtd').value = v.qtd; $('#v-valor').value = fromCents(v.valor); $('#v-cliente').value = v.cliente || '';
+      if (v.valor !== v.qtd * prod().preco_clinica) $('#v-valor').dataset.manual = '1'; else delete $('#v-valor').dataset.manual;
+      $('#venda-titulo').textContent = 'Editar venda da clínica'; $('#v-cancel').hidden = false; $('#venda-card').classList.add('editing');
+      updVendaBtn();
+      $('#venda-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    if (del) {
+      const v = D.vendas.find((x) => x.id === +del.dataset.del); if (!v) return;
+      if (!confirm(`Apagar a venda de ${fmtDia(v.dia)}${v.cliente ? ' (' + v.cliente + ')' : ''}, ${pecas(v.qtd)}, ${R(v.valor)}?`)) return;
+      try { D = await api({ acao: 'venda_remover', id: v.id }); render(); toast('Venda apagada.'); } catch (err) { toast(err.message, true); }
+    }
+  });
+
+  // ---------- registrar venda ----------
+  function resetVenda() {
+    st.editId = null;
+    $('#v-dia').value = D.hoje; $('#v-qtd').value = 1; $('#v-cliente').value = '';
+    delete $('#v-valor').dataset.manual; autoValor();
+    $('#venda-titulo').textContent = 'Registrar venda na clínica'; $('#v-cancel').hidden = true; $('#venda-card').classList.remove('editing');
+    updVendaBtn();
+  }
+  function autoValor() { if (!$('#v-valor').dataset.manual) $('#v-valor').value = fromCents((+$('#v-qtd').value || 0) * prod().preco_clinica); }
+  function updVendaBtn() {
+    const q = +$('#v-qtd').value || 0, c = toCents($('#v-valor').value);
+    $('#v-ok').textContent = st.editId ? 'Salvar alteração' : `Registrar ${pecas(q)} · ${c === null ? '—' : R(c)}`;
+  }
+  $('#v-qtd').addEventListener('input', () => { autoValor(); updVendaBtn(); });
+  $('#v-valor').addEventListener('input', () => { $('#v-valor').dataset.manual = '1'; updVendaBtn(); });
+  $('#v-cancel').addEventListener('click', resetVenda);
+  $('#venda-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const valor = toCents($('#v-valor').value);
+    if (valor === null) { toast('Confira o valor.', true); $('#v-valor').focus(); return; }
+    const body = { acao: 'venda_salvar', produto: prod().id, id: st.editId || undefined, dia: $('#v-dia').value, qtd: +$('#v-qtd').value, valor, cliente: $('#v-cliente').value };
+    $('#v-ok').disabled = true;
+    try { D = await api(body); toast(st.editId ? 'Venda atualizada.' : 'Venda registrada.'); resetVenda(); render(); }
+    catch (err) { toast(err.message, true); }
+    finally { $('#v-ok').disabled = false; }
+  });
+
+  // ---------- estoque ----------
+  const TIPO = { producao: 'Produzi', envio: 'Levei para a clínica', retorno: 'Trouxe de volta da clínica', ajuste: 'Contagem' };
+  $$('.seg .chip').forEach((b) => b.addEventListener('click', () => { st.tipo = b.dataset.tipo; $$('.seg .chip').forEach((x) => x.setAttribute('aria-pressed', x === b)); }));
+  $('#e-dia').value = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+  $('#est-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    try { D = await api({ acao: 'estoque_mov', produto: prod().id, tipo: st.tipo, qtd: +$('#e-qtd').value, dia: $('#e-dia').value }); $('#e-qtd').value = 1; render(); toast('Estoque atualizado.'); }
+    catch (err) { toast(err.message, true); }
+  });
+  $('#cont-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    try { D = await api({ acao: 'estoque_contagem', produto: prod().id, local: $('#c-local').value, qtd: +$('#c-qtd').value }); $('#c-qtd').value = ''; render(); toast('Contagem ajustada.'); }
+    catch (err) { toast(err.message, true); }
+  });
+  function renderMovs() {
+    const ms = D.movs.filter((m) => m.produto === prod().id);
+    const lista = st.movsTodos ? ms : ms.slice(0, 5);
+    $('#movs').innerHTML = ms.length ? lista.map((m) => {
+      const lbl = m.tipo === 'ajuste' ? `${TIPO.ajuste} ${m.local === 'clinica' ? 'na clínica' : 'em casa'}` : TIPO[m.tipo];
+      const sinal = m.tipo === 'ajuste' ? (m.qtd > 0 ? '+' : '') + m.qtd : m.tipo === 'envio' ? '→ ' + m.qtd : m.tipo === 'retorno' ? '← ' + m.qtd : '+' + m.qtd;
+      const cls = m.tipo === 'producao' || (m.tipo === 'ajuste' && m.qtd > 0) ? 'pos' : m.tipo === 'ajuste' ? 'neg' : '';
+      return `<div class="mov"><span class="d">${fmtDia(m.dia).slice(0, 5)}</span><span class="o">${esc(lbl)}</span><span class="q ${cls}">${sinal}</span><button class="icon-btn del" data-mdel="${m.id}" aria-label="Desfazer: ${esc(lbl)}">×</button></div>`;
+    }).join('') : '<p class="muted" style="margin-top:6px">Nenhuma movimentação ainda. Comece registrando quantas peças você produziu e quantas levou para a clínica, ou use "Corrigir contagem" com os números de hoje.</p>';
+    $('#movs-more').hidden = st.movsTodos || ms.length <= 5;
+  }
+  $('#movs-more button').addEventListener('click', () => { st.movsTodos = true; renderMovs(); });
+  $('#movs').addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-mdel]'); if (!b) return;
+    const m = D.movs.find((x) => x.id === +b.dataset.mdel);
+    if (!m || !confirm(`Desfazer "${m.tipo === 'ajuste' ? 'contagem' : TIPO[m.tipo]}" (${m.qtd}) de ${fmtDia(m.dia)}?`)) return;
+    try { D = await api({ acao: 'estoque_remover', id: m.id }); render(); toast('Movimentação desfeita.'); } catch (err) { toast(err.message, true); }
+  });
+
+  // ---------- Mercado Livre ----------
+  function quando(ts) {
+    if (!ts) return 'nunca';
+    const s = (Date.now() - ts) / 1000;
+    if (s < 90) return 'agora há pouco';
+    if (s < 3600) return `há ${Math.round(s / 60)} min`;
+    if (s < 86400) return `há ${Math.round(s / 3600)} h`;
+    return new Date(ts).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+  }
+  function renderML() {
+    const m = D.ml, box = $('#ml-box');
+    const copy = (txt) => `<div class="copy"><code>${esc(txt)}</code><button type="button" class="btn alt small" data-copy="${esc(txt)}">Copiar</button></div>`;
+    const notif = location.origin + '/api/ml/notificacoes';
+    if (!m.configurado) {
+      box.innerHTML = `<div class="status"><i></i>Ainda não configurado</div>
+        <div class="hint" style="margin-top:12px"><ol>
+          <li>Entre em <b>developers.mercadolivre.com.br</b> com a sua conta de vendedor e clique em <b>Criar aplicação</b>.</li>
+          <li>Em <b>URI de redirect</b>, cole:${copy(m.retorno)}</li>
+          <li>Em <b>Tópicos</b>, marque <b>Orders</b> (orders_v2) e, em <b>URL de retorno de notificações</b>, cole:${copy(notif)}</li>
+          <li>Depois de criar, copie o <b>Client ID</b> e a <b>Client Secret</b> e cadastre no Cloudflare Pages, em Configurações → Variáveis e segredos, como <b>ML_CLIENT_ID</b> e <b>ML_CLIENT_SECRET</b> (tipo Segredo). Volte aqui e aparece o botão de conectar.</li>
+        </ol></div>`;
+    } else if (!m.conectado) {
+      box.innerHTML = `<div class="status"><i></i>Configurado, falta conectar</div>
+        <p class="muted" style="margin:10px 0 14px">Você vai entrar no Mercado Livre e autorizar uma vez. Depois as vendas entram sozinhas.</p>
+        <button class="btn ml" type="button" id="ml-con">Conectar Mercado Livre</button>`;
+    } else {
+      box.innerHTML = `<div class="status ${m.erro ? 'err' : 'on'}"><i></i>${m.erro ? 'Precisa de atenção' : 'Conectado'}${m.conta ? ` · ${esc(m.conta)}` : ''}</div>
+        ${m.erro ? `<p class="msg" style="margin-top:8px">${esc(m.erro)}</p>` : ''}
+        <p class="muted" style="margin:10px 0 14px">As vendas entram sozinhas assim que acontecem. Última sincronização: ${quando(m.sincronizado)}.</p>
+        <div class="btns"><button class="btn small" type="button" id="ml-sync">Sincronizar agora</button><button class="btn alt small" type="button" id="ml-hist">Importar histórico</button><button class="btn danger small" type="button" id="ml-off">Desconectar</button>${m.erro ? '<button class="btn ml small" type="button" id="ml-con">Conectar de novo</button>' : ''}</div>`;
+    }
+  }
+  $('#ml-box').addEventListener('click', async (e) => {
+    const t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.copy) { try { await navigator.clipboard.writeText(t.dataset.copy); toast('Copiado.'); } catch { toast('Não deu para copiar. Selecione o texto.', true); } return; }
+    t.disabled = true;
+    try {
+      if (t.id === 'ml-con') { const r = await api({ acao: 'ml_conectar' }); location.href = r.url; return; }
+      if (t.id === 'ml-sync' || t.id === 'ml-hist') { const r = await api({ acao: 'ml_sincronizar', historico: t.id === 'ml-hist' }); D = r; render(); toast(`${r.salvos} ${r.salvos === 1 ? 'pedido conferido' : 'pedidos conferidos'}.`); }
+      if (t.id === 'ml-off') { if (!confirm('Desconectar o Mercado Livre? As vendas já registradas continuam aqui.')) return; D = await api({ acao: 'ml_desconectar' }); render(); toast('Desconectado.'); }
+    } catch (err) { toast(err.message, true); }
+    finally { t.disabled = false; }
+  });
+
+  // ---------- importar planilha ----------
+  function parseLinhas(txt) {
+    const out = [];
+    for (const raw of txt.split(/\r?\n/)) {
+      const cells = raw.split(/\t|;|\s{2,}/).map((c) => c.trim()).filter((c) => c !== '');
+      const di = cells.findIndex((c) => /^\d{1,2}\/\d{1,2}\/\d{2,4}$/.test(c));
+      if (di < 0) continue;
+      let [d, m, y] = cells[di].split('/').map(Number); if (y < 100) y += 2000;
+      const dia = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      const rest = cells.slice(di + 1);
+      let valor = null, qtd = 1;
+      const vi = rest.findIndex((c) => /R\$|\d,\d{2}$/.test(c));
+      if (vi >= 0) { valor = toCents(rest[vi]); rest.splice(vi, 1); }
+      const qi = rest.findIndex((c) => /^\d{1,4}$/.test(c));
+      if (qi >= 0) { qtd = +rest[qi]; rest.splice(qi, 1); }
+      if (valor === null) valor = qtd * prod().preco_clinica;
+      out.push({ dia, cliente: rest.join(' ').trim(), qtd, valor });
+    }
+    return out;
+  }
+  $('#imp-txt').addEventListener('input', () => {
+    const l = parseLinhas($('#imp-txt').value);
+    const q = l.reduce((a, x) => a + x.qtd, 0), v = l.reduce((a, x) => a + x.valor, 0);
+    $('#imp-prev').textContent = l.length ? `${l.length} ${l.length === 1 ? 'venda' : 'vendas'} encontradas · ${pecas(q)} · ${R(v)} · de ${fmtDia(l.reduce((a, x) => x.dia < a ? x.dia : a, l[0].dia))} a ${fmtDia(l.reduce((a, x) => x.dia > a ? x.dia : a, l[0].dia))}` : ($('#imp-txt').value.trim() ? 'Nenhuma linha com data (dd/mm/aaaa) encontrada.' : '');
+    $('#imp-ok').disabled = !l.length;
+  });
+  $('#imp-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const linhas = parseLinhas($('#imp-txt').value); if (!linhas.length) return;
+    $('#imp-ok').disabled = true;
+    try {
+      const r = await api({ acao: 'importar', produto: prod().id, linhas }); D = r; render();
+      $('#imp-txt').value = ''; $('#imp-prev').textContent = '';
+      toast(`${r.novas} ${r.novas === 1 ? 'venda importada' : 'vendas importadas'}${r.repetidas ? `, ${r.repetidas} já existiam` : ''}.`);
+    } catch (err) { toast(err.message, true); $('#imp-ok').disabled = false; }
+  });
+
+  // ---------- produto ----------
+  $('#prod-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const preco = toCents($('#pr-preco').value);
+    if (preco === null) { toast('Confira o preço.', true); return; }
+    try { D = await api({ acao: 'produto_salvar', id: prod().id, nome: $('#pr-nome').value, preco_clinica: preco, ml_itens: $('#pr-itens').value }); $('#pr-nome').blur(); render(); autoValor(); updVendaBtn(); toast('Produto salvo.'); }
+    catch (err) { toast(err.message, true); }
+  });
+
+  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => D && !$('#view-3d').hidden && renderChart(), 150); });
+
+  // volta do Mercado Livre
+  const q = new URLSearchParams(location.search);
+  if (q.get('ml')) {
+    setTimeout(() => toast(q.get('ml') === 'ok' ? 'Mercado Livre conectado. Vendas importadas.' : (q.get('msg') || 'Não foi possível conectar.'), q.get('ml') !== 'ok'), 400);
+    history.replaceState(null, '', location.pathname);
+  }
+  start();
+})();
+</script>
+</body>
+</html>
