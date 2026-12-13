@@ -17,7 +17,8 @@ const MSG = {
   apps: 'app mobile',
   automacoes: 'automação / integração',
   criativos: 'slides, convites ou edição de vídeo',
-  impressao3d: 'impressão 3D'
+  impressao3d: 'impressão 3D',
+  computadores: 'manutenção ou consultoria de computador / notebook'
 };
 const valid = (s) => Object.hasOwn(MSG, s);
 const html = document.documentElement;
