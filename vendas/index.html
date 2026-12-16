@@ -147,6 +147,32 @@
   details.more-box[open] > summary::after { content: "–"; }
   details.more-box > .form { margin-top: 10px; }
   .preview { font-size: 14px; color: var(--ink-2); }
+  .nb-segs { display: flex; gap: 4px; margin: 4px 0 12px; }
+  .nb-segs i { flex: 1; height: 10px; border-radius: 99px; background: var(--paper-2); transition: background .4s; }
+  .nb-segs i.on { background: var(--good); } .nb-segs i.ab { background: var(--warn); } .nb-segs i.fc { background: var(--bad); }
+  .nb-lista { display: grid; gap: 2px; }
+  .nb-row { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 9px 8px; border-radius: 12px; border: 1px solid transparent; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; width: 100%; transition: background .2s, border-color .2s; }
+  .nb-row:hover { background: var(--paper-2); }
+  .nb-row.sel { border-color: var(--ink); background: var(--card); }
+  .nb-row .n { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 600 12px var(--mono); background: var(--paper-2); }
+  .nb-row.paga .n { background: var(--good); color: #fff; }
+  .nb-row.aberta .n { background: var(--warn); color: #fff; } .nb-row.fechada .n { background: var(--bad); color: #fff; }
+  .nb-row .t { min-width: 0; display: grid; gap: 2px; }
+  .nb-row .t b { font-size: 14px; font-weight: 600; }
+  .nb-row .t span { font-size: 12.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nb-row .v { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; font-size: 14px; display: grid; gap: 2px; }
+  .nb-row .v small { font-weight: 500; font-size: 11.5px; color: var(--muted); }
+  .nb-row.paga .t b { color: var(--muted); }
+  .nb-conta { display: grid; gap: 0; margin: 2px 0 14px; }
+  .nb-conta > div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 14px; font-variant-numeric: tabular-nums; }
+  .nb-conta > div:last-child { border-bottom: 0; font-weight: 800; font-size: 17px; }
+  .nb-conta i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 7px; vertical-align: 0; }
+  #nb-p-prev:empty { display: none; }
+  #nb-cfg .two, #nb-cfg .three, #nb-pagar .two { align-items: end; }
+  .nb-quitado { text-align: center; padding: 18px 8px 6px; display: grid; gap: 6px; justify-items: center; }
+  .nb-quitado b { font-size: 22px; font-weight: 800; font-stretch: 112%; }
+  #nb-kpis .kpi b { font-size: clamp(20px, 2vw, 26px); white-space: nowrap; }
+  #nb-kpis .kpi.hero b { font-size: clamp(24px, 2.4vw, 32px); }
   .empty-state { text-align: center; padding: 48px 16px; display: grid; gap: 10px; justify-items: center; }
   .empty-state p { max-width: 520px; margin: 0; color: var(--muted); }
   .editing { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -330,7 +356,7 @@
     .out.round { width: 40px; }
     #instalar span { display: none; }
     #instalar { width: 40px; padding: 0; justify-content: center; }
-    .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; order: 0; flex: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; padding: 6px 10px calc(6px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--card) 94%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--line); overflow: visible; }
+    .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; order: 0; flex: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--card) 94%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--line); overflow: visible; }
     .tab { flex-direction: column; gap: 3px; min-height: 56px; padding: 4px 2px; font-size: 11.5px; font-weight: 700; border-radius: 16px; justify-content: center; color: var(--muted); }
     .tab svg { width: 23px; height: 23px; }
     .tab[aria-selected="true"] { color: var(--ink); }
@@ -386,6 +412,7 @@
         <span class="tab-pill" aria-hidden="true"></span>
         <button class="tab" role="tab" data-tab="3d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2l-8 4.6-8-4.6V7.4z"/><path d="M4 7.4 12 12l8-4.6M12 12v9.2"/></svg><span>Impressão 3D</span></button>
         <button class="tab" role="tab" data-tab="mei"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3 12.5h18"/></svg><span>CDS · MEI</span></button>
+        <button class="tab" role="tab" data-tab="note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="5" width="15" height="10.5" rx="1.6"/><path d="M2.5 18.5h19l-1.2-3H3.7z"/></svg><span>Notebook</span></button>
         <button class="tab" role="tab" data-tab="sites"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span>Sites</span></button>
       </nav>
       <div class="top-acts">
@@ -665,6 +692,73 @@
       </div>
     </section>
 
+    <section id="view-note" hidden>
+      <div class="bar">
+        <div>
+          <h1 id="nb-tit">Notebook</h1>
+          <p class="sub" id="nb-sub">Parcelas no cartão e cofrinho</p>
+        </div>
+      </div>
+      <p class="msg" id="nb-msg" role="status"></p>
+      <div class="kpis" id="nb-kpis"></div>
+
+      <div class="grid">
+        <article class="card c5" id="nb-prox" hidden>
+          <header><h2 id="nb-prox-tit">Próxima parcela</h2><span class="mono" id="nb-prox-fat"></span></header>
+          <div id="nb-prox-body"></div>
+          <form class="form" id="nb-pagar" autocomplete="off">
+            <details class="more-box" id="nb-p-mais">
+              <summary>Mudar valores ou data</summary>
+              <div class="form" style="margin-top:6px">
+                <div class="two">
+                  <label class="field"><span>Do cofrinho</span><span class="money"><input id="nb-p-cof" inputmode="decimal"></span></label>
+                  <label class="field"><span>Do seu bolso</span><span class="money"><input id="nb-p-bol" inputmode="decimal"></span></label>
+                </div>
+                <small class="muted" id="nb-p-cof-h"></small>
+                <label class="field"><span>Pago em</span><input type="date" id="nb-p-dia" required></label>
+              </div>
+            </details>
+            <p class="preview" id="nb-p-prev" aria-live="polite"></p>
+            <button class="btn big" id="nb-p-ok">Marcar como paga</button>
+          </form>
+        </article>
+
+        <article class="card c7" id="nb-parc" hidden>
+          <header><h2>Parcelas</h2><span class="mono" id="nb-parc-res"></span></header>
+          <div class="nb-segs" id="nb-segs" aria-hidden="true"></div>
+          <div class="nb-lista" id="nb-lista"></div>
+          <p class="muted" style="margin-top:10px">Toque numa parcela para pagar ou corrigir. Cada uma cai numa fatura; a fatura fecha no dia <b id="nb-fecha-d"></b>.</p>
+        </article>
+
+        <article class="card c12" id="nb-cfg-card">
+          <header><h2 id="nb-cfg-tit">Dados da compra</h2><span class="mono">cartão de crédito</span></header>
+          <p class="muted" id="nb-cfg-intro" hidden>Cadastre a compra uma vez. Depois é só marcar cada parcela quando pagar a fatura.</p>
+          <details class="more-box" id="nb-cfg-box">
+            <summary>Editar dados da compra</summary>
+            <form class="form" id="nb-cfg" autocomplete="off">
+              <div class="three">
+                <label class="field"><span>O que comprou</span><input id="nb-c-nome" maxlength="60" placeholder="Notebook"></label>
+                <label class="field"><span>Nº de parcelas</span><input type="number" id="nb-c-n" min="1" max="48" inputmode="numeric" required></label>
+                <label class="field"><span>Valor de cada parcela</span><span class="money"><input id="nb-c-val" inputmode="decimal" placeholder="0,00" required></span><small id="nb-c-tot"></small></label>
+              </div>
+              <div class="three">
+                <label class="field"><span>Fatura fecha dia</span><input type="number" id="nb-c-fecha" min="1" max="31" inputmode="numeric" required></label>
+                <label class="field"><span>Vence dia <small style="font-weight:400;color:var(--muted)">(opcional)</small></span><input type="number" id="nb-c-vence" min="1" max="31" inputmode="numeric"></label>
+                <label class="field"><span>Data da compra <small style="font-weight:400;color:var(--muted)">(opcional)</small></span><input type="date" id="nb-c-compra"></label>
+              </div>
+              <label class="field"><span>1ª parcela caiu na fatura que fecha em</span><input type="month" id="nb-c-prim" required><small id="nb-c-prim-h">Compra feita até o dia do fechamento entra na fatura daquele mês; depois dele, na do mês seguinte.</small></label>
+              <div class="two">
+                <label class="field"><span>Tem no cofrinho</span><span class="money"><input id="nb-c-cof" inputmode="decimal" placeholder="0,00"></span></label>
+                <label class="field"><span>Cofrinho por parcela</span><span class="money"><input id="nb-c-pp" inputmode="decimal" placeholder="0,00"></span></label>
+              </div>
+              <p class="preview" id="nb-c-prev" aria-live="polite"></p>
+              <button class="btn alt" id="nb-c-ok">Salvar dados da compra</button>
+            </form>
+          </details>
+        </article>
+      </div>
+    </section>
+
     <section id="view-sites" hidden>
       <div class="bar"><div><h1>Sites</h1><p class="sub">Projetos de sites, sistemas e automações</p></div></div>
       <div class="card empty-state">
@@ -697,7 +791,7 @@
   let token = ss.get('adm') || ls.get('vd-tok') || '';
   let D = null;
   const qs0 = new URLSearchParams(location.search);
-  const st = { tab: ['3d', 'mei', 'sites'].includes(qs0.get('tab')) ? qs0.get('tab') : ls.get('vd-tab') || '3d', periodo: ls.get('vd-per') || 'tudo', canal: 'todos', tipo: 'producao', editId: null, limite: 30, movsTodos: false };
+  const st = { tab: ['3d', 'mei', 'note', 'sites'].includes(qs0.get('tab')) ? qs0.get('tab') : ls.get('vd-tab') || '3d', periodo: ls.get('vd-per') || 'tudo', canal: 'todos', tipo: 'producao', editId: null, limite: 30, movsTodos: false };
 
   function toast(t, err) {
     const el = $('#toast'); el.textContent = t; el.classList.toggle('err', !!err); el.classList.add('on');
@@ -712,7 +806,7 @@
     return j;
   }
   function logout(msg) {
-    token = ''; ss.del('adm'); ls.del('vd-tok'); M = null;
+    token = ''; ss.del('adm'); ls.del('vd-tok'); M = null; N = null;
     $('#app').hidden = true; $('#login').hidden = false; $('#login-msg').textContent = msg || '';
   }
   $('#login-form').addEventListener('submit', (e) => {
@@ -777,8 +871,9 @@
     $$('.tab').forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === t));
     requestAnimationFrame(moverPill);
     if (mudou && !sem) { scrollTo({ top: 0, behavior: 'instant' }); requestAnimationFrame(() => animar($('#view-' + t))); chartAnim = true; if (t === '3d' && D) renderChart(); }
-    $('#view-3d').hidden = t !== '3d'; $('#view-sites').hidden = t !== 'sites'; $('#view-mei').hidden = t !== 'mei';
+    $('#view-3d').hidden = t !== '3d'; $('#view-sites').hidden = t !== 'sites'; $('#view-mei').hidden = t !== 'mei'; $('#view-note').hidden = t !== 'note';
     if (t === 'mei') meiAbrir();
+    if (t === 'note') nbAbrir();
   }
   $$('.tab').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.tab)));
 
@@ -1447,6 +1542,171 @@
   });
 
   let rz, larg = innerWidth; addEventListener('resize', () => { moverPill(); clearTimeout(rz); rz = setTimeout(() => { if (innerWidth === larg) return; larg = innerWidth; chartAnim = false; if (D && !$('#view-3d').hidden) renderChart(); if (M && !$('#view-mei').hidden) renderMeiChart(); }, 150); });
+  // ---------- Notebook: parcelas no cartão + cofrinho ----------
+  let N = null;
+  const nb = { sel: null };
+  const apiNb = (body) => api(body, '/api/notebook');
+  const pad2 = (n) => String(n).padStart(2, '0');
+  const diasMes = (k) => { const [y, m] = k.split('-').map(Number); return new Date(Date.UTC(y, m, 0)).getUTCDate(); };
+  const nbFecha = (p, n) => { const k = mesAdd(p.primeira, n - 1); return `${k}-${pad2(Math.min(p.fechamento, diasMes(k)))}`; };
+  const nbVence = (p, n) => { if (!p.vence) return null; let k = mesAdd(p.primeira, n - 1); if (p.vence <= p.fechamento) k = mesAdd(k, 1); return `${k}-${pad2(Math.min(p.vence, diasMes(k)))}`; };
+  const ddmm = (d) => fmtDia(d).slice(0, 5);
+  function nbCalc() {
+    const p = N.plano, hojeD = N.hoje || brNow().dia, pagas = p.pagas || {};
+    let aberta = false;
+    const lista = [];
+    for (let n = 1; n <= p.parcelas; n++) {
+      const fecha = nbFecha(p, n), vence = nbVence(p, n), pg = pagas[n];
+      let st = 'futura';
+      if (pg) st = 'paga';
+      else if (fecha < hojeD) st = 'fechada';
+      else if (!aberta) { st = 'aberta'; aberta = true; }
+      lista.push({ n, fecha, vence, pg, st });
+    }
+    const usado = Object.values(pagas).reduce((a, v) => a + (v.cofrinho || 0), 0);
+    const bolso = Object.values(pagas).reduce((a, v) => a + (v.bolso || 0), 0);
+    const nPagas = lista.filter((x) => x.pg).length;
+    return { p, lista, usado, bolso, nPagas, saldo: Math.max(0, p.cofrinho - usado), total: p.valor * p.parcelas, prox: lista.find((x) => !x.pg) };
+  }
+  async function nbAbrir() {
+    try {
+      if (!N) { $('#nb-kpis').className = 'kpis skel-row'; $('#nb-kpis').innerHTML = '<div class="skel"></div>'.repeat(5); N = await apiNb(); $('#nb-kpis').className = 'kpis'; nbFill(); renderNb(); animar($('#view-note')); return; }
+      renderNb();
+    } catch (e) { $('#nb-msg').textContent = e.message; }
+  }
+  function setN(r) { N = r; renderNb(); }
+  function renderNb() {
+    $('#nb-msg').textContent = '';
+    const tem = !!N.plano;
+    $('#nb-prox').hidden = $('#nb-parc').hidden = !tem;
+    $('#nb-cfg-intro').hidden = tem;
+    $('#nb-cfg-tit').textContent = tem ? 'Dados da compra' : 'Cadastrar a compra';
+    if (!tem) { $('#nb-kpis').innerHTML = ''; $('#nb-cfg-box').open = true; $('#nb-tit').textContent = 'Notebook'; return; }
+    const c = nbCalc(), p = c.p;
+    $('#nb-tit').textContent = p.nome || 'Notebook';
+    $('#nb-sub').textContent = `${p.parcelas}x de ${R(p.valor)} no cartão · cofrinho de ${R(p.cofrinho)}`;
+    $('#nb-fecha-d').textContent = p.fechamento;
+    const k = (cls, lbl, val, det, extra = '') => `<div class="kpi ${cls}"><span class="mono">${lbl}</span><b>${val}</b><div class="det">${det}</div>${extra}</div>`;
+    const meter = (pct, cls = '') => `<div class="meter"><i class="${cls}" style="width:0" data-w="${pct}"></i></div>`;
+    const falta = c.total - c.lista.filter((x) => x.pg).length * p.valor;
+    const bolsoParc = Math.max(0, p.valor - Math.min(p.por_parcela, p.valor));
+    $('#nb-kpis').innerHTML =
+      k('hero', 'Parcelas pagas', `${c.nPagas}<small>de ${p.parcelas}</small>`, c.prox ? `falta <strong>${R(falta)}</strong>` : '<strong>quitado!</strong>', meter(c.nPagas / p.parcelas * 100)) +
+      k('', 'Cofrinho', R(c.saldo), `usado ${R(c.usado)} de ${R(p.cofrinho)}`, meter(p.cofrinho ? c.saldo / p.cofrinho * 100 : 0, c.saldo < p.por_parcela && c.prox ? 'warn' : '')) +
+      k('', 'Do seu bolso', R(bolsoParc), `por parcela · já saiu <strong>${R(c.bolso)}</strong>`) +
+      k(c.prox && c.prox.st === 'fechada' ? 'low' : '', c.prox ? (c.prox.st === 'fechada' ? 'Fatura fechada' : 'Próximo fechamento') : 'Próximo fechamento', c.prox ? ddmm(c.prox.fecha) : '—', c.prox ? `parcela ${c.prox.n} · ${R(p.valor)}${c.prox.vence ? ` · vence ${ddmm(c.prox.vence)}` : ''}` : 'nenhuma parcela pendente') +
+      k('', 'Valor da compra', R(c.total), `${p.parcelas}x de ${R(p.valor)}`);
+    requestAnimationFrame(() => requestAnimationFrame(() => $$('#nb-kpis .meter i').forEach((i) => { i.style.width = i.dataset.w + '%'; })));
+    contar($('#nb-kpis'));
+
+    $('#nb-parc-res').textContent = `${c.nPagas}/${p.parcelas} pagas`;
+    $('#nb-segs').innerHTML = c.lista.map((x) => `<i class="${x.st === 'paga' ? 'on' : x.st === 'aberta' ? 'ab' : x.st === 'fechada' ? 'fc' : ''}"></i>`).join('');
+    if (nb.sel && !c.lista.find((x) => x.n === nb.sel)) nb.sel = null;
+    const sel = nb.sel || (c.prox && c.prox.n);
+    const ST = { paga: 'paga', aberta: 'na fatura aberta', fechada: 'fatura fechada · pagar', futura: 'futura' };
+    $('#nb-lista').innerHTML = c.lista.map((x) => {
+      const desc = x.pg ? `paga em ${fmtDia(x.pg.dia)} · ${R(x.pg.cofrinho)} do cofrinho` : `fatura fecha ${fmtDia(x.fecha)}${x.vence ? ` · vence ${ddmm(x.vence)}` : ''}`;
+      const val = x.pg ? `${R(x.pg.cofrinho + x.pg.bolso)}<small>paga</small>` : `${R(p.valor)}<small>${ST[x.st]}</small>`;
+      return `<button type="button" class="nb-row ${x.st}${x.n === sel ? ' sel' : ''}" data-nb="${x.n}"><span class="n">${x.n}</span><span class="t"><b>Parcela ${x.n} de ${p.parcelas}</b><span>${desc}</span></span><span class="v">${val}</span></button>`;
+    }).join('');
+    renderNbProx(c, sel);
+  }
+  function renderNbProx(c, n) {
+    const p = c.p, x = c.lista.find((y) => y.n === n);
+    if (!x) {
+      $('#nb-prox-tit').textContent = 'Tudo pago'; $('#nb-prox-fat').textContent = '';
+      $('#nb-prox-body').innerHTML = `<div class="nb-quitado"><p class="mono">${p.parcelas}/${p.parcelas}</p><b>${esc(p.nome || 'Notebook')} quitado.</b><p class="muted">Saiu ${R(c.usado)} do cofrinho e ${R(c.bolso)} do seu bolso.</p></div>`;
+      $('#nb-pagar').hidden = true; return;
+    }
+    $('#nb-pagar').hidden = false;
+    $('#nb-prox-tit').textContent = x.pg ? `Parcela ${x.n} (paga)` : x.n === (c.prox && c.prox.n) ? `Próxima parcela · ${x.n} de ${p.parcelas}` : `Parcela ${x.n} de ${p.parcelas}`;
+    $('#nb-prox-fat').textContent = `fecha ${ddmm(x.fecha)}${x.vence ? ' · vence ' + ddmm(x.vence) : ''}`;
+    const saldoSem = p.cofrinho - (c.usado - (x.pg ? x.pg.cofrinho : 0));
+    const cof = x.pg ? x.pg.cofrinho : Math.max(0, Math.min(p.por_parcela, saldoSem, p.valor));
+    const bol = x.pg ? x.pg.bolso : p.valor - cof;
+    const aviso = x.st === 'fechada' ? '<p class="msg" style="color:var(--bad);margin:0 0 10px">A fatura dessa parcela já fechou. Marque quando pagar.</p>' : x.st === 'aberta' ? `<p class="muted" style="margin:0 0 10px">Está na fatura aberta, que fecha dia ${fmtDia(x.fecha)}.</p>` : '';
+    $('#nb-prox-body').innerHTML = aviso + `<div class="nb-conta"><div><span><i style="background:var(--good)"></i>Do cofrinho</span><span id="nb-k-cof"></span></div><div><span><i style="background:var(--ink)"></i>Do seu bolso</span><span id="nb-k-bol"></span></div><div><span>${x.pg ? 'Pago' : 'Parcela'}</span><span id="nb-k-tot"></span></div></div>`;
+    $('#nb-p-mais').open = false;
+    $('#nb-p-cof').value = fromCents(cof); $('#nb-p-bol').value = fromCents(bol);
+    $('#nb-p-dia').value = x.pg ? x.pg.dia : (N.hoje || brNow().dia);
+    $('#nb-p-cof-h').textContent = `Tem ${R(saldoSem)} no cofrinho para esta parcela.`;
+    $('#nb-p-ok').textContent = x.pg ? 'Salvar correção' : `Marcar parcela ${x.n} como paga`;
+    let des = $('#nb-p-des');
+    if (x.pg) { if (!des) { des = document.createElement('button'); des.type = 'button'; des.className = 'btn danger'; des.id = 'nb-p-des'; des.textContent = 'Desfazer pagamento'; $('#nb-p-ok').after(des); } }
+    else if (des) des.remove();
+    $('#nb-pagar').dataset.n = x.n;
+    nbPrev();
+  }
+  function nbPrev() {
+    const c = toCents($('#nb-p-cof').value) || 0, b = toCents($('#nb-p-bol').value) || 0, v = N.plano.valor;
+    if ($('#nb-k-cof')) { $('#nb-k-cof').textContent = R(c); $('#nb-k-bol').textContent = R(b); $('#nb-k-tot').textContent = R(c + b); }
+    $('#nb-p-prev').textContent = c + b === v ? '' : `Soma ${R(c + b)} · a parcela é ${R(v)} (${c + b > v ? 'sobra' : 'falta'} ${R(Math.abs(v - c - b))}).`;
+  }
+  $('#nb-p-cof').addEventListener('input', () => { const c = toCents($('#nb-p-cof').value); if (c !== null) $('#nb-p-bol').value = fromCents(Math.max(0, N.plano.valor - c)); nbPrev(); });
+  $('#nb-p-bol').addEventListener('input', nbPrev);
+  $('#nb-lista').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-nb]'); if (!b) return;
+    nb.sel = +b.dataset.nb; renderNb();
+    if (innerWidth <= 640) $('#nb-prox').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  $('#nb-pagar').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const n = +$('#nb-pagar').dataset.n, cofrinho = toCents($('#nb-p-cof').value) ?? 0, bolso = toCents($('#nb-p-bol').value) ?? 0;
+    const ja = N.plano.pagas && N.plano.pagas[n];
+    try {
+      setN(await apiNb({ acao: 'parcela_pagar', n, dia: $('#nb-p-dia').value, cofrinho, bolso }));
+      if (!ja) nb.sel = null; renderNb();
+      toast(ja ? 'Parcela corrigida.' : `Parcela ${n} paga.`);
+      $('#nb-kpis .kpi.hero') && $('#nb-kpis .kpi.hero').classList.add('pop');
+      const row = $(`.nb-row[data-nb="${n}"]`); row && row.classList.add('flash');
+    } catch (err) { toast(err.message, true); }
+  });
+  $('#nb-pagar').addEventListener('click', async (e) => {
+    if (e.target.id !== 'nb-p-des') return;
+    const n = +$('#nb-pagar').dataset.n;
+    if (!confirm(`Desfazer o pagamento da parcela ${n}? O valor do cofrinho volta para o saldo.`)) return;
+    try { setN(await apiNb({ acao: 'parcela_desfazer', n })); toast('Pagamento desfeito.'); } catch (err) { toast(err.message, true); }
+  });
+  // cadastro
+  function nbFill() {
+    const p = N.plano || {};
+    $('#nb-c-nome').value = p.nome || '';
+    $('#nb-c-n').value = p.parcelas || '';
+    $('#nb-c-val').value = p.valor ? fromCents(p.valor) : '';
+    $('#nb-c-fecha').value = p.fechamento || '';
+    $('#nb-c-vence').value = p.vence || '';
+    $('#nb-c-compra').value = p.compra || '';
+    $('#nb-c-prim').value = p.primeira || '';
+    $('#nb-c-cof').value = p.cofrinho ? fromCents(p.cofrinho) : '';
+    $('#nb-c-pp').value = p.por_parcela ? fromCents(p.por_parcela) : '';
+    nbCfgPrev();
+  }
+  function nbCfgPrev() {
+    const n = +$('#nb-c-n').value || 0, v = toCents($('#nb-c-val').value) || 0, cof = toCents($('#nb-c-cof').value) || 0, pp = toCents($('#nb-c-pp').value) || 0;
+    $('#nb-c-tot').textContent = n && v ? `Total: ${R(n * v)}` : '';
+    const partes = [];
+    if (v && pp) partes.push(`Do bolso em cada parcela: ${R(Math.max(0, v - pp))}.`);
+    if (cof && pp) { const d = Math.floor(cof / pp), r = cof - d * pp; partes.push(`O cofrinho paga ${d} ${d === 1 ? 'parcela' : 'parcelas'}${r ? ` e sobra ${R(r)}` : ''}${n && d < n ? `; depois disso, a parcela inteira sai do bolso` : ''}.`); }
+    $('#nb-c-prev').textContent = partes.join(' ');
+  }
+  ['#nb-c-n', '#nb-c-val', '#nb-c-cof', '#nb-c-pp'].forEach((s) => $(s).addEventListener('input', nbCfgPrev));
+  function nbPrimeira() {
+    const d = $('#nb-c-compra').value, f = +$('#nb-c-fecha').value;
+    if (!d || !f) return;
+    const k = d.slice(0, 7), dia = +d.slice(8);
+    $('#nb-c-prim').value = dia <= f ? k : mesAdd(k, 1);
+    $('#nb-c-prim-h').textContent = `Pela data da compra, a 1ª parcela caiu na fatura que fecha em ${pad2(Math.min(f, diasMes($('#nb-c-prim').value)))}/${$('#nb-c-prim').value.slice(5)}/${$('#nb-c-prim').value.slice(0, 4)}. Se não for, ajuste aqui.`;
+  }
+  $('#nb-c-compra').addEventListener('change', nbPrimeira);
+  $('#nb-c-fecha').addEventListener('change', () => { if ($('#nb-c-compra').value) nbPrimeira(); });
+  $('#nb-cfg').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const plano = { nome: $('#nb-c-nome').value, parcelas: +$('#nb-c-n').value, valor: toCents($('#nb-c-val').value), fechamento: +$('#nb-c-fecha').value, vence: +$('#nb-c-vence').value || null, compra: $('#nb-c-compra').value || null, primeira: $('#nb-c-prim').value, cofrinho: toCents($('#nb-c-cof').value) ?? 0, por_parcela: toCents($('#nb-c-pp').value) ?? 0 };
+    const novo = !N.plano;
+    try { setN(await apiNb({ acao: 'plano_salvar', plano })); nbFill(); $('#nb-cfg-box').open = false; toast(novo ? 'Compra cadastrada.' : 'Dados salvos.'); if (novo) animar($('#view-note')); }
+    catch (err) { toast(err.message, true); }
+  });
+
   document.fonts && document.fonts.ready.then(moverPill);
 
   // ---------- atualizar ----------
@@ -1456,6 +1716,7 @@
     try {
       D = await api(); chartAnim = false; render();
       if (M) { M = await apiMei(); renderMei(); }
+      if (N) { N = await apiNb(); renderNb(); }
       if (!quieto) toast('Dados atualizados.');
     } catch (e) { if (!quieto) toast(e.message, true); }
     finally { b.classList.remove('spin'); }
