@@ -200,8 +200,9 @@
   .meter i.warn { background: var(--warn); } .meter i.bad { background: var(--bad); }
   .cal-head, .cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
   .cal-head span { font: 500 10px var(--mono); text-transform: uppercase; color: var(--muted); text-align: center; padding-bottom: 2px; }
-  .day { position: relative; border: 1px solid var(--line); background: #fff; border-radius: 10px; min-height: 74px; padding: 6px 7px; display: grid; align-content: space-between; text-align: left; cursor: pointer; font-size: 12px; line-height: 1.25; }
+  .day { position: relative; border: 1px solid var(--line); background: #fff; border-radius: 10px; min-height: 74px; min-width: 0; overflow: hidden; padding: 6px 7px; display: grid; grid-template-columns: minmax(0, 1fr); align-content: space-between; text-align: left; cursor: pointer; font-size: 12px; line-height: 1.25; }
   .day:hover { border-color: var(--ink); }
+  .day > span { min-width: 0; }
   .day .dn { font-weight: 700; font-size: 13px; display: flex; justify-content: space-between; gap: 4px; }
   .day .dn small { font: 500 9px var(--mono); text-transform: uppercase; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .day .hrs { color: var(--muted); display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; }
