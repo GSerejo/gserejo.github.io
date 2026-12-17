@@ -13,7 +13,8 @@ export function ensureVendas(db) {
       db.prepare('CREATE INDEX IF NOT EXISTS vendas_dia ON vendas(produto, dia)'),
       db.prepare(`CREATE TABLE IF NOT EXISTS vendas_estoque (id INTEGER PRIMARY KEY AUTOINCREMENT, produto TEXT NOT NULL, dia TEXT NOT NULL, tipo TEXT NOT NULL, local TEXT, qtd INTEGER NOT NULL, obs TEXT, criado INTEGER)`),
       db.prepare('CREATE TABLE IF NOT EXISTS vendas_config (k TEXT PRIMARY KEY, v TEXT)')
-    ]).catch((e) => { ready = null; throw e; });
+    ]).then(() => db.prepare('ALTER TABLE vendas ADD COLUMN ml_titulo TEXT').run().catch(() => {}))
+      .catch((e) => { ready = null; throw e; });
   }
   return ready;
 }
@@ -72,17 +73,25 @@ export async function mlGet(env, db, path) {
   return r.json();
 }
 
+// produto de um anúncio: o que tiver o anúncio na lista. Se nenhum produto tiver anúncios cadastrados, vai tudo
+// para o primeiro (como era no começo); se algum tiver, anúncio fora das listas vira "outros" (não mexe no estoque).
+export const OUTROS = 'outros-ml';
+export function produtoDoItem(prods, id) {
+  const lista = (p) => String(p.ml_itens || '').split(/[\s,]+/).filter(Boolean);
+  const p = prods.find((x) => lista(x).includes(id));
+  if (p) return p.id;
+  return prods.some((x) => lista(x).length) ? OUTROS : (prods[0] || {}).id;
+}
+
 // grava (ou atualiza) um pedido do Mercado Livre como venda
 export async function mlSalvarPedido(db, o) {
   const prods = (await db.prepare('SELECT id, ml_itens FROM vendas_produtos ORDER BY criado').all()).results;
   const itens = o.order_items || [];
-  // produto: o que tiver o anúncio na lista; senão o primeiro cadastrado
-  const doItem = (id) => (prods.find((p) => String(p.ml_itens || '').split(/[\s,]+/).filter(Boolean).includes(id)) || prods[0] || {}).id;
-  let qtd = 0, valor = 0, taxa = 0, itemId = null, produto = null;
+  let qtd = 0, valor = 0, taxa = 0, itemId = null, produto = null, titulo = null;
   for (const it of itens) {
     const id = it.item && it.item.id;
-    const p = doItem(id);
-    if (!produto) { produto = p; itemId = id; }
+    const p = produtoDoItem(prods, id);
+    if (!produto) { produto = p; itemId = id; titulo = (it.item && it.item.title) || null; }
     if (p !== produto) continue;
     qtd += it.quantity || 0;
     valor += Math.round((it.unit_price || 0) * (it.quantity || 0) * 100);
@@ -94,12 +103,22 @@ export async function mlSalvarPedido(db, o) {
   const dia = diaBR(Date.parse(o.date_closed || o.date_created) || Date.now());
   const status = ML_CONTA.includes(o.status) ? 'ok' : o.status === 'cancelled' || o.status === 'invalid' ? 'cancelada' : 'pendente';
   const now = Date.now();
-  await db.prepare(`INSERT INTO vendas (produto, canal, dia, cliente, qtd, valor, taxa, status, ml_pedido, ml_item, criado, alterado)
-      VALUES (?1, 'ml', ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?10)
-      ON CONFLICT(ml_pedido) DO UPDATE SET qtd = excluded.qtd, valor = excluded.valor, taxa = excluded.taxa, status = excluded.status,
+  await db.prepare(`INSERT INTO vendas (produto, canal, dia, cliente, qtd, valor, taxa, status, ml_pedido, ml_item, ml_titulo, criado, alterado)
+      VALUES (?1, 'ml', ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?11, ?10, ?10)
+      ON CONFLICT(ml_pedido) DO UPDATE SET produto = excluded.produto, qtd = excluded.qtd, valor = excluded.valor, taxa = excluded.taxa, status = excluded.status,
+        ml_item = COALESCE(excluded.ml_item, vendas.ml_item), ml_titulo = COALESCE(excluded.ml_titulo, vendas.ml_titulo),
         cliente = COALESCE(excluded.cliente, vendas.cliente), alterado = excluded.alterado`)
-    .bind(produto, dia, cliente, qtd, valor, taxa, status, String(o.id), itemId, now).run();
+    .bind(produto, dia, cliente, qtd, valor, taxa, status, String(o.id), itemId, now, titulo).run();
   return { id: o.id, status, qtd };
+}
+
+// refaz o produto das vendas do Mercado Livre já gravadas (depois de mudar a lista de anúncios)
+export async function mlReclassificar(db) {
+  const prods = (await db.prepare('SELECT id, ml_itens FROM vendas_produtos ORDER BY criado').all()).results;
+  const vs = (await db.prepare(`SELECT id, produto, ml_item FROM vendas WHERE canal = 'ml' AND ml_item IS NOT NULL`).all()).results;
+  const ups = vs.map((v) => [v, produtoDoItem(prods, v.ml_item)]).filter(([v, p]) => p && p !== v.produto)
+    .map(([v, p]) => db.prepare('UPDATE vendas SET produto = ?1 WHERE id = ?2').bind(p, v.id));
+  if (ups.length) await db.batch(ups);
 }
 
 // puxa pedidos recentes (ou todos, com historico = true)

@@ -141,6 +141,16 @@
   .mov .q.pos { color: var(--good); } .mov .q.neg { color: var(--bad); }
   .mov .d { color: var(--muted); font: 11px var(--mono); }
   .mov .o { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .anun { display: block; font-weight: 400; font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 300px; }
+  .anun-list { display: grid; gap: 6px; margin-top: 8px; }
+  .anun-list label { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: center; font-size: 13px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; cursor: pointer; }
+  .anun-list label span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .anun-list label small { color: var(--muted); font: 11px var(--mono); }
+  .outro { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; align-items: center; padding: 9px 0; border-bottom: 1px solid #efe9dd; font-size: 14px; }
+  .outro:last-child { border-bottom: 0; }
+  .outro b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .outro small { color: var(--muted); font-size: 12px; }
+  .outro .n { font-variant-numeric: tabular-nums; font-weight: 700; text-align: right; }
   details.more-box > summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; align-items: center; min-height: 44px; }
   details.more-box > summary::-webkit-details-marker { display: none; }
   details.more-box > summary::after { content: "+"; font-size: 20px; color: var(--muted); }
@@ -506,6 +516,12 @@
           <div class="more" id="tab-more" hidden><button class="btn alt small" type="button">Mostrar mais</button></div>
         </article>
 
+        <article class="card c12" id="outros-card" hidden>
+          <header><h2>Outros produtos no Mercado Livre</h2><span class="mono" id="o-tot"></span></header>
+          <p class="muted">Vendas de anúncios que não são deste produto. Não entram no estoque nem nas contas acima.</p>
+          <div id="outros"></div>
+        </article>
+
         <article class="card c6" id="ml-card">
           <header><h2>Mercado Livre</h2><span class="mono">automático</span></header>
           <div id="ml-box"></div>
@@ -527,7 +543,8 @@
             <form class="form" id="prod-form" autocomplete="off">
               <label class="field"><span>Nome</span><input id="pr-nome" maxlength="80" required></label>
               <label class="field"><span>Preço na clínica</span><span class="money"><input id="pr-preco" inputmode="decimal" required></span><small>Usado para preencher o valor das vendas da clínica.</small></label>
-              <label class="field"><span>Anúncios no Mercado Livre</span><input id="pr-itens" placeholder="MLB1234567890" autocomplete="off"><small>Opcional. Só precisa quando tiver mais de um produto: as vendas desses anúncios vão para este produto.</small></label>
+              <label class="field"><span>Anúncios no Mercado Livre</span><input id="pr-itens" placeholder="MLB1234567890" autocomplete="off"><small>Marque os anúncios deste produto. As vendas dos outros anúncios ficam separadas em "Outros produtos".</small></label>
+              <div class="anun-list" id="pr-anun"></div>
               <button class="btn alt">Salvar produto</button>
             </form>
           </details>
@@ -893,8 +910,47 @@
     $('#p-nome').textContent = p.nome;
     $('#venda-preco').textContent = `${R(p.preco_clinica)} a peça`;
     $$('#periodos .chip').forEach((b) => b.setAttribute('aria-pressed', b.dataset.p === st.periodo));
-    renderKpis(); renderChart(); renderTabela(); renderMovs(); renderML();
-    if (document.activeElement !== $('#pr-nome')) { $('#pr-nome').value = p.nome; $('#pr-preco').value = fromCents(p.preco_clinica); $('#pr-itens').value = (p.ml_itens || '').replace(/,/g, ', '); }
+    renderKpis(); renderChart(); renderTabela(); renderMovs(); renderML(); renderOutros();
+    if (document.activeElement !== $('#pr-nome')) { $('#pr-nome').value = p.nome; $('#pr-preco').value = fromCents(p.preco_clinica); $('#pr-itens').value = (p.ml_itens || '').replace(/,/g, ', '); renderAnun(); }
+  }
+
+  // anúncios vistos nas vendas do Mercado Livre (para marcar quais são deste produto)
+  function anuncios() {
+    const m = new Map();
+    for (const v of D.vendas) {
+      if (v.canal !== 'ml' || !v.ml_item) continue;
+      const a = m.get(v.ml_item) || { id: v.ml_item, titulo: v.ml_titulo || v.ml_item, n: 0 };
+      if (v.ml_titulo) a.titulo = v.ml_titulo;
+      if (v.status === 'ok') a.n += v.qtd;
+      m.set(v.ml_item, a);
+    }
+    return [...m.values()].sort((a, b) => b.n - a.n);
+  }
+  const itensInput = () => $('#pr-itens').value.toUpperCase().split(/[\s,;]+/).filter(Boolean);
+  function renderAnun() {
+    const sel = itensInput();
+    $('#pr-anun').innerHTML = anuncios().map((a) => `<label><input type="checkbox" value="${esc(a.id)}"${sel.includes(a.id) ? ' checked' : ''}><span title="${esc(a.titulo)}">${esc(a.titulo)}</span><small>${a.n} vend.</small></label>`).join('');
+  }
+  $('#pr-anun').addEventListener('change', () => {
+    const marc = [...document.querySelectorAll('#pr-anun input:checked')].map((i) => i.value);
+    const todos = anuncios().map((a) => a.id);
+    $('#pr-itens').value = [...itensInput().filter((x) => !todos.includes(x)), ...marc].join(', ');
+  });
+  $('#pr-itens').addEventListener('input', renderAnun);
+
+  function renderOutros() {
+    const vs = D.vendas.filter((v) => v.produto === 'outros-ml' && v.status === 'ok');
+    $('#outros-card').hidden = !vs.length;
+    if (!vs.length) return;
+    const g = new Map();
+    for (const v of vs) {
+      const k = v.ml_item || v.ml_titulo;
+      const a = g.get(k) || { titulo: v.ml_titulo || 'Anúncio ' + v.ml_item, qtd: 0, valor: 0, taxa: 0, ult: v.dia };
+      a.qtd += v.qtd; a.valor += v.valor; a.taxa += v.taxa || 0; if (v.dia > a.ult) a.ult = v.dia;
+      g.set(k, a);
+    }
+    $('#o-tot').textContent = `${pecas(vs.reduce((s, v) => s + v.qtd, 0))} · ${R(vs.reduce((s, v) => s + v.valor, 0))}`;
+    $('#outros').innerHTML = [...g.values()].sort((a, b) => b.valor - a.valor).map((a) => `<div class="outro"><span><b title="${esc(a.titulo)}">${esc(a.titulo)}</b><small>última venda ${fmtDia(a.ult)}${a.taxa ? ' · taxa ML ' + R(a.taxa) : ''}</small></span><span class="n">${a.qtd}×</span><span class="n">${R(a.valor)}</span></div>`).join('');
   }
 
   function renderKpis() {
@@ -981,7 +1037,7 @@
       const acts = v.canal === 'clinica'
         ? `<button class="icon-btn" data-edit="${v.id}" aria-label="Editar venda de ${esc(fmtDia(v.dia))}">Editar</button><button class="icon-btn del" data-del="${v.id}" aria-label="Apagar venda de ${esc(fmtDia(v.dia))}">Apagar</button>`
         : `<a class="icon-btn" href="https://www.mercadolivre.com.br/vendas/${encodeURIComponent(v.ml_pedido)}/detalhe" target="_blank" rel="noopener">Ver pedido</a>`;
-      return `<tr class="${v.status !== 'ok' ? 'off' : ''}${v.id === st.novo ? ' flash' : ''}"><td data-a style="--a:d;white-space:nowrap" class="m-sub">${fmtDia(v.dia)}</td><td data-a style="--a:e">${canal}${stt}</td><td data-a style="--a:a" class="m-main">${esc(v.cliente || (v.canal === 'ml' ? 'Comprador do Mercado Livre' : 'Venda na clínica'))}</td><td data-a style="--a:b" class="n m-sub">${v.qtd}×</td><td data-a style="--a:c" class="n">${R(v.valor)}</td><td class="n hide-m m-hide">${v.taxa ? R(v.taxa) : '—'}</td><td data-a style="--a:f"><div class="acts">${acts}</div></td></tr>`;
+      return `<tr class="${v.status !== 'ok' ? 'off' : ''}${v.id === st.novo ? ' flash' : ''}"><td data-a style="--a:d;white-space:nowrap" class="m-sub">${fmtDia(v.dia)}</td><td data-a style="--a:e">${canal}${stt}</td><td data-a style="--a:a" class="m-main">${esc(v.cliente || (v.canal === 'ml' ? 'Comprador do Mercado Livre' : 'Venda na clínica'))}${v.ml_titulo ? `<small class="anun" title="${esc(v.ml_titulo)}">${esc(v.ml_titulo)}</small>` : ''}</td><td data-a style="--a:b" class="n m-sub">${v.qtd}×</td><td data-a style="--a:c" class="n">${R(v.valor)}</td><td class="n hide-m m-hide">${v.taxa ? R(v.taxa) : '—'}</td><td data-a style="--a:f"><div class="acts">${acts}</div></td></tr>`;
     }).join('');
     $('#tabela').innerHTML = `<table class="resp"><thead><tr><th>Data</th><th>Canal</th><th>Cliente</th><th class="n">Qtd</th><th class="n">Valor</th><th class="n hide-m">Taxa ML</th><th aria-label="Ações"></th></tr></thead><tbody>${linhas}</tbody></table>`;
     $('#tab-more').hidden = vs.length <= st.limite;

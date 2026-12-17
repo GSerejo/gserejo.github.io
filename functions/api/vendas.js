@@ -2,7 +2,7 @@
 // POST { acao: venda_salvar | venda_remover | importar | estoque_mov | estoque_contagem | estoque_remover
 //              | produto_salvar | ml_conectar | ml_sincronizar | ml_desconectar, ... }
 import { json, authorized, authMsg, clean } from '../_lib.js';
-import { ensureVendas, hoje, getConfig, setConfig, delConfig, mlSincronizar, mlRedirect, ML_AUTH } from '../_vendas.js';
+import { ensureVendas, hoje, getConfig, setConfig, delConfig, mlSincronizar, mlReclassificar, mlRedirect, ML_AUTH } from '../_vendas.js';
 
 const NO_STORE = { 'cache-control': 'no-store' };
 const DIA = /^\d{4}-\d{2}-\d{2}$/;
@@ -34,7 +34,7 @@ async function mlStatus(env, db) {
 
 async function tudo(env, db, request) {
   const produtos = (await db.prepare('SELECT id, nome, preco_clinica, ml_itens FROM vendas_produtos ORDER BY criado').all()).results;
-  const vendas = (await db.prepare('SELECT id, produto, canal, dia, cliente, qtd, valor, taxa, status, ml_pedido, obs FROM vendas ORDER BY dia DESC, id DESC').all()).results;
+  const vendas = (await db.prepare('SELECT id, produto, canal, dia, cliente, qtd, valor, taxa, status, ml_pedido, ml_item, ml_titulo, obs FROM vendas ORDER BY dia DESC, id DESC').all()).results;
   const movs = (await db.prepare('SELECT id, produto, dia, tipo, local, qtd, obs FROM vendas_estoque ORDER BY dia DESC, id DESC').all()).results;
   const est = {};
   for (const p of produtos) est[p.id] = await estoque(db, p.id);
@@ -117,6 +117,7 @@ export async function onRequest({ request, env }) {
     if (!nome || preco === null) return json({ erro: 'Confira o nome e o preço.' }, 400, NO_STORE);
     const r = await db.prepare('UPDATE vendas_produtos SET nome=?1, preco_clinica=?2, ml_itens=?3 WHERE id=?4').bind(nome, preco, itens, id).run();
     if (!r.meta || !r.meta.changes) return json({ erro: 'Produto não encontrado.' }, 404, NO_STORE);
+    await mlReclassificar(db);
   } else if (b.acao === 'ml_conectar') {
     if (!env.ML_CLIENT_ID || !env.ML_CLIENT_SECRET) return json({ erro: 'Cadastre ML_CLIENT_ID e ML_CLIENT_SECRET no Cloudflare primeiro.' }, 400, NO_STORE);
     const state = [...crypto.getRandomValues(new Uint8Array(16))].map((x) => x.toString(16).padStart(2, '0')).join('');
