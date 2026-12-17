@@ -141,6 +141,8 @@
   .mov .q.pos { color: var(--good); } .mov .q.neg { color: var(--bad); }
   .mov .d { color: var(--muted); font: 11px var(--mono); }
   .mov .o { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  td.liq { font-weight: 700; }
+  .liq-m { display: none; }
   .anun { display: block; font-weight: 400; font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 300px; }
   .anun-list { display: grid; gap: 6px; margin-top: 8px; }
   .anun-list label { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: center; font-size: 13px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; cursor: pointer; }
@@ -349,6 +351,7 @@
     table.resp td.m-hide { display: none; }
     table.resp td.m-main { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     table.resp td.m-sub { color: var(--muted); font-size: 13px; }
+    table.resp .liq-m { display: block; font-size: 11.5px; font-weight: 400; color: var(--good); }
     table.resp .acts { gap: 0; }
     table.resp .icon-btn { min-height: 40px; }
     .scroll-x { overflow: visible; }
@@ -1037,9 +1040,9 @@
       const acts = v.canal === 'clinica'
         ? `<button class="icon-btn" data-edit="${v.id}" aria-label="Editar venda de ${esc(fmtDia(v.dia))}">Editar</button><button class="icon-btn del" data-del="${v.id}" aria-label="Apagar venda de ${esc(fmtDia(v.dia))}">Apagar</button>`
         : `<a class="icon-btn" href="https://www.mercadolivre.com.br/vendas/${encodeURIComponent(v.ml_pedido)}/detalhe" target="_blank" rel="noopener">Ver pedido</a>`;
-      return `<tr class="${v.status !== 'ok' ? 'off' : ''}${v.id === st.novo ? ' flash' : ''}"><td data-a style="--a:d;white-space:nowrap" class="m-sub">${fmtDia(v.dia)}</td><td data-a style="--a:e">${canal}${stt}</td><td data-a style="--a:a" class="m-main">${esc(v.cliente || (v.canal === 'ml' ? 'Comprador do Mercado Livre' : 'Venda na clínica'))}${v.ml_titulo ? `<small class="anun" title="${esc(v.ml_titulo)}">${esc(v.ml_titulo)}</small>` : ''}</td><td data-a style="--a:b" class="n m-sub">${v.qtd}×</td><td data-a style="--a:c" class="n">${R(v.valor)}</td><td class="n hide-m m-hide">${v.taxa ? R(v.taxa) : '—'}</td><td data-a style="--a:f"><div class="acts">${acts}</div></td></tr>`;
+      return `<tr class="${v.status !== 'ok' ? 'off' : ''}${v.id === st.novo ? ' flash' : ''}"><td data-a style="--a:d;white-space:nowrap" class="m-sub">${fmtDia(v.dia)}</td><td data-a style="--a:e">${canal}${stt}</td><td data-a style="--a:a" class="m-main">${esc(v.cliente || (v.canal === 'ml' ? 'Comprador do Mercado Livre' : 'Venda na clínica'))}${v.ml_titulo ? `<small class="anun" title="${esc(v.ml_titulo)}">${esc(v.ml_titulo)}</small>` : ''}</td><td data-a style="--a:b" class="n m-sub">${v.qtd}×</td><td data-a style="--a:c" class="n">${R(v.valor)}${v.taxa ? `<small class="liq-m">líquido ${R(v.valor - v.taxa)}</small>` : ''}</td><td class="n hide-m m-hide">${v.taxa ? R(v.taxa) : '—'}</td><td class="n hide-m m-hide liq">${R(v.valor - (v.taxa || 0))}</td><td data-a style="--a:f"><div class="acts">${acts}</div></td></tr>`;
     }).join('');
-    $('#tabela').innerHTML = `<table class="resp"><thead><tr><th>Data</th><th>Canal</th><th>Cliente</th><th class="n">Qtd</th><th class="n">Valor</th><th class="n hide-m">Taxa ML</th><th aria-label="Ações"></th></tr></thead><tbody>${linhas}</tbody></table>`;
+    $('#tabela').innerHTML = `<table class="resp"><thead><tr><th>Data</th><th>Canal</th><th>Cliente</th><th class="n">Qtd</th><th class="n">Valor</th><th class="n hide-m">Taxa ML</th><th class="n hide-m">Líquido</th><th aria-label="Ações"></th></tr></thead><tbody>${linhas}</tbody></table>`;
     $('#tab-more').hidden = vs.length <= st.limite;
   }
   $('#tab-more button').addEventListener('click', () => { st.limite += 50; renderTabela(); });
