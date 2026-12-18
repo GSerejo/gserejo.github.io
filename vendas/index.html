@@ -142,6 +142,19 @@
   .mov .d { color: var(--muted); font: 11px var(--mono); }
   .mov .o { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   td.liq { font-weight: 700; }
+  .vfiltro { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr) auto; gap: 8px; align-items: end; margin: 0 0 12px; }
+  .vfiltro .field > span { font: 500 10.5px var(--mono); text-transform: uppercase; color: var(--muted); }
+  .vfiltro .field input, .vfiltro .field select { min-height: 0; height: 44px; padding-top: 0; padding-bottom: 0; font-size: 15px; }
+  .vfiltro .btn { min-height: 42px; }
+  .th-sort { all: unset; cursor: pointer; display: inline-flex; gap: 4px; align-items: center; }
+  .th-sort:hover, .th-sort:focus-visible { color: var(--ink); }
+  .th-sort i { font-style: normal; opacity: .35; }
+  th[aria-sort] .th-sort { color: var(--ink); }
+  th[aria-sort] .th-sort i { opacity: 1; }
+  @media (max-width: 640px) {
+    .vfiltro { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .vfiltro .busca, .vfiltro .ord, .vfiltro .btn { grid-column: span 2; }
+  }
   .liq-m { display: none; }
   .anun { display: block; font-weight: 400; font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 300px; }
   .anun-list { display: grid; gap: 6px; margin-top: 8px; }
@@ -515,6 +528,19 @@
               <button class="chip" data-c="ml">Mercado Livre</button>
             </div>
           </header>
+          <div class="vfiltro" role="search">
+            <label class="field busca"><span>Buscar</span><input id="vf-q" type="search" placeholder="Cliente ou anúncio" autocomplete="off"></label>
+            <label class="field"><span>De</span><input id="vf-de" type="date"></label>
+            <label class="field"><span>Até</span><input id="vf-ate" type="date"></label>
+            <label class="field ord"><span>Ordenar</span><select id="vf-ord">
+              <option value="dia:-1">Mais recentes</option><option value="dia:1">Mais antigas</option>
+              <option value="valor:-1">Maior valor</option><option value="valor:1">Menor valor</option>
+              <option value="liq:-1">Maior líquido</option><option value="cliente:1">Cliente (A–Z)</option>
+              <option value="cliente:-1">Cliente (Z–A)</option><option value="qtd:-1">Mais peças</option>
+              <option value="taxa:-1">Maior taxa</option><option value="canal:1">Canal</option>
+            </select></label>
+            <button class="btn alt small" type="button" id="vf-limpar" hidden>Limpar</button>
+          </div>
           <div class="scroll-x" id="tabela"></div>
           <div class="more" id="tab-more" hidden><button class="btn alt small" type="button">Mostrar mais</button></div>
         </article>
@@ -1030,10 +1056,17 @@
 
   function renderTabela() {
     const p = prod();
-    const vs = D.vendas.filter((v) => v.produto === p.id && noPeriodo(v.dia) && (st.canal === 'todos' || v.canal === st.canal));
+    const q = norm(st.q), comData = st.de || st.ate;
+    const vs = D.vendas.filter((v) => v.produto === p.id && (comData ? (!st.de || v.dia >= st.de) && (!st.ate || v.dia <= st.ate) : noPeriodo(v.dia))
+      && (st.canal === 'todos' || v.canal === st.canal)
+      && (!q || norm([v.cliente, v.ml_titulo, v.obs, v.canal === 'ml' ? 'mercado livre' : 'clinica'].join(' ')).includes(q)));
+    const k = st.ord.k, dir = st.ord.dir, val = (v) => k === 'liq' ? v.valor - (v.taxa || 0) : k === 'cliente' ? norm(v.cliente || '') : k === 'taxa' ? v.taxa || 0 : v[k];
+    vs.sort((a, b) => { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : 0) * dir || (b.dia < a.dia ? -1 : b.dia > a.dia ? 1 : b.id - a.id); });
+    $('#vf-limpar').hidden = !(st.q || st.de || st.ate);
+    $('#vf-ord').value = [...$('#vf-ord').options].some((o) => o.value === `${k}:${dir}`) ? `${k}:${dir}` : $('#vf-ord').value;
     $$('#canais .chip').forEach((b) => b.setAttribute('aria-pressed', b.dataset.c === st.canal));
     $('#v-count').textContent = vs.length ? `· ${vs.length}` : '';
-    if (!vs.length) { $('#tabela').innerHTML = `<p class="muted">Nenhuma venda ${st.canal === 'ml' ? 'do Mercado Livre ' : st.canal === 'clinica' ? 'da clínica ' : ''}${perTxt()}.</p>`; $('#tab-more').hidden = true; return; }
+    if (!vs.length) { $('#tabela').innerHTML = `<p class="muted">${q || comData ? 'Nenhuma venda encontrada com essa busca.' : `Nenhuma venda ${st.canal === 'ml' ? 'do Mercado Livre ' : st.canal === 'clinica' ? 'da clínica ' : ''}${perTxt()}.`}</p>`; $('#tab-more').hidden = true; return; }
     const linhas = vs.slice(0, st.limite).map((v) => {
       const canal = v.canal === 'ml' ? '<span class="tag"><i style="background:var(--ml)"></i>Mercado Livre</span>' : '<span class="tag"><i style="background:var(--clin)"></i>Clínica</span>';
       const stt = v.status === 'cancelada' ? ' <span class="tag bad">cancelada</span>' : v.status === 'pendente' ? ' <span class="tag warn">aguardando pagamento</span>' : '';
@@ -1042,10 +1075,30 @@
         : `<a class="icon-btn" href="https://www.mercadolivre.com.br/vendas/${encodeURIComponent(v.ml_pedido)}/detalhe" target="_blank" rel="noopener">Ver pedido</a>`;
       return `<tr class="${v.status !== 'ok' ? 'off' : ''}${v.id === st.novo ? ' flash' : ''}"><td data-a style="--a:d;white-space:nowrap" class="m-sub">${fmtDia(v.dia)}</td><td data-a style="--a:e">${canal}${stt}</td><td data-a style="--a:a" class="m-main">${esc(v.cliente || (v.canal === 'ml' ? 'Comprador do Mercado Livre' : 'Venda na clínica'))}${v.ml_titulo ? `<small class="anun" title="${esc(v.ml_titulo)}">${esc(v.ml_titulo)}</small>` : ''}</td><td data-a style="--a:b" class="n m-sub">${v.qtd}×</td><td data-a style="--a:c" class="n">${R(v.valor)}${v.taxa ? `<small class="liq-m">líquido ${R(v.valor - v.taxa)}</small>` : ''}</td><td class="n hide-m m-hide">${v.taxa ? R(v.taxa) : '—'}</td><td class="n hide-m m-hide liq">${R(v.valor - (v.taxa || 0))}</td><td data-a style="--a:f"><div class="acts">${acts}</div></td></tr>`;
     }).join('');
-    $('#tabela').innerHTML = `<table class="resp"><thead><tr><th>Data</th><th>Canal</th><th>Cliente</th><th class="n">Qtd</th><th class="n">Valor</th><th class="n hide-m">Taxa ML</th><th class="n hide-m">Líquido</th><th aria-label="Ações"></th></tr></thead><tbody>${linhas}</tbody></table>`;
+    $('#tabela').innerHTML = `<table class="resp"><thead><tr>${th('dia', 'Data')}${th('canal', 'Canal')}${th('cliente', 'Cliente')}${th('qtd', 'Qtd', 'n')}${th('valor', 'Valor', 'n')}${th('taxa', 'Taxa ML', 'n hide-m')}${th('liq', 'Líquido', 'n hide-m')}<th aria-label="Ações"></th></tr></thead><tbody>${linhas}</tbody></table>`;
     $('#tab-more').hidden = vs.length <= st.limite;
   }
   $('#tab-more button').addEventListener('click', () => { st.limite += 50; renderTabela(); });
+
+  // busca, datas e ordenação da lista de vendas
+  st.q = ''; st.de = ''; st.ate = ''; st.ord = { k: 'dia', dir: -1 };
+  const norm = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  function th(k, txt, cls = '') {
+    const on = st.ord.k === k;
+    return `<th class="${cls}"${on ? ` aria-sort="${st.ord.dir > 0 ? 'ascending' : 'descending'}"` : ''}><button type="button" class="th-sort" data-ord="${k}">${txt}<i>${on && st.ord.dir > 0 ? '↑' : '↓'}</i></button></th>`;
+  }
+  $('#tabela').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-ord]'); if (!b) return;
+    const k = b.dataset.ord;
+    st.ord = st.ord.k === k ? { k, dir: -st.ord.dir } : { k, dir: k === 'cliente' || k === 'canal' ? 1 : -1 };
+    renderTabela();
+  });
+  let vfT;
+  $('#vf-q').addEventListener('input', () => { clearTimeout(vfT); vfT = setTimeout(() => { st.q = $('#vf-q').value; st.limite = 30; renderTabela(); }, 150); });
+  $('#vf-de').addEventListener('change', () => { st.de = $('#vf-de').value; st.limite = 30; renderTabela(); });
+  $('#vf-ate').addEventListener('change', () => { st.ate = $('#vf-ate').value; st.limite = 30; renderTabela(); });
+  $('#vf-ord').addEventListener('change', () => { const [k, d] = $('#vf-ord').value.split(':'); st.ord = { k, dir: +d }; renderTabela(); });
+  $('#vf-limpar').addEventListener('click', () => { st.q = st.de = st.ate = ''; $('#vf-q').value = $('#vf-de').value = $('#vf-ate').value = ''; renderTabela(); });
   $$('#canais .chip').forEach((b) => b.addEventListener('click', () => { st.canal = b.dataset.c; st.limite = 30; renderTabela(); }));
   $$('#periodos .chip').forEach((b) => b.addEventListener('click', () => { st.periodo = b.dataset.p; ls.set('vd-per', st.periodo); st.limite = 30; render(); }));
   $('#tabela').addEventListener('click', async (e) => {
