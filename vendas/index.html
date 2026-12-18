@@ -255,6 +255,16 @@
   .fld code { font: 13px/1.4 var(--sans); background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-width: 0; overflow-wrap: anywhere; }
   .fld .btn { min-height: 36px; padding: 0 12px; font-size: 13px; }
   .fld .btn.ok { background: var(--good); border-color: var(--good); color: #fff; }
+  tr.n-det > td { padding: 0 0 14px; border-bottom: 1px solid #efe9dd; }
+  .ndet { background: var(--paper-2); border-radius: 12px; padding: 12px 14px; display: grid; gap: 12px; font-size: 13.5px; }
+  .ndet h4 { margin: 0 0 4px; font: 500 10.5px var(--mono); text-transform: uppercase; color: var(--muted); }
+  .ndet .l { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; font-variant-numeric: tabular-nums; }
+  .ndet .l span:first-child { min-width: 0; color: var(--ink-2); }
+  .ndet .l small { color: var(--muted); }
+  .ndet .l.tot { border-top: 1px dashed var(--line); margin-top: 4px; padding-top: 6px; font-weight: 800; }
+  .ndet .obs { white-space: pre-wrap; margin: 0; color: var(--ink-2); line-height: 1.45; }
+  .ndet .vazio { color: var(--muted); margin: 0; }
+  .icon-btn[aria-expanded="true"] { color: var(--ink); background: var(--paper-2); }
   .emitida { display: flex; gap: 10px; align-items: center; background: #e3f1e8; color: var(--good); border-radius: 12px; padding: 12px 14px; font-weight: 600; font-size: 14px; flex-wrap: wrap; }
   .emitida.dif { background: #f6e7c8; color: var(--warn); }
   .steps { display: grid; gap: 6px; counter-reset: s; margin: 0; padding: 0; list-style: none; font-size: 14px; color: var(--ink-2); }
@@ -364,6 +374,8 @@
     table.resp td.m-hide { display: none; }
     table.resp td.m-main { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     table.resp td.m-sub { color: var(--muted); font-size: 13px; }
+    table.resp tr.n-det { display: block; padding: 0 0 12px; }
+    table.resp tr.n-det > td { display: block; }
     table.resp .liq-m { display: block; font-size: 11.5px; font-weight: 400; color: var(--good); }
     table.resp .acts { gap: 0; }
     table.resp .icon-btn { min-height: 40px; }
@@ -693,6 +705,7 @@
               <label class="field"><span>Valor</span><span class="money"><input id="n-val" inputmode="decimal" required></span></label>
             </div>
             <label class="field"><span>Descrição</span><input id="n-desc" maxlength="500"></label>
+            <label class="field"><span>Observações <small style="font-weight:400;color:var(--muted)">(só para você, não vai na nota)</small></span><textarea id="n-obs" maxlength="1500" rows="3" style="min-height:84px;font:15px/1.4 var(--sans)" placeholder="Ex.: inclui a parcela 1/2 do notebook"></textarea></label>
             <div class="two">
               <label class="field"><span>Recebido em <small style="font-weight:400;color:var(--muted)">(deixe vazio se não pagou)</small></span><input type="date" id="n-pago"></label>
               <label class="field"><span>Chave de acesso <small style="font-weight:400;color:var(--muted)">(opcional)</small></span><input id="n-chave" maxlength="70" inputmode="numeric"></label>
@@ -1278,7 +1291,7 @@
 
   // ================= CDS · MEI =================
   let M = null;
-  const ms = { mes: null, sel: null, editNota: null, imp: [] };
+  const ms = { mes: null, sel: null, editNota: null, imp: [], notaAberta: new Set() };
   const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
   const SEM = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
   const hm = (m) => { const a = Math.abs(Math.round(m)); return `${Math.floor(a / 60)}h${String(a % 60).padStart(2, '0')}`; };
@@ -1529,7 +1542,7 @@
   }
   function preencherNota(n) {
     $('#n-comp').value = n.competencia; $('#n-tipo').value = n.tipo; $('#n-num').value = n.numero || ''; $('#n-emi').value = n.emitida || '';
-    $('#n-val').value = fmtCents(n.valor); $('#n-desc').value = n.descricao || ''; $('#n-pago').value = n.pago || ''; $('#n-chave').value = n.chave || '';
+    $('#n-val').value = fmtCents(n.valor); $('#n-desc').value = n.descricao || ''; $('#n-pago').value = n.pago || ''; $('#n-chave').value = n.chave || ''; $('#n-obs').value = n.obs || '';
     $('#nreg-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
   $('#nota-reg').addEventListener('click', () => {
@@ -1546,7 +1559,7 @@
     e.preventDefault();
     const valor = toCents($('#n-val').value);
     if (valor === null) { toast('Confira o valor.', true); return; }
-    const body = { acao: 'nota_salvar', id: ms.editNota || undefined, competencia: $('#n-comp').value, tipo: $('#n-tipo').value, numero: $('#n-num').value || null, emitida: $('#n-emi').value, valor, descricao: $('#n-desc').value, pago: $('#n-pago').value, chave: $('#n-chave').value };
+    const body = { acao: 'nota_salvar', id: ms.editNota || undefined, competencia: $('#n-comp').value, tipo: $('#n-tipo').value, numero: $('#n-num').value || null, emitida: $('#n-emi').value, valor, descricao: $('#n-desc').value, pago: $('#n-pago').value, chave: $('#n-chave').value, obs: $('#n-obs').value };
     try { setM(await apiMei(body)); toast(ms.editNota ? 'Nota atualizada.' : 'Nota registrada.'); resetNota(); }
     catch (err) { toast(err.message, true); }
   });
@@ -1561,9 +1574,31 @@
       <td data-a style="--a:d"><span class="tag"><i style="background:${n.tipo === 'servico' ? 'var(--ink)' : 'var(--ml)'}"></i>${TIPO_N[n.tipo]}</span></td>
       <td class="hide-m m-hide" style="white-space:nowrap">${n.emitida ? fmtDia(n.emitida) : '—'}</td><td data-a style="--a:c" class="n">${R(n.valor)}</td>
       <td data-a style="--a:e">${n.pago ? `<span class="tag" style="background:#e3f1e8;color:var(--good)">recebida ${fmtDia(n.pago).slice(0, 5)}</span>` : `<button class="icon-btn" data-npago="${n.id}" style="color:var(--warn)">Marcar recebida</button>`}</td>
-      <td data-a style="--a:f"><div class="acts">${n.chave ? `<a class="icon-btn" href="https://www.nfse.gov.br/EmissorNacional/Notas/Download/DANFSe/${encodeURIComponent(n.chave)}" target="_blank" rel="noopener">PDF</a>` : ''}<button class="icon-btn" data-nedit="${n.id}">Editar</button><button class="icon-btn del" data-ndel="${n.id}">Apagar</button></div></td></tr>`).join('')}</tbody></table>`;
+      <td data-a style="--a:f"><div class="acts">${n.chave ? `<a class="icon-btn" href="https://www.nfse.gov.br/EmissorNacional/Notas/Download/DANFSe/${encodeURIComponent(n.chave)}" target="_blank" rel="noopener">PDF</a>` : ''}<button class="icon-btn" data-ndet="${n.id}" aria-expanded="${ms.notaAberta.has(n.id)}">Detalhes</button><button class="icon-btn" data-nedit="${n.id}">Editar</button><button class="icon-btn del" data-ndel="${n.id}">Apagar</button></div></td></tr>
+      <tr class="n-det" id="ndet-${n.id}"${ms.notaAberta.has(n.id) ? '' : ' hidden'}><td colspan="7">${notaDetalhe(n)}</td></tr>`).join('')}</tbody></table>`;
+  }
+  // detalhes da nota: o que compõe o valor, horas extras do mês e observações
+  function notaDetalhe(n) {
+    const k = n.competencia, hs = M.horas.filter((h) => h.dia.slice(0, 7) === k).sort((a, b) => (a.dia < b.dia ? -1 : 1));
+    const its = M.itens.filter((i) => i.competencia === k);
+    let html = '';
+    if (n.tipo === 'servico') {
+      const p = previa(k);
+      let c = `<div class="l"><span>Valor fixo do mês</span><span>${R(cfg().salario)}</span></div>`;
+      c += `<div class="l"><span>Horas extras <small>${p.extraMin ? `${hm(p.extraMin)} × ${R(valorHora())}/h` : 'nenhuma lançada no calendário'}</small></span><span>${R(p.vExtra)}</span></div>`;
+      c += its.map((i) => `<div class="l"><span>${esc(i.descricao)}</span><span>${i.valor < 0 ? '−' + R(-i.valor) : R(i.valor)}</span></div>`).join('');
+      const tot = p.total;
+      c += `<div class="l tot"><span>Total ${tot === n.valor ? '<small>= valor da nota</small>' : `<small>nota: ${R(n.valor)}, diferença de ${R(Math.abs(n.valor - tot))}</small>`}</span><span>${R(tot)}</span></div>`;
+      html += `<div><h4>Composição do valor</h4>${c}</div>`;
+      html += `<div><h4>Horas extras de ${Mes(k)}</h4>${hs.length ? hs.map((h) => `<div class="l"><span>${fmtDia(h.dia).slice(0, 5)}${h.obs ? ` · ${esc(h.obs)}` : ''}</span><span>${sgn(h.minutos)}</span></div>`).join('') + `<div class="l tot"><span>Saldo do mês</span><span>${sgn(hs.reduce((a, h) => a + h.minutos, 0))}</span></div>` : '<p class="vazio">Nenhuma hora extra lançada no calendário neste mês.</p>'}</div>`;
+    }
+    html += `<div><h4>Observações</h4>${n.obs ? `<p class="obs">${esc(n.obs)}</p>` : '<p class="vazio">Nenhuma. Use Editar para escrever.</p>'}</div>`;
+    if (n.descricao) html += `<div><h4>Descrição na nota</h4><p class="obs">${esc(n.descricao)}</p></div>`;
+    return `<div class="ndet">${html}</div>`;
   }
   $('#notas-tab').addEventListener('click', async (e) => {
+    const dt = e.target.closest('[data-ndet]');
+    if (dt) { const id = +dt.dataset.ndet, r = $('#ndet-' + id), ab = r.hidden; r.hidden = !ab; dt.setAttribute('aria-expanded', ab); ab ? ms.notaAberta.add(id) : ms.notaAberta.delete(id); return; }
     const pg = e.target.closest('[data-npago]'), ed = e.target.closest('[data-nedit]'), del = e.target.closest('[data-ndel]');
     try {
       if (pg) { setM(await apiMei({ acao: 'nota_pago', id: +pg.dataset.npago, pago: brNow().dia })); toast('Marcada como recebida hoje. Para outra data, use Editar.'); }

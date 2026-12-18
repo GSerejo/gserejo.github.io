@@ -66,7 +66,7 @@ function notaCampos(n) {
     descricao: clean(n.descricao, 500) || null,
     chave: chave.length >= 40 && chave.length <= 60 ? chave : null,
     pago: DIA.test(n.pago) ? n.pago : null,
-    obs: clean(n.obs, 300) || null
+    obs: clean(n.obs, 1500) || null
   };
 }
 
